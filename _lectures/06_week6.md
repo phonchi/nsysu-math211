@@ -15,5 +15,5 @@ links:
 - [Notebook](https://github.com/phonchi/nsysu-math211/blob/main/static_files/presentations/05_Greedy_Algorithms.ipynb)
 - [Exercise](https://github.com/phonchi/nsysu-math211/blob/main/static_files/presentations/Ch5.ipynb)
 - [Exercise_sol](https://github.com/phonchi/nsysu-math211/blob/main/static_files/presentations/Ch5_sol.ipynb)
-- [Self-study page (Chinese)](https://phonchi.github.io/algorithm-selfstudy/greedy_amortized.html)
+- [Self-study page (Chinese)](https://phonchi.github.io/algorithm-selfstudy/greedy.html)
 - Textbook: CLRS Chapter 15; Kleinberg–Tardos Sections 4.1–4.2
