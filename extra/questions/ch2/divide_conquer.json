@@ -1,0 +1,132 @@
+[
+  {
+    "question": "When merging sorted halves $L = [2, 5, 8]$ and $R = [1, 4, 6]$ to count inversions, after 1 and 2 are placed, 4 is chosen from $R$. How many inversions does 4 add?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "1 inversion, because 4 is only compared directly with 5.",
+        "correct": false,
+        "feedback": "Since $L$ is sorted, $4 < 5$ implies 4 is also smaller than every element after 5 in $L$."
+      },
+      {
+        "answer": "3 inversions, because $L$ has 3 elements in total.",
+        "correct": false,
+        "feedback": "Element 2 was already placed before 4 and is smaller than 4, so $(2, 4)$ is not an inversion."
+      },
+      {
+        "answer": "2 inversions, because 4 is smaller than both remaining elements 5 and 8 in $L$.",
+        "correct": true,
+        "feedback": "Choosing an element from $R$ adds one inversion for every unplaced element left in $L$, here $(5, 4)$ and $(8, 4)$."
+      },
+      {
+        "answer": "0 inversions, because 4 is larger than 2.",
+        "correct": false,
+        "feedback": "Being larger than already-copied elements in $L$ does not prevent inversions with larger remaining elements in $L$."
+      }
+    ]
+  },
+  {
+    "question": "How does Strassen's algorithm asymptotically beat standard divide-and-conquer matrix multiplication?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "It reduces recursive $(n/2) \\times (n/2)$ multiplications from $8$ to $7$ at the cost of $\\Theta(n^2)$ time per call for submatrix additions, yielding $\\Theta(n^{\\lg 7})$.",
+        "correct": true,
+        "feedback": "Compared with recurrence (4.9), $T(n) = 8T(n/2) + \\Theta(1)$ for MATRIX-MULTIPLY-RECURSIVE, recurrence (4.10), $T(n) = 7T(n/2) + \\Theta(n^2)$, drops the exponent from $\\lg 8 = 3$ to $\\lg 7 \\approx 2.807$, since $n^2 = O(n^{\\lg 7 - \\epsilon})$."
+      },
+      {
+        "answer": "It reduces the matrix-addition combine cost from $\\Theta(n^2)$ to $\\Theta(n)$.",
+        "correct": false,
+        "feedback": "Even copying or adding $(n/2) \\times (n/2)$ submatrices requires $\\Theta(n^2)$ time; Strassen's gain comes from fewer recursive calls."
+      },
+      {
+        "answer": "It avoids all matrix additions so the recurrence becomes $T(n) = 8T(n/2) + \\Theta(1)$.",
+        "correct": false,
+        "feedback": "Strassen's algorithm actually performs more additions than standard multiplication, and $8T(n/2) + \\Theta(1)$ is recurrence (4.9) for MATRIX-MULTIPLY-RECURSIVE itself, which is still $\\Theta(n^3)$."
+      },
+      {
+        "answer": "It splits each $n \\times n$ matrix into $4$ recursive calls of size $n/4 \\times n/4$.",
+        "correct": false,
+        "feedback": "Strassen splits matrices into $n/2 \\times n/2$ quadrants and uses 7 recursive products, not 4 calls of size $n/4$."
+      }
+    ]
+  },
+  {
+    "question": "A student argues: \"Strassen's algorithm performs 18 matrix additions/subtractions per call, while MATRIX-MULTIPLY-RECURSIVE updates $C$ in place with no submatrix additions, so it must be asymptotically slower than $\\Theta(n^3)$.\" Why is this wrong?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Matrix additions take only $\\Theta(n)$ time per call.",
+        "correct": false,
+        "feedback": "Adding two $(n/2) \\times (n/2)$ matrices takes $\\Theta(n^2)$ time, not $\\Theta(n)$."
+      },
+      {
+        "answer": "Those 18 additions are executed only once at the top level of recursion.",
+        "correct": false,
+        "feedback": "They occur at every recursive call, contributing a constant factor to the $\\Theta(n^2)$ non-recursive work at each node."
+      },
+      {
+        "answer": "Standard divide-and-conquer matrix multiplication actually runs in $\\Theta(n^4)$ time.",
+        "correct": false,
+        "feedback": "MATRIX-MULTIPLY-RECURSIVE satisfies recurrence (4.9), $T(n) = 8T(n/2) + \\Theta(1) = \\Theta(n^3)$."
+      },
+      {
+        "answer": "The additions cost only $\\Theta(n^2)$ per call, which is polynomially smaller than $n^{\\lg 7}$, while cutting $a$ from 8 to 7 lowers the dominant exponent from $3$ to $\\lg 7$.",
+        "correct": true,
+        "feedback": "For $T(n) = 7T(n/2) + \\Theta(n^2)$, case 1 of the master theorem applies because $n^2 = O(n^{\\lg 7 - \\epsilon})$: the leaves dominate, so the extra $\\Theta(n^2)$ work per call does not change the $\\Theta(n^{\\lg 7})$ solution."
+      }
+    ]
+  },
+  {
+    "question": "In the divide-and-conquer maximum subarray algorithm, how is the maximum subarray crossing the midpoint found in $\\Theta(n)$ time instead of $\\Theta(n^2)$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "It only inspects the two elements immediately adjacent to the midpoint.",
+        "correct": false,
+        "feedback": "The best crossing subarray can extend arbitrarily far into the left and right halves."
+      },
+      {
+        "answer": "It independently scans left for the maximum suffix and right for the maximum prefix from the midpoint, then sums them.",
+        "correct": true,
+        "feedback": "Because every crossing subarray is a left suffix joined to a right prefix at the midpoint, maximizing each side independently takes two linear scans."
+      },
+      {
+        "answer": "It sorts the subarray first and sums the largest positive elements.",
+        "correct": false,
+        "feedback": "Sorting destroys element adjacency, whereas a subarray must be contiguous."
+      },
+      {
+        "answer": "It ignores negative entries so the entire array is always the maximum crossing subarray.",
+        "correct": false,
+        "feedback": "A contiguous subarray cannot skip over negative elements inside its range."
+      }
+    ]
+  },
+  {
+    "question": "Which statements about divide-and-conquer algorithms and recurrences are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "Merge sort satisfies $T(n) = 2T(n/2) + \\Theta(n)$, giving $\\Theta(n \\lg n)$ time in best, average, and worst cases.",
+        "correct": true,
+        "feedback": "Merge sort always splits evenly and merges in linear time regardless of input order."
+      },
+      {
+        "answer": "Modified merge sort counts all inversions in $\\Theta(n \\lg n)$ time, beating the $\\Theta(n^2)$ brute-force check.",
+        "correct": true,
+        "feedback": "Piggybacking inversion counting on MERGE adds only $O(1)$ work per merged element, preserving $T(n) = 2T(n/2) + \\Theta(n)$."
+      },
+      {
+        "answer": "In divide-and-conquer maximum subarray, taking the max of the left and right recursive results suffices without checking crossing subarrays.",
+        "correct": false,
+        "feedback": "If the optimal contiguous subarray spans the midpoint, neither recursive half alone can find it."
+      },
+      {
+        "answer": "Standard divide-and-conquer matrix multiplication (MATRIX-MULTIPLY-RECURSIVE) satisfies $T(n) = 8T(n/2) + \\Theta(1) = \\Theta(n^3)$.",
+        "correct": true,
+        "feedback": "By Master Theorem Case 1, $n^{\\log_2 8} = n^3$ dominates $\\Theta(1)$, so naive divide-and-conquer gives no asymptotic speedup over triple loops."
+      }
+    ]
+  }
+]

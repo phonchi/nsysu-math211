@@ -1,0 +1,74 @@
+[
+  {
+    "front": "Divide-and-conquer paradigm",
+    "back": "Solve a problem by dividing it into smaller subproblems, conquering them recursively (solving base cases directly), and combining the subproblem solutions into the original solution."
+  },
+  {
+    "front": "Algorithmic recurrence",
+    "back": "An equation or inequality describing a function $T(n)$ in terms of its values on smaller inputs, such as $T(n) = 2T(n/2) + \\Theta(n)$, with base cases $T(n) = \\Theta(1)$ for small $n$."
+  },
+  {
+    "front": "Substitution method",
+    "back": "A recurrence-solving technique: (1) guess the form of the solution, and (2) use mathematical induction to find explicit constants and prove the bound holds, including base cases."
+  },
+  {
+    "front": "Subtracting a lower-order term",
+    "back": "A substitution-method trick where strengthening the guess (e.g., $T(n) \\le c n - d$ instead of $T(n) \\le c n$) cancels leftover lower-order additive terms in the inductive step."
+  },
+  {
+    "front": "Sloppy asymptotic-notation pitfall",
+    "back": "Writing $T(n) \\le c n + n = O(n)$ inside induction is invalid because the constant $c$ grows at each level; you must prove the exact bound $T(n) \\le c n$ with the same $c$."
+  },
+  {
+    "front": "Change of variables (recurrences)",
+    "back": "Renaming the input variable (e.g., $m = \\lg n$ in $T(n) = 2T(\\sqrt{n}) + \\lg n$) to transform an unfamiliar recurrence into a standard form like $S(m) = 2S(m/2) + m$."
+  },
+  {
+    "front": "Recursion tree",
+    "back": "A tree where each node represents the non-recursive cost of a subproblem; summing costs level by level generates a good guess for substitution or directly bounds $T(n)$."
+  },
+  {
+    "front": "Watershed function ($n^{\\log_b a}$)",
+    "back": "In the master recurrence $T(n) = aT(n/b) + f(n)$, the leaf-cost function $n^{\\log_b a}$ that is compared against the driving function $f(n)$ to determine which Master Theorem case applies."
+  },
+  {
+    "front": "Master theorem — Case 1 (CLRS 4e Theorem 4.1)",
+    "back": "For $T(n) = aT(n/b) + f(n)$ with $a > 0, b > 1$: if $f(n) = O(n^{\\log_b a - \\epsilon})$ for some constant $\\epsilon > 0$, then $T(n) = \\Theta(n^{\\log_b a})$ (leaves dominate)."
+  },
+  {
+    "front": "Master theorem — Case 2 (CLRS 4e Theorem 4.1)",
+    "back": "If $f(n) = \\Theta(n^{\\log_b a} \\lg^k n)$ for some constant $k \\ge 0$, then $T(n) = \\Theta(n^{\\log_b a} \\lg^{k+1} n)$. In CLRS 4e, $T(n) = 2T(n/2) + n \\lg n$ fits Case 2 ($k = 1$)."
+  },
+  {
+    "front": "Master theorem — Case 3 & regularity condition",
+    "back": "If $f(n) = \\Omega(n^{\\log_b a + \\epsilon})$ for some $\\epsilon > 0$ AND $a f(n/b) \\le c f(n)$ for some $c < 1$ and all large $n$, then $T(n) = \\Theta(f(n))$ (root dominates)."
+  },
+  {
+    "front": "When the Master Theorem (CLRS 4e) does not apply",
+    "back": "It fails when $a$ or $b$ is non-constant, when $f(n)$ falls in a gap (e.g., $n / \\lg n$ or $n \\lg \\lg n$ vs. $n$), or when Case 3's regularity condition fails."
+  },
+  {
+    "front": "MERGE-SORT recurrence and complexity",
+    "back": "Dividing into two halves and merging in linear time gives $T(n) = 2T(n/2) + \\Theta(n)$, which solves to $\\Theta(n \\lg n)$ by Master Theorem Case 2 ($k = 0$) in all cases."
+  },
+  {
+    "front": "Inversion (in an array)",
+    "back": "A pair of indices $(i, j)$ in array $A[1 : n]$ with $i < j$ and $A[i] > A[j]$. An array of $n$ distinct elements has between $0$ and $n(n - 1)/2$ inversions."
+  },
+  {
+    "front": "Divide-and-conquer inversion counting (KT 5.3)",
+    "back": "A modified merge sort that counts cross-inversions during MERGE: whenever an element is taken from the right half $R$, add the number of remaining uncopied elements in $L$. Runs in $\\Theta(n \\lg n)$."
+  },
+  {
+    "front": "MATRIX-MULTIPLY-RECURSIVE",
+    "back": "Partitions the $n \\times n$ matrices into $n/2 \\times n/2$ submatrices by index calculation ($\\Theta(1)$), makes 8 recursive calls that add into $C$ in place, and has no combine step: $T(n) = 8T(n/2) + \\Theta(1) = \\Theta(n^3)$ (recurrence (4.9)), no faster than the triple loop."
+  },
+  {
+    "front": "Strassen's algorithm",
+    "back": "Computes $n \\times n$ matrix products with only 7 recursive $(n/2) \\times (n/2)$ multiplications and $\\Theta(n^2)$ matrix additions/subtractions, solving $T(n) = 7T(n/2) + \\Theta(n^2) = \\Theta(n^{\\lg 7}) \\approx \\Theta(n^{2.807})$."
+  },
+  {
+    "front": "Maximum crossing subarray",
+    "back": "In divide-and-conquer maximum subarray, a subarray spanning the midpoint is maximized in $\\Theta(n)$ time by summing the maximum left suffix and maximum right prefix from the midpoint, giving $T(n) = 2T(n/2) + \\Theta(n) = \\Theta(n \\lg n)$."
+  }
+]
