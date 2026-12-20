@@ -1,0 +1,132 @@
+[
+  {
+    "question": "An approximation algorithm for a maximization problem always outputs a solution of cost $C \\ge 0.8 C^*$, where $C^* > 0$ is optimal. What is its approximation ratio $\\rho$ under CLRS equation (35.1)?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$\\rho = 0.8$, because for maximization problems $\\rho = C/C^* \\le 1$.",
+        "correct": false,
+        "feedback": "CLRS equation (35.1) defines $\\max(C/C^*, C^*/C) \\le \\rho(n)$, so an approximation ratio is never less than $1$ for either minimization or maximization."
+      },
+      {
+        "answer": "$\\rho = 1.25$, because $\\max(C/C^*, C^*/C) = C^*/C \\le 1/0.8 = 5/4$.",
+        "correct": true,
+        "feedback": "For maximization problems $0 < C \\le C^*$, so CLRS equation (35.1) bounds $C^*/C \\le 1/0.8 = 1.25 \\ge 1$."
+      },
+      {
+        "answer": "$\\rho = 0.2$, because the relative error $(C^* - C)/C^*$ is at most $0.2$.",
+        "correct": false,
+        "feedback": "Relative error is $\\varepsilon = 0.2$, whereas CLRS defines the approximation ratio as $\\rho = \\max(C/C^*, C^*/C) \\ge 1$, giving $1.25$."
+      },
+      {
+        "answer": "$\\rho = 2$, because approximation ratios must be positive integers.",
+        "correct": false,
+        "feedback": "Approximation ratios may be any real number $\\ge 1$, such as $8/7$ for randomized MAX-3-CNF-SAT in CLRS 35.4."
+      }
+    ]
+  },
+  {
+    "question": "In CLRS Theorem 35.1's proof that APPROX-VERTEX-COVER(G) is a $2$-approximation, let $A$ be the set of edges picked in line 4. Why does $|C^*| \\ge |A|$ hold for any optimal vertex cover $C^*$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Because $A$ is a minimum spanning tree of $G$, so $|A| = |V| - 1$.",
+        "correct": false,
+        "feedback": "$A$ is a matching, not a spanning tree, and $|C^*|$ can be far smaller than $|V| - 1$ (e.g., $|C^*| = 1$ on a star graph)."
+      },
+      {
+        "answer": "Because $A$ is a maximum-cardinality matching of $G$, and every graph satisfies $|C^*| = |A|$.",
+        "correct": false,
+        "feedback": "$A$ is only guaranteed to be a maximal (not maximum) matching (Ex. 35.1-2), and $|C^*|$ can exceed $|A|$ (e.g., on a triangle, $|C^*| = 2 > 1$)."
+      },
+      {
+        "answer": "Because the algorithm removes at most one edge per iteration, so $|A| = |E|$.",
+        "correct": false,
+        "feedback": "Line 6 deletes $(u, v)$ and every edge incident on either $u$ or $v$, so typically $|A|$ is much smaller than $|E|$."
+      },
+      {
+        "answer": "Because removing edges incident to $u$ and $v$ makes $A$ a matching (no shared endpoints), so $C^*$ needs a distinct vertex per edge in $A$.",
+        "correct": true,
+        "feedback": "CLRS equations (35.2)–(35.3): no vertex in $C^*$ can cover two edges of matching $A$, so $|C^*| \\ge |A|$, while $|C| = 2|A| \\le 2|C^*|$."
+      }
+    ]
+  },
+  {
+    "question": "Since $V'$ is a vertex cover in $\\overline{G}$ iff $V - V'$ is a clique in $G$ (Theorem 34.12), a student claims APPROX-VERTEX-COVER gives a $2$-approximation for maximum CLIQUE. What is wrong?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "A $2$-approximate cover can satisfy $|C| = |V|$ even when $|C^*| = |V|/2$, leaving an empty clique $V - C$ and an unbounded ratio.",
+        "correct": true,
+        "feedback": "CLRS Ex. 35.1-5: complementing solutions does not preserve approximation ratios—if $|C^*| = |V|/2$ and $|C| = |V|$, the optimal clique has size $|V|/2$ while $V - C$ has size $0$."
+      },
+      {
+        "answer": "Constructing the complement graph $\\overline{G}$ takes exponential time, breaking polynomial running time.",
+        "correct": false,
+        "feedback": "Building $\\overline{G}$ takes only $O(V^2)$ time; the real failure is that approximation ratios do not transfer under complementation."
+      },
+      {
+        "answer": "The equivalence between vertex covers in $\\overline{G}$ and cliques in $G$ fails whenever $|V|$ is even.",
+        "correct": false,
+        "feedback": "Theorem 34.12's bijection holds for every undirected graph $G$, regardless of whether $|V|$ is even or odd."
+      },
+      {
+        "answer": "Nothing is wrong: taking $V - C$ yields a polynomial-time $2$-approximation for CLIQUE.",
+        "correct": false,
+        "feedback": "Complementing a $2$-approximate vertex cover can produce a clique of size $0$ when the optimum is $\\Theta(V)$, failing any constant approximation ratio."
+      }
+    ]
+  },
+  {
+    "question": "In CLRS Theorem 35.2's proof for APPROX-TSP-TOUR(G, c), we have $c(T) \\le c(H^*)$, full walk $c(W) = 2c(T)$, and preorder tour $c(H) \\le c(W)$. Which inequality fails without the triangle inequality?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$c(T) \\le c(H^*)$, because deleting one edge from an optimal tour no longer yields a spanning tree.",
+        "correct": false,
+        "feedback": "Deleting any edge from a hamiltonian cycle always produces a spanning tree, so $c(T) \\le c(H^*)$ holds for all nonnegative edge costs (eq. 35.4)."
+      },
+      {
+        "answer": "$c(W) = 2c(T)$, because a full walk of $T$ traverses some tree edges more than twice.",
+        "correct": false,
+        "feedback": "A full tree walk traverses every edge of $T$ exactly twice regardless of edge costs, so eq. (35.5) never uses the triangle inequality."
+      },
+      {
+        "answer": "$c(H) \\le c(W)$, because shortcutting repeated vertices from $u$ to $w$ can increase cost if $c(u, w) > c(u, v) + c(v, w)$.",
+        "correct": true,
+        "feedback": "CLRS equation (35.7) is the exact step using the triangle inequality to ensure that omitting repeated vertex visits from $W$ never increases tour cost."
+      },
+      {
+        "answer": "All three inequalities fail, and MST-PRIM also fails to return a minimum spanning tree.",
+        "correct": false,
+        "feedback": "MST-PRIM works for arbitrary real edge weights, and both $c(T) \\le c(H^*)$ and $c(W) = 2c(T)$ hold without the triangle inequality."
+      }
+    ]
+  },
+  {
+    "question": "CLRS Theorem 35.3 maps HAM-CYCLE instance $G = (V, E)$ to general TSP with edge cost $1$ if $(u, v) \\in E$ and $\\rho|V| + 1$ otherwise. Which statements are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "If $G$ has a hamiltonian cycle, the optimal tour costs $|V|$, so any $\\rho$-approximation must output a tour of cost at most $\\rho|V|$.",
+        "correct": true,
+        "feedback": "A hamiltonian cycle in $G$ uses $|V|$ cost-$1$ edges (cost $|V|$), forcing any $\\rho$-approximation algorithm to return a tour of cost $\\le \\rho|V|$."
+      },
+      {
+        "answer": "If $G$ has no hamiltonian cycle, every tour uses a non-edge and costs at least $(\\rho|V| + 1) + (|V| - 1) > \\rho|V|$.",
+        "correct": true,
+        "feedback": "CLRS 35.2.2 shows this gap separates yes-instances ($\\le \\rho|V|$) from no-instances ($> \\rho|V|$), solving HAM-CYCLE in polynomial time and implying $\\text{P} = \\text{NP}$."
+      },
+      {
+        "answer": "The constructed cost function need not satisfy the triangle inequality (it fails whenever some non-edge $(u, w)$ has a common neighbor $v$ in $G$), so Theorem 35.3 does not contradict Theorem 35.2.",
+        "correct": true,
+        "feedback": "Two cost-$1$ edges can connect $u$ to $v$ to $w$ with $1 + 1 = 2 < \\rho|V| + 1 = c(u, w)$, violating the triangle inequality required by Theorem 35.2."
+      },
+      {
+        "answer": "Setting non-edge cost to $2$ instead of $\\rho|V| + 1$ would still rule out every constant $\\rho \\ge 1$.",
+        "correct": false,
+        "feedback": "With non-edge cost $2$, every tour costs at most $2|V|$, so a $\\rho$-approximation with $\\rho \\ge 2$ could return a cost-$2|V|$ tour even when $G$ is hamiltonian."
+      }
+    ]
+  }
+]

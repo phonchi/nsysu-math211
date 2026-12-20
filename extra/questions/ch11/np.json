@@ -1,0 +1,184 @@
+[
+  {
+    "question": "An algorithm solves SUBSET-SUM (or 0-1 knapsack) in $\\Theta(nt)$ time where $t$ is the target integer. A student claims this proves SUBSET-SUM $\\in \\text{P}$ (so $\\text{P} = \\text{NP}$). What is wrong?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Dynamic programming cannot solve SUBSET-SUM in $\\Theta(nt)$ time because SUBSET-SUM is NP-complete.",
+        "correct": false,
+        "feedback": "Standard dynamic programming does solve SUBSET-SUM in $\\Theta(nt)$ time; that running time is pseudo-polynomial, not polynomial in input bit-length."
+      },
+      {
+        "answer": "The algorithm solves an optimization problem rather than a decision problem, so it cannot put SUBSET-SUM in $\\text{P}$.",
+        "correct": false,
+        "feedback": "SUBSET-SUM is already formulated as a decision problem; the obstacle is the binary encoding length of $t$, not decision versus optimization."
+      },
+      {
+        "answer": "Under binary encoding, $t$ uses $b = \\lfloor \\lg t \\rfloor + 1$ bits, so $\\Theta(nt) = \\Theta(n 2^b)$ is exponential in input size.",
+        "correct": true,
+        "feedback": "CLRS 34.1 shows that $\\Theta(t)$ time is polynomial only under unary encoding (Ex. 34.5-4), whereas under standard binary encoding it is exponential in input length."
+      },
+      {
+        "answer": "Polynomial time allows only $O(n^2)$ or faster, whereas $\\Theta(nt)$ depends on two input parameters.",
+        "correct": false,
+        "feedback": "Polynomial time allows $O(N^k)$ for any constant $k$ in total input length $N$; depending on two parameters is fine when both are polynomial in $N$."
+      }
+    ]
+  },
+  {
+    "question": "A student says: \"NP means 'not polynomial', and if $L \\in \\text{NP}$ has a polynomial-time verifier, then $\\overline{L} \\in \\text{NP}$ by flipping the verifier's output.\" What is wrong?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "NP means nondeterministic polynomial time (polynomial-time verifiable, with $\\text{P} \\subseteq \\text{NP}$), and flipping a verifier fails because $x \\notin L$ requires no certificate to succeed.",
+        "correct": true,
+        "feedback": "CLRS 34.2 defines $\\text{NP}$ via polynomial-time verification ($\\text{P} \\subseteq \\text{NP}$). Flipping $A(x, y)$ wrongly accepts $x \\in L$ on any invalid certificate $y$; $\\text{NP} \\stackrel{?}{=} \\text{co-NP}$ remains open."
+      },
+      {
+        "answer": "NP means nondeterministic polynomial time, and $\\text{NP} = \\text{co-NP}$ was already proved via CLRS Theorem 34.2.",
+        "correct": false,
+        "feedback": "CLRS 34.2 states that whether $\\text{NP} = \\text{co-NP}$ is unknown; Theorem 34.2 proves that $\\text{P}$ equals the class of polynomial-time acceptable languages."
+      },
+      {
+        "answer": "Flipping the verifier works for every $L \\in \\text{NP}$, so only the 'not polynomial' interpretation is wrong.",
+        "correct": false,
+        "feedback": "For $x \\in L$, a bad certificate $y$ causes $A(x, y) = 0$, so flipping the output would falsely certify $x \\in \\overline{L}$."
+      },
+      {
+        "answer": "Neither $\\text{P}$ nor $\\text{NP}$ is closed under complement, so flipping an algorithm's output never works.",
+        "correct": false,
+        "feedback": "CLRS Ex. 34.1-6 shows $\\text{P}$ is closed under complement because a polynomial-time decider uses no certificate, so inverting its output decides $\\overline{L}$."
+      }
+    ]
+  },
+  {
+    "question": "To prove a new decision problem $Y$ is NP-complete using CLRS Lemma 34.8 and a known NP-complete problem $X$, what must you establish?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Show $Y \\le_{\\text{P}} X$ only; since $X \\in \\text{NPC}$, this implies both $Y \\in \\text{NP}$ and $Y$ is NP-hard.",
+        "correct": false,
+        "feedback": "Reducing $Y \\le_{\\text{P}} X$ is backwards and only shows $Y$ is no harder than $X$, which is true of every problem in $\\text{P}$."
+      },
+      {
+        "answer": "Show $X \\le_{\\text{P}} Y$ only; every problem that an NP-complete problem reduces to automatically belongs to $\\text{NP}$.",
+        "correct": false,
+        "feedback": "CLRS 34.5.6 warns that $X \\le_{\\text{P}} Y$ proves only NP-hardness; undecidable languages can be NP-hard without belonging to $\\text{NP}$."
+      },
+      {
+        "answer": "Show $Y \\in \\text{NP}$ and $Y \\le_{\\text{P}} X$ by mapping every instance of $Y$ to an instance of $X$ in polynomial time.",
+        "correct": false,
+        "feedback": "The reduction goes in the wrong direction: every $Y \\in \\text{NP}$ satisfies $Y \\le_{\\text{P}} X$ by definition of $X \\in \\text{NPC}$, proving nothing about $Y$'s hardness."
+      },
+      {
+        "answer": "Show $Y \\in \\text{NP}$ (via a polynomial-time verifier) and $X \\le_{\\text{P}} Y$ (a polynomial-time $f$ with $x \\in X \\iff f(x) \\in Y$).",
+        "correct": true,
+        "feedback": "By CLRS Lemma 34.8 and transitivity of $\\le_{\\text{P}}$, $X \\le_{\\text{P}} Y$ makes $Y$ NP-hard, and $Y \\in \\text{NP}$ establishes $Y \\in \\text{NPC}$."
+      }
+    ]
+  },
+  {
+    "question": "In proving CIRCUIT-SAT $\\le_{\\text{P}}$ SAT (CLRS Theorem 34.9), why can't we simply expand the circuit's output gate recursively into one formula over input variables?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Because boolean combinational circuits can contain cycles, causing infinite recursion.",
+        "correct": false,
+        "feedback": "CLRS 34.3 defines boolean combinational circuits to be acyclic directed graphs, so recursion always terminates."
+      },
+      {
+        "answer": "Because wires with fan-out $\\ge 2$ share subformulas that can blow up exponentially, so CLRS adds one variable per wire and one clause per gate.",
+        "correct": true,
+        "feedback": "CLRS 34.4 and Ex. 34.4-1 show naive substitution can double formula size per level; encoding each gate via $x_{\\text{out}} \\leftrightarrow g(\\text{inputs})$ keeps size polynomial."
+      },
+      {
+        "answer": "Because SAT formulas allow only AND, OR, and NOT, whereas CIRCUIT-SAT allows arbitrary gates.",
+        "correct": false,
+        "feedback": "CIRCUIT-SAT uses only AND, OR, and NOT gates, while SAT permits any 1- or 2-input boolean connective including $\\leftrightarrow$."
+      },
+      {
+        "answer": "Because recursive expansion produces a valid formula that is not yet in 3-CNF.",
+        "correct": false,
+        "feedback": "Theorem 34.9 reduces to general SAT, not 3-CNF-SAT; conversion to 3-CNF is handled separately in Theorem 34.10."
+      }
+    ]
+  },
+  {
+    "question": "In CLRS Theorem 34.11 (3-CNF-SAT $\\le_{\\text{P}}$ CLIQUE), when are vertices $v_i^r$ and $v_j^s$ connected by an edge, and how does Theorem 34.12 then map $\\langle G, k \\rangle$ to VERTEX-COVER?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Connected iff $r = s$ or their literals match; Theorem 34.12 maps $\\langle G, k \\rangle$ to $\\langle \\overline{G}, k \\rangle$.",
+        "correct": false,
+        "feedback": "No edge connects two vertices in the same clause triple ($r \\ne s$), and the target vertex-cover size in $\\overline{G}$ is $|V| - k$, not $k$."
+      },
+      {
+        "answer": "Connected iff $r \\ne s$ and their literals are identical; Theorem 34.12 maps $\\langle G, k \\rangle$ to $\\langle G, |V| - k \\rangle$.",
+        "correct": false,
+        "feedback": "Edges connect any consistent literals ($l_i^r \\ne \\neg l_j^s$), not just identical ones, and Theorem 34.12 constructs the complement graph $\\overline{G}$, not $G$."
+      },
+      {
+        "answer": "Connected iff $r \\ne s$ and $l_i^r \\ne \\neg l_j^s$; Theorem 34.12 maps $\\langle G, k \\rangle$ to $\\langle \\overline{G}, |V| - k \\rangle$.",
+        "correct": true,
+        "feedback": "Forbidding intra-triple edges forces one true literal per clause and consistency prevents contradictions; $V'$ is a $k$-clique in $G$ iff $V - V'$ is a $(|V| - k)$-cover in $\\overline{G}$."
+      },
+      {
+        "answer": "Connected iff $r \\ne s$ and $l_i^r = \\neg l_j^s$; Theorem 34.12 maps $\\langle G, k \\rangle$ to $\\langle \\overline{G}, |V| - k \\rangle$.",
+        "correct": false,
+        "feedback": "Connecting complementary literals would let a clique select both $x$ and $\\neg x$, yielding an inconsistent truth assignment."
+      }
+    ]
+  },
+  {
+    "question": "In CLRS Theorem 34.15 (3-CNF-SAT $\\le_{\\text{P}}$ SUBSET-SUM), why are the constructed integers written in base $10$ with target digit $4$ per clause and slack values $1, 2$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Column sums stay $\\le 6 < 10$ (no carries), and hitting $4$ with slack $\\le 3$ forces at least one true literal per clause.",
+        "correct": true,
+        "feedback": "CLRS 34.5.5 notes at most three $1$s from literals plus slack $1 + 2$ give $\\le 6 < 10$ (no carries), and slack alone sums to $\\le 3 < 4$, forcing $\\ge 1$ true literal."
+      },
+      {
+        "answer": "Base $10$ keeps each integer to $O(\\lg n)$ bits, and slack values allow satisfied clauses to sum to $0$.",
+        "correct": false,
+        "feedback": "Each integer has $n + k$ base-$10$ digits (polynomial in $n + k$, not $O(\\lg n)$), and satisfied clause columns sum to $4$, not $0$."
+      },
+      {
+        "answer": "Base $10$ is required for polynomial-time encoding, because binary representation cannot encode SUBSET-SUM polynomially.",
+        "correct": false,
+        "feedback": "Any base $b \\ge 7$ prevents carries (CLRS footnote 12), and base-$10$ and binary encodings are polynomially related by Lemma 34.1."
+      },
+      {
+        "answer": "Target digit $4$ prevents choosing both $v_i$ and $v_i'$, while slack values make each variable digit sum to $1$.",
+        "correct": false,
+        "feedback": "Each variable column has target $1$ and $0$ in all slack integers, which forces selecting exactly one of $v_i$ or $v_i'$."
+      }
+    ]
+  },
+  {
+    "question": "Which statements about NP-completeness and reductions (CLRS Ch. 34) are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "By CLRS Theorem 34.4, if any single NP-complete problem is polynomial-time solvable, then $\\text{P} = \\text{NP}$.",
+        "correct": true,
+        "feedback": "If $L \\in \\text{NPC} \\cap \\text{P}$, then every $L' \\in \\text{NP}$ satisfies $L' \\le_{\\text{P}} L$ and hence $L' \\in \\text{P}$ by Lemma 34.3."
+      },
+      {
+        "answer": "When proving $X \\le_{\\text{P}} Y$, the reduction must handle arbitrary instances of $X$ but may output only specially structured instances of $Y$.",
+        "correct": true,
+        "feedback": "CLRS 34.5.1 and 34.5.6 explain that solving general $Y$ in polynomial time would also solve those restricted instances, and thus every instance of $X$."
+      },
+      {
+        "answer": "Theorem 34.14 (HAM-CYCLE $\\le_{\\text{P}}$ TSP) maps $G$ to $\\langle G', c, 0 \\rangle$ with $c(i, j) = 0$ on $E$ and $1$ otherwise.",
+        "correct": true,
+        "feedback": "Graph $G$ has a hamiltonian cycle if and only if complete graph $G'$ has a tour of cost at most $0$, using solely edges from $E$."
+      },
+      {
+        "answer": "Because 3-CNF-SAT is NP-complete, 2-CNF-SAT (two literals per clause) is also NP-complete.",
+        "correct": false,
+        "feedback": "CLRS Ex. 34.4-7 shows 2-CNF-SAT $\\in \\text{P}$: rewriting $x \\lor y$ as $\\neg x \\to y$ reduces it to strongly connected components in linear time."
+      }
+    ]
+  }
+]

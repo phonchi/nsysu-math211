@@ -1,0 +1,74 @@
+[
+  {
+    "front": "Decision vs. optimization problems (CLRS 34.1)",
+    "back": "An optimization problem seeks a minimum- or maximum-value solution; a decision problem outputs yes ($1$) or no ($0$), e.g., via a threshold $k$. NP-completeness theory focuses on decision problems, which are no harder than their optimization counterparts."
+  },
+  {
+    "front": "Polynomially related encodings & pseudo-polynomial time (CLRS 34.1, Lemma 34.1)",
+    "back": "Encodings $e_1, e_2$ are polynomially related if each converts to the other in polynomial time, leaving membership in $\\text{P}$ invariant (Lemma 34.1). Algorithms polynomial in numeric value $t$ (like $\\Theta(nt)$ DP) are exponential in binary input length $\\lfloor \\lg t \\rfloor + 1$."
+  },
+  {
+    "front": "Complexity class $\\text{P}$ (CLRS 34.1, Theorem 34.2)",
+    "back": "The class of languages $L \\subseteq \\{0, 1\\}^*$ decided in polynomial time $O(n^k)$ for some constant $k$. By Theorem 34.2, $\\text{P}$ equals the class of languages accepted in polynomial time, and $\\text{P}$ is closed under complement."
+  },
+  {
+    "front": "Verification algorithm, certificate & class $\\text{NP}$ (CLRS 34.2)",
+    "back": "$\\text{NP}$ is the class of languages verifiable in polynomial time: there is a poly-time verifier $A(x, y)$ and constant $c$ such that $x \\in L$ iff some certificate $y$ with $|y| = O(|x|^c)$ satisfies $A(x, y) = 1$. Clearly $\\text{P} \\subseteq \\text{NP}$."
+  },
+  {
+    "front": "Complexity class $\\text{co-NP}$ (CLRS 34.2, Fig. 34.3)",
+    "back": "The set of languages $L$ whose complement $\\overline{L} \\in \\text{NP}$ (e.g., TAUTOLOGY). Since $\\text{P}$ is closed under complement, $\\text{P} \\subseteq \\text{NP} \\cap \\text{co-NP}$. Whether $\\text{NP} = \\text{co-NP}$ or $\\text{P} = \\text{NP} \\cap \\text{co-NP}$ is unknown."
+  },
+  {
+    "front": "Polynomial-time reduction $L_1 \\le_{\\text{P}} L_2$ (CLRS 34.3, eq. 34.1, Lemma 34.3)",
+    "back": "$L_1 \\le_{\\text{P}} L_2$ if a polynomial-time computable function $f$ satisfies $x \\in L_1 \\iff f(x) \\in L_2$ for all $x \\in \\{0, 1\\}^*$. By Lemma 34.3, $L_1 \\le_{\\text{P}} L_2$ and $L_2 \\in \\text{P}$ imply $L_1 \\in \\text{P}$."
+  },
+  {
+    "front": "NP-hard vs. NP-complete ($\\text{NPC}$) (CLRS 34.3, Theorem 34.4)",
+    "back": "Language $L$ is NP-hard if $L' \\le_{\\text{P}} L$ for every $L' \\in \\text{NP}$; $L$ is NP-complete if additionally $L \\in \\text{NP}$. By Theorem 34.4, if any NP-complete problem is in $\\text{P}$, then $\\text{P} = \\text{NP}$."
+  },
+  {
+    "front": "CIRCUIT-SAT NP-completeness (CLRS 34.3, Theorem 34.7)",
+    "back": "Deciding whether a 1-output acyclic boolean circuit (AND, OR, NOT) has a satisfying input assignment. Proved in $\\text{NP}$ (Lemma 34.5) and NP-hard by simulating any verifier's $T(n)$ configurations as a polynomial-size circuit (Lemma 34.6)."
+  },
+  {
+    "front": "Proving NP-completeness by reduction (CLRS Lemma 34.8 & 34.5.6)",
+    "back": "To prove $L \\in \\text{NPC}$: (1) prove $L \\in \\text{NP}$, and (2) reduce a known $L' \\in \\text{NPC}$ to $L$ ($L' \\le_{\\text{P}} L$, never backwards) in polynomial time, mapping arbitrary $L'$-instances to (possibly restricted) $L$-instances."
+  },
+  {
+    "front": "CIRCUIT-SAT $\\le_{\\text{P}}$ SAT $\\le_{\\text{P}}$ 3-CNF-SAT (CLRS Theorems 34.9–34.10)",
+    "back": "Theorem 34.9 creates one variable per wire and one $\\leftrightarrow$ clause per gate to avoid fan-out blowup. Theorem 34.10 builds a binary parse tree, converts each $\\le 3$-variable clause to CNF via truth table + DeMorgan's laws, and pads to $3$ literals."
+  },
+  {
+    "front": "3-CNF-SAT $\\le_{\\text{P}}$ CLIQUE (CLRS Theorem 34.11)",
+    "back": "For a $k$-clause 3-CNF formula, create a vertex triple per clause and connect vertices from different triples whose literals are consistent ($l_i^r \\ne \\neg l_j^s$). Formula is satisfiable iff the graph has a $k$-clique."
+  },
+  {
+    "front": "CLIQUE $\\le_{\\text{P}}$ VERTEX-COVER (CLRS Theorem 34.12)",
+    "back": "Maps $\\langle G, k \\rangle$ to $\\langle \\overline{G}, |V| - k \\rangle$ using the complement graph $\\overline{G}$. A subset $V' \\subseteq V$ is a $k$-clique in $G$ iff $V - V'$ is a vertex cover of size $|V| - k$ in $\\overline{G}$."
+  },
+  {
+    "front": "VERTEX-COVER $\\le_{\\text{P}}$ HAM-CYCLE $\\le_{\\text{P}}$ TSP (CLRS Theorems 34.13–34.14)",
+    "back": "Theorem 34.13 uses 12-vertex edge gadgets and $k$ selector vertices to prove HAM-CYCLE $\\in \\text{NPC}$. Theorem 34.14 maps HAM-CYCLE $G$ to complete graph $G'$ with cost $0$ on $E$, $1$ on non-edges, and budget $0$."
+  },
+  {
+    "front": "3-CNF-SAT $\\le_{\\text{P}}$ SUBSET-SUM (CLRS Theorem 34.15)",
+    "back": "Encodes $n$ variables and $k$ clauses as base-$10$ $(n+k)$-digit integers (preventing carries since column sums $\\le 6$), with variable target $1$, clause target $4$, and slack integers $1, 2$ per clause."
+  },
+  {
+    "front": "Approximation ratio $\\rho(n)$ (CLRS Ch. 35, eq. 35.1)",
+    "back": "An algorithm has approximation ratio $\\rho(n)$ if its solution cost $C$ and optimal cost $C^*$ satisfy $\\max(C/C^*, C^*/C) \\le \\rho(n)$ for all inputs of size $n$. Always $\\rho(n) \\ge 1$; $1$ means optimal."
+  },
+  {
+    "front": "APPROX-VERTEX-COVER(G) (CLRS 35.1, Theorem 35.1)",
+    "back": "Repeatedly picks an arbitrary uncovered edge $(u, v)$, adds both $u, v$ to $C$, and deletes all incident edges in $O(V + E)$ time. Picked edges $A$ form a maximal matching, so $|C^*| \\ge |A|$ and $|C| = 2|A| \\le 2|C^*|$."
+  },
+  {
+    "front": "APPROX-TSP-TOUR(G, c) with triangle inequality (CLRS 35.2.1, Theorem 35.2)",
+    "back": "Computes an MST $T$ via MST-PRIM and returns its preorder walk tour $H$ in $\\Theta(V^2)$ time. Since $c(T) \\le c(H^*)$, full walk $c(W) = 2c(T)$, and triangle inequality gives $c(H) \\le c(W) \\le 2c(H^*)$, it is a $2$-approximation."
+  },
+  {
+    "front": "Inapproximability of general TSP (CLRS 35.2.2, Theorem 35.3)",
+    "back": "If $\\text{P} \\ne \\text{NP}$, no polynomial-time $\\rho$-approximation exists for general TSP for any constant $\\rho \\ge 1$. Assigning cost $1$ to edges of $G$ and $\\rho|V| + 1$ to non-edges creates a gap deciding HAM-CYCLE."
+  }
+]
