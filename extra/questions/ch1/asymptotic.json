@@ -1,0 +1,158 @@
+[
+  {
+    "question": "A student claims: \"Merge sort is $O(n \\lg n)$, and $O$ always means worst-case running time.\" What is wrong with this claim?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$O$ always refers to best-case running time, while $\\Omega$ refers to worst-case.",
+        "correct": false,
+        "feedback": "Neither $O$ nor $\\Omega$ is tied to best-case or worst-case inputs; both bound arbitrary functions asymptotically."
+      },
+      {
+        "answer": "Merge sort's worst-case running time is $\\Theta(n^2)$, not $O(n \\lg n)$.",
+        "correct": false,
+        "feedback": "Merge sort runs in $\\Theta(n \\lg n)$ time in all cases, including the worst case."
+      },
+      {
+        "answer": "$O$ denotes an asymptotic upper bound on any function (best, average, or worst case), not specifically worst case.",
+        "correct": true,
+        "feedback": "For instance, insertion sort's best-case time is $O(n)$ and its worst-case time is $\\Omega(n^2)$; upper/lower bounds are orthogonal to input cases."
+      },
+      {
+        "answer": "Asymptotic notation cannot be applied to worst-case running time at all.",
+        "correct": false,
+        "feedback": "We routinely express worst-case running times using $O$, $\\Omega$, and $\\Theta$."
+      }
+    ]
+  },
+  {
+    "question": "How do $2^{n+1}$ and $2^{2n}$ compare asymptotically to $2^n$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$2^{n+1} = \\Theta(2^n)$ and $2^{2n} = \\omega(2^n)$.",
+        "correct": true,
+        "feedback": "Since $2^{n+1} = 2 \\cdot 2^n$, it differs by a constant factor; meanwhile $2^{2n}/2^n = 2^n \\to \\infty$, so $2^{2n} = \\omega(2^n)$."
+      },
+      {
+        "answer": "Both $2^{n+1}$ and $2^{2n}$ are $O(2^n)$.",
+        "correct": false,
+        "feedback": "$2^{2n} = 4^n$ grows exponentially faster than $2^n$, so no constant $c$ satisfies $4^n \\le c \\cdot 2^n$ for all large $n$."
+      },
+      {
+        "answer": "Neither $2^{n+1}$ nor $2^{2n}$ is $O(2^n)$.",
+        "correct": false,
+        "feedback": "Adding 1 to the exponent multiplies $2^n$ by the constant 2, so $2^{n+1} = O(2^n)$ holds with $c = 2$."
+      },
+      {
+        "answer": "$2^{n+1} = o(2^n)$ and $2^{2n} = \\Theta(2^n)$.",
+        "correct": false,
+        "feedback": "The ratio $2^{n+1}/2^n = 2$ does not approach 0, and $2^{2n}/2^n = 2^n$ is unbounded."
+      }
+    ]
+  },
+  {
+    "question": "Which ordering lists the functions strictly from slowest to fastest growth, so each function is $o$ of the next?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$\\sqrt{n},\\; \\lg^2 n,\\; n^2,\\; n^{\\lg \\lg n},\\; 2^n$",
+        "correct": false,
+        "feedback": "Any positive power of $n$ grows faster than any polylogarithmic function, so $\\lg^2 n = o(\\sqrt{n})$."
+      },
+      {
+        "answer": "$\\lg^2 n,\\; \\sqrt{n},\\; n^{\\lg \\lg n},\\; n^2,\\; 2^n$",
+        "correct": false,
+        "feedback": "Since $\\lg \\lg n \\to \\infty$, $n^{\\lg \\lg n}$ eventually exceeds $n^2$ and every fixed polynomial."
+      },
+      {
+        "answer": "$\\lg^2 n,\\; \\sqrt{n},\\; n^2,\\; 2^n,\\; n^{\\lg \\lg n}$",
+        "correct": false,
+        "feedback": "Taking $\\lg$ gives $(\\lg n)(\\lg \\lg n)$ versus $n$, so $n^{\\lg \\lg n} = o(2^n)$."
+      },
+      {
+        "answer": "$\\lg^2 n,\\; \\sqrt{n},\\; n^2,\\; n^{\\lg \\lg n},\\; 2^n$",
+        "correct": true,
+        "feedback": "Polylogarithmic $<$ polynomial $<$ superpolynomial $n^{\\lg \\lg n}$ $<$ exponential $2^n$, with every consecutive ratio going to 0."
+      }
+    ]
+  },
+  {
+    "question": "What is the key quantifier difference between $f(n) = O(g(n))$ and $f(n) = o(g(n))$ for asymptotically positive functions?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$o(g(n))$ requires the bound to hold for $n_0 = 1$, while $O(g(n))$ allows any $n_0 > 0$.",
+        "correct": false,
+        "feedback": "Both definitions allow an arbitrary threshold $n_0 > 0$ (which may depend on $c$ in the case of $o$)."
+      },
+      {
+        "answer": "$O(g(n))$ requires $f(n) \\le c g(n)$ for some $c > 0$, whereas $o(g(n))$ requires $f(n) < c g(n)$ for every $c > 0$.",
+        "correct": true,
+        "feedback": "Changing $\\exists c > 0$ to $\\forall c > 0$ forces $\\lim_{n\\to\\infty} f(n)/g(n) = 0$, making $o(g(n))$ a strict upper bound."
+      },
+      {
+        "answer": "$O(g(n))$ requires $\\lim_{n\\to\\infty} f(n)/g(n) = 1$, whereas $o(g(n))$ allows any finite limit.",
+        "correct": false,
+        "feedback": "$O(g(n))$ allows any bounded ratio (even without a limit), while $o(g(n))$ forces the limit to be 0."
+      },
+      {
+        "answer": "$o(g(n))$ means $f(n)$ is both $O(g(n))$ and $\\Omega(g(n))$.",
+        "correct": false,
+        "feedback": "Being both $O(g(n))$ and $\\Omega(g(n))$ defines $\\Theta(g(n))$, which is disjoint from $o(g(n))$."
+      }
+    ]
+  },
+  {
+    "question": "For any two asymptotically positive functions $f(n)$ and $g(n)$, must either $f(n) = O(g(n))$ or $f(n) = \\Omega(g(n))$ hold?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Yes, because real numbers satisfy trichotomy for every $n$.",
+        "correct": false,
+        "feedback": "Pointwise trichotomy at each $n$ does not force one inequality to hold uniformly for all $n \\ge n_0$."
+      },
+      {
+        "answer": "Yes, as long as both functions are continuous and positive.",
+        "correct": false,
+        "feedback": "Continuous positive functions can still oscillate infinitely often above and below each other."
+      },
+      {
+        "answer": "No; for example, $f(n) = n$ and $g(n) = n^{1 + \\sin n}$ are asymptotically incomparable.",
+        "correct": true,
+        "feedback": "As $n$ grows, $1 + \\sin n$ oscillates between $0$ and $2$, so $g(n)/f(n)$ repeatedly becomes arbitrarily large and arbitrarily small."
+      },
+      {
+        "answer": "No, because constant factors prevent comparing $n$ and $2n$.",
+        "correct": false,
+        "feedback": "$n$ and $2n$ are easily comparable: $n = \\Theta(2n)$, so both $O$ and $\\Omega$ hold."
+      }
+    ]
+  },
+  {
+    "question": "Which asymptotic statements are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "$3n^2 + 100n = O(n^3)$",
+        "correct": true,
+        "feedback": "$O(n^3)$ is an upper bound (not necessarily tight), and $3n^2 + 100n \\le n^3$ for all sufficiently large $n$."
+      },
+      {
+        "answer": "$\\lg(n!) = \\Theta(n \\lg n)$",
+        "correct": true,
+        "feedback": "By Stirling's approximation (or bounding $n!$ between $(n/2)^{n/2}$ and $n^n$), $\\lg(n!)$ grows as $\\Theta(n \\lg n)$."
+      },
+      {
+        "answer": "$n^2 = o(n^2)$",
+        "correct": false,
+        "feedback": "The limit $\\lim_{n\\to\\infty} n^2 / n^2 = 1 \\ne 0$, so $n^2$ is $\\Theta(n^2)$ and not $o(n^2)$."
+      },
+      {
+        "answer": "$f(n) = \\Theta(g(n))$ if and only if $f(n) = O(g(n))$ and $f(n) = \\Omega(g(n))$.",
+        "correct": true,
+        "feedback": "This is CLRS Theorem 3.1: matching asymptotic upper and lower bounds are equivalent to a $\\Theta$-bound."
+      }
+    ]
+  }
+]

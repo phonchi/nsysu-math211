@@ -1,0 +1,132 @@
+[
+  {
+    "question": "Trace INSERTION-SORT(A, 4) on $A = [4, 2, 5, 1]$. How many element shifts (A[j + 1] = A[j]) occur in total?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "3 shifts",
+        "correct": false,
+        "feedback": "Element 2 shifts past 4 (1 shift) and element 1 shifts past 5, 4, and 2 (3 shifts), totaling more than 3."
+      },
+      {
+        "answer": "6 shifts",
+        "correct": false,
+        "feedback": "Six shifts is the worst-case maximum $4(3)/2$ for a reverse-sorted array, whereas $A$ already has 5 in place."
+      },
+      {
+        "answer": "4 shifts",
+        "correct": true,
+        "feedback": "Iteration $i=2$ shifts 4 once, $i=3$ performs 0 shifts, and $i=4$ shifts 5, 4, and 2, giving $1+0+3=4$ shifts."
+      },
+      {
+        "answer": "5 shifts",
+        "correct": false,
+        "feedback": "Element 5 requires zero shifts because $4 > 5$ is false immediately, so only 4 elements are shifted overall."
+      }
+    ]
+  },
+  {
+    "question": "INSERTION-SORT(A, n) runs on an already sorted array of $n$ distinct keys. How many times is the while loop condition evaluated?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$n - 1$ times",
+        "correct": true,
+        "feedback": "For each $i$ from $2$ to $n$, the condition $A[j] > \\text{key}$ fails on the first check, so $t_i = 1$ and $\\sum_{i=2}^{n} 1 = n - 1$."
+      },
+      {
+        "answer": "$0$ times",
+        "correct": false,
+        "feedback": "The outer loop still runs $n - 1$ iterations, and each iteration must evaluate the while condition once to see it is false."
+      },
+      {
+        "answer": "$n(n - 1)/2$ times",
+        "correct": false,
+        "feedback": "$n(n-1)/2$ is the worst-case number of shifts (lines 6–7). The line-5 test runs $\\sum_{i=2}^{n} t_i$ times: $n(n+1)/2 - 1$ in the worst case, and only $n - 1$ when the array is already sorted."
+      },
+      {
+        "answer": "$n \\lg n$ times",
+        "correct": false,
+        "feedback": "Insertion sort scans linearly backward rather than using binary splits, so its best-case check count is linear, not $n \\lg n$."
+      }
+    ]
+  },
+  {
+    "question": "In the CLRS RAM model, why is the word size bounded (e.g., $O(\\lg n)$ bits) rather than allowing arbitrary-precision arithmetic in $O(1)$ time?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Because the RAM model does not support negative numbers or subtraction.",
+        "correct": false,
+        "feedback": "Standard RAM instructions include integer arithmetic with negative numbers; the restriction is about bit width, not sign."
+      },
+      {
+        "answer": "Because INSERTION-SORT fails to terminate if array elements exceed $\\lg n$ bits.",
+        "correct": false,
+        "feedback": "Insertion sort's correctness depends only on pairwise comparisons, not on a specific word-size limit."
+      },
+      {
+        "answer": "Because unbounded words would enable concurrent multi-threaded execution.",
+        "correct": false,
+        "feedback": "Concurrency is separately excluded by the sequential execution assumption, not by the word-size limit."
+      },
+      {
+        "answer": "Because constant-time arbitrary-precision operations could pack and process massive data in one step unrealistically.",
+        "correct": true,
+        "feedback": "Without a word-size bound, repeated squaring could create huge integers in $O(1)$ steps per operation and distort real computational cost."
+      }
+    ]
+  },
+  {
+    "question": "On a strictly decreasing array of length $n$, how many times does INSERTION-SORT(A, n) execute the shift A[j + 1] = A[j]?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$n(n + 1)/2$",
+        "correct": false,
+        "feedback": "For iteration $i$, $A[i]$ shifts past $i - 1$ elements (not $i$), so the sum starts at $1$ and ends at $n - 1$."
+      },
+      {
+        "answer": "$n(n - 1)/2$",
+        "correct": true,
+        "feedback": "Each $A[i]$ for $i = 2, \\dots, n$ moves past all $i - 1$ preceding elements, giving $\\sum_{i=2}^{n} (i - 1) = n(n - 1)/2$ shifts."
+      },
+      {
+        "answer": "$(n - 1)^2$",
+        "correct": false,
+        "feedback": "The inner loop runs at most $i - 1$ times per iteration, not $n - 1$ times on every iteration."
+      },
+      {
+        "answer": "$n^2 / 4$",
+        "correct": false,
+        "feedback": "Roughly $n^2 / 4$ is the average-case shift count on a random permutation, half of the worst-case count."
+      }
+    ]
+  },
+  {
+    "question": "Which statements accurately reflect the CLRS 4e RAM model and running-time analysis of INSERTION-SORT? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "Primitive RAM instructions execute sequentially, each taking constant time.",
+        "correct": true,
+        "feedback": "The RAM model assumes single-processor sequential execution with constant cost for basic arithmetic, data movement, and control instructions."
+      },
+      {
+        "answer": "Because INSERTION-SORT takes $\\Theta(n)$ time on sorted input, its worst-case running time is $\\Theta(n)$.",
+        "correct": false,
+        "feedback": "Sorted input gives the best case; worst-case analysis maximizes over all inputs of size $n$, yielding $\\Theta(n^2)$ for insertion sort."
+      },
+      {
+        "answer": "Worst-case analysis guarantees an upper bound on running time for every input of size $n$.",
+        "correct": true,
+        "feedback": "Knowing the worst-case time ensures the algorithm never takes longer than that bound on any input of length $n$."
+      },
+      {
+        "answer": "Changing $A[j] > \\text{key}$ to $A[j] \\ge \\text{key}$ still sorts the array, though it breaks stability.",
+        "correct": true,
+        "feedback": "Using $\\ge$ shifts equal elements past key, which keeps the output sorted but reverses equal keys' relative order."
+      }
+    ]
+  }
+]

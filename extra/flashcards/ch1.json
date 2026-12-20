@@ -1,0 +1,74 @@
+[
+  {
+    "front": "RAM model (Random-Access Machine)",
+    "back": "An idealized single-processor model where instructions execute sequentially with no concurrency, primitive arithmetic/data/control operations take constant time, and word size is bounded (e.g., $O(\\lg n)$ bits)."
+  },
+  {
+    "front": "Worst-case vs. best-case running time",
+    "back": "Worst-case time is the maximum running time over all inputs of size $n$ (a guaranteed upper bound); best-case time is the minimum over all inputs of size $n$."
+  },
+  {
+    "front": "INSERTION-SORT(A, n) running time",
+    "back": "Best case (already sorted) is $\\Theta(n)$ with $n - 1$ inner-loop checks. Worst case (reverse sorted) and average case are $\\Theta(n^2)$, with up to $n(n - 1)/2$ shifts."
+  },
+  {
+    "front": "Loop invariant",
+    "back": "A logical assertion about program variables that holds before every iteration of a loop and is used to prove correctness via initialization, maintenance, and termination."
+  },
+  {
+    "front": "Initialization (loop invariant)",
+    "back": "The first step of a loop-invariant proof: show the invariant is true prior to the first iteration of the loop (analogous to an induction base case)."
+  },
+  {
+    "front": "Maintenance (loop invariant)",
+    "back": "The second step of a loop-invariant proof: show that if the invariant holds before an iteration, it remains true before the next iteration (analogous to an inductive step)."
+  },
+  {
+    "front": "Termination (loop invariant)",
+    "back": "The third step in CLRS 4e: show the loop actually terminates, and combine the loop-exit condition with the invariant to establish the algorithm's desired output property."
+  },
+  {
+    "front": "INSERTION-SORT(A, n) loop invariant (CLRS 4e)",
+    "back": "At the start of each iteration of for i = 2 to n, subarray $A[1 : i - 1]$ consists of the elements originally in $A[1 : i - 1]$, but in sorted order."
+  },
+  {
+    "front": "$O(g(n))$ (Big-O notation)",
+    "back": "Asymptotic upper bound: $f(n) = O(g(n))$ if there exist constants $c > 0$ and $n_0 > 0$ such that $0 \\le f(n) \\le c g(n)$ for all $n \\ge n_0$. Applies to any function, not just worst case."
+  },
+  {
+    "front": "$\\Omega(g(n))$ (Big-Omega notation)",
+    "back": "Asymptotic lower bound: $f(n) = \\Omega(g(n))$ if there exist constants $c > 0$ and $n_0 > 0$ such that $0 \\le c g(n) \\le f(n)$ for all $n \\ge n_0$."
+  },
+  {
+    "front": "$\\Theta(g(n))$ (Big-Theta notation)",
+    "back": "Asymptotically tight bound: $f(n) = \\Theta(g(n))$ if and only if $f(n) = O(g(n))$ and $f(n) = \\Omega(g(n))$ (i.e., $0 \\le c_1 g(n) \\le f(n) \\le c_2 g(n)$ for all $n \\ge n_0$)."
+  },
+  {
+    "front": "$o(g(n))$ (Little-o notation)",
+    "back": "Asymptotically non-tight upper bound: for every constant $c > 0$, there exists $n_0 > 0$ such that $0 \\le f(n) < c g(n)$ for all $n \\ge n_0$. Equivalently, $\\lim_{n\\to\\infty} f(n)/g(n) = 0$."
+  },
+  {
+    "front": "$\\omega(g(n))$ (Little-omega notation)",
+    "back": "Asymptotically non-tight lower bound: for every constant $c > 0$, there exists $n_0 > 0$ such that $0 \\le c g(n) < f(n)$ for all $n \\ge n_0$. Equivalently, $\\lim_{n\\to\\infty} f(n)/g(n) = \\infty$."
+  },
+  {
+    "front": "Asymptotic incomparability",
+    "back": "Not all positive functions are comparable under $O$ and $\\Omega$; for example, $f(n) = n$ and $g(n) = n^{1 + \\sin n}$ oscillate so neither $f = O(g)$ nor $f = \\Omega(g)$ holds."
+  },
+  {
+    "front": "Blocking pair (instability)",
+    "back": "An unmatched proposer-receiver pair $(m, w)$ such that $m$ strictly prefers $w$ to $m$'s assigned partner AND $w$ strictly prefers $m$ to $w$'s assigned partner."
+  },
+  {
+    "front": "Stable matching",
+    "back": "A perfect matching between $n$ proposers and $n$ receivers that contains no blocking pairs."
+  },
+  {
+    "front": "Gale–Shapley algorithm",
+    "back": "Deferred-acceptance algorithm where free proposers propose down their preference lists and receivers greedily keep their best proposal so far. Terminates in at most $n^2$ proposals with a stable matching."
+  },
+  {
+    "front": "Proposer-optimal and receiver-pessimal",
+    "back": "Every execution of Gale–Shapley gives each proposer their highest-ranked valid partner (best across all stable matchings) and each receiver their lowest-ranked valid partner, regardless of proposal order."
+  }
+]

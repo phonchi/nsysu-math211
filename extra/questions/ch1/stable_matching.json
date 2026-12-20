@@ -1,0 +1,132 @@
+[
+  {
+    "question": "Preferences: $m_1: w_1 > w_2$, $m_2: w_1 > w_2$; $w_1: m_2 > m_1$, $w_2: m_1 > m_2$. Why is $M = \\{(m_1, w_1), (m_2, w_2)\\}$ unstable?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$(m_1, w_2)$ is a blocking pair because $w_2$ prefers $m_1$ to $m_2$.",
+        "correct": false,
+        "feedback": "Although $w_2$ prefers $m_1$, $m_1$ prefers his current partner $w_1$ to $w_2$, so $(m_1, w_2)$ is not blocking."
+      },
+      {
+        "answer": "$(m_2, w_1)$ is a blocking pair because $m_2$ prefers $w_1$ to $w_2$ and $w_1$ prefers $m_2$ to $m_1$.",
+        "correct": true,
+        "feedback": "Both $m_2$ and $w_1$ strictly prefer each other over their assigned partners in $M$, which is the exact definition of a blocking pair."
+      },
+      {
+        "answer": "It is unstable simply because $m_2$ received his second choice.",
+        "correct": false,
+        "feedback": "Receiving a lower-ranked partner does not create instability unless a mutually preferred partner also wants to switch."
+      },
+      {
+        "answer": "$M$ is actually stable because every participant is matched.",
+        "correct": false,
+        "feedback": "Being a perfect matching is necessary for stability, but it still fails when a blocking pair exists."
+      }
+    ]
+  },
+  {
+    "question": "Why does the Gale–Shapley algorithm terminate after at most $n^2$ proposals with $n$ proposers and $n$ receivers?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Each of the $n$ proposers proposes to each of the $n$ receivers at most once, and each iteration makes one proposal.",
+        "correct": true,
+        "feedback": "Proposers work strictly down their preference lists without repeating a receiver, bounding total proposals by $n \\cdot n = n^2$."
+      },
+      {
+        "answer": "Each receiver can become engaged at most once during the algorithm.",
+        "correct": false,
+        "feedback": "A receiver stays engaged once proposed to, but can trade up and switch partners up to $n - 1$ times."
+      },
+      {
+        "answer": "After $n$ proposals, every proposer must be matched.",
+        "correct": false,
+        "feedback": "Multiple proposers can propose to the same receiver, causing rejections and requiring more than $n$ proposals."
+      },
+      {
+        "answer": "The algorithm uses a fixed nested loop that always executes exactly $n^2$ iterations.",
+        "correct": false,
+        "feedback": "Gale–Shapley stops as soon as no proposer is free, which can take as few as $n$ proposals."
+      }
+    ]
+  },
+  {
+    "question": "In the stability proof for Gale–Shapley, suppose proposer $m$ prefers $w$ to his final partner $w'$. Why is $(m, w)$ not a blocking pair?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Because receivers never reject any proposal once they are engaged.",
+        "correct": false,
+        "feedback": "Receivers frequently reject proposals whenever they prefer their current partner over the new proposer."
+      },
+      {
+        "answer": "Because $m$ never proposes to any receiver ranked above $w'$.",
+        "correct": false,
+        "feedback": "Proposers propose in strictly decreasing order of preference, so $m$ must have proposed to $w$ before proposing to $w'$."
+      },
+      {
+        "answer": "Because Gale–Shapley guarantees every proposer receives their first choice.",
+        "correct": false,
+        "feedback": "Two proposers can share the same first choice, so not all proposers can receive their top-ranked receiver."
+      },
+      {
+        "answer": "Because $m$ proposed to $w$ earlier, so $w$ rejected or left $m$ for someone she strictly prefers, and her partner only improves.",
+        "correct": true,
+        "feedback": "Since a receiver's partner monotonically improves, $w$'s final partner is strictly better than $m$ on $w$'s list."
+      }
+    ]
+  },
+  {
+    "question": "Which statement about the output of the Gale–Shapley algorithm is TRUE?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Picking free proposers in a different order can produce a different stable matching.",
+        "correct": false,
+        "feedback": "Every execution with the same proposing side produces the exact same proposer-optimal stable matching."
+      },
+      {
+        "answer": "Every instance has a unique stable matching, so swapping who proposes gives the same result.",
+        "correct": false,
+        "feedback": "Instances can have multiple stable matchings; swapping proposers and receivers switches from proposer-optimal to receiver-optimal."
+      },
+      {
+        "answer": "Regardless of the order free proposers are chosen, it always returns the unique proposer-optimal and receiver-pessimal stable matching.",
+        "correct": true,
+        "feedback": "Every proposer gets their best valid partner and every receiver gets their worst valid partner, independent of execution order."
+      },
+      {
+        "answer": "It always minimizes the sum of preference ranks across all $2n$ participants.",
+        "correct": false,
+        "feedback": "Gale–Shapley optimizes for the proposing side at the expense of the receiving side, not total rank sum."
+      }
+    ]
+  },
+  {
+    "question": "Which statements are TRUE about the Gale–Shapley algorithm? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "Once a receiver becomes engaged, they never become free again, and their partner's rank never worsens.",
+        "correct": true,
+        "feedback": "Receivers only accept a new proposal if it strictly beats their current engagement, ensuring monotonic improvement."
+      },
+      {
+        "answer": "Once a proposer becomes engaged, their partner's rank never worsens.",
+        "correct": false,
+        "feedback": "An engaged proposer can be rejected later when their partner receives a better proposal, forcing the proposer down their list."
+      },
+      {
+        "answer": "Every instance with $n$ proposers and $n$ receivers admits at least one stable matching.",
+        "correct": true,
+        "feedback": "Because Gale–Shapley always terminates with a perfect stable matching, it constructively proves existence for every instance."
+      },
+      {
+        "answer": "If any proposer ends up with their last choice, the matching must contain a blocking pair.",
+        "correct": false,
+        "feedback": "A stable matching can assign a proposer their last choice if every higher-ranked receiver prefers their own partner."
+      }
+    ]
+  }
+]

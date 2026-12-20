@@ -1,0 +1,132 @@
+[
+  {
+    "question": "Suppose we state INSERTION-SORT's loop invariant as only: \"At iteration $i$, $A[1 : i - 1]$ is sorted.\" Why is this insufficient?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "It fails initialization because $A[1 : 1]$ is not sorted.",
+        "correct": false,
+        "feedback": "A single-element subarray $A[1 : 1]$ is trivially sorted, so initialization still holds."
+      },
+      {
+        "answer": "It omits that $A[1 : i - 1]$ must contain the elements originally in $A[1 : i - 1]$.",
+        "correct": true,
+        "feedback": "Without preserving the original elements, an algorithm that overwrote $A[1 : n]$ with zeros would satisfy the invariant yet fail to sort."
+      },
+      {
+        "answer": "It fails maintenance whenever key is smaller than $A[1]$.",
+        "correct": false,
+        "feedback": "Inserting key at position 1 still leaves $A[1 : i]$ sorted, so maintenance of the weaker claim still holds."
+      },
+      {
+        "answer": "It cannot be used with 1-indexed arrays in CLRS pseudocode.",
+        "correct": false,
+        "feedback": "Indexing convention has nothing to do with the missing permutation requirement."
+      }
+    ]
+  },
+  {
+    "question": "In INSERTION-SORT(A, n) (for i = 2 to n), which value of $i$ at termination combines with the invariant on $A[1 : i - 1]$ to prove $A[1 : n]$ is sorted?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$i = n + 1$",
+        "correct": true,
+        "feedback": "The for loop terminates when $i$ exceeds $n$, i.e., $i = n + 1$; substituting into $A[1 : i - 1]$ gives $A[1 : n]$."
+      },
+      {
+        "answer": "$i = n$",
+        "correct": false,
+        "feedback": "At the start of $i = n$, only $A[1 : n - 1]$ is guaranteed sorted; the final iteration still must insert $A[n]$."
+      },
+      {
+        "answer": "$i = n - 1$",
+        "correct": false,
+        "feedback": "Stopping at $i = n - 1$ would leave the last two elements potentially out of order."
+      },
+      {
+        "answer": "$i = 2$",
+        "correct": false,
+        "feedback": "$i = 2$ is the value used for initialization, before the first iteration begins."
+      }
+    ]
+  },
+  {
+    "question": "If we mistakenly change for i = 2 to n in INSERTION-SORT(A, n) to for i = 3 to n, which loop-invariant property breaks?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Maintenance breaks on every iteration.",
+        "correct": false,
+        "feedback": "If $A[1 : i - 1]$ were already sorted before iteration $i$, the body would still correctly insert $A[i]$."
+      },
+      {
+        "answer": "Termination breaks because the loop becomes infinite.",
+        "correct": false,
+        "feedback": "The loop counter $i$ still increments by 1 up to $n + 1$, so the loop terminates."
+      },
+      {
+        "answer": "No property breaks, because a two-element prefix is always sorted.",
+        "correct": false,
+        "feedback": "A two-element subarray $A[1 : 2]$ need not be sorted; for example, $A = [5, 2, 3]$ fails immediately."
+      },
+      {
+        "answer": "Initialization breaks, because $A[1 : 2]$ is not guaranteed sorted before $i = 3$.",
+        "correct": true,
+        "feedback": "Before the first iteration at $i = 3$, the invariant claims $A[1 : 2]$ is sorted, which fails whenever $A[1] > A[2]$."
+      }
+    ]
+  },
+  {
+    "question": "In MERGE(A, p, q, r), what does the main while loop invariant assert about $A[p : k - 1]$ before each iteration?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$A[p : k - 1]$ contains all elements of $L$ followed by all elements of $R$.",
+        "correct": false,
+        "feedback": "Elements from $L$ and $R$ are interleaved by value, not concatenated in separate blocks."
+      },
+      {
+        "answer": "Subarrays $L$ and $R$ have the same number of uncopied elements remaining.",
+        "correct": false,
+        "feedback": "Elements may be drawn repeatedly from one subarray, so remaining lengths can differ arbitrarily."
+      },
+      {
+        "answer": "$A[p : k - 1]$ holds the $k - p$ smallest elements of $L$ and $R$ in sorted order.",
+        "correct": true,
+        "feedback": "Together with $L[i]$ and $R[j]$ being the smallest uncopied elements of $L$ and $R$, this ensures the next chosen element extends the sorted prefix."
+      },
+      {
+        "answer": "The entire subarray $A[p : r]$ is already sorted before the loop starts.",
+        "correct": false,
+        "feedback": "Only the two halves $A[p : q]$ and $A[q + 1 : r]$ are individually sorted beforehand."
+      }
+    ]
+  },
+  {
+    "question": "Which statements about loop-invariant proofs in CLRS 4e are true? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "Initialization and maintenance work like base case and inductive step in mathematical induction.",
+        "correct": true,
+        "feedback": "Initialization proves the base case before iteration 1, and maintenance proves the inductive step from one iteration to the next."
+      },
+      {
+        "answer": "Proving initialization and maintenance automatically proves that any while loop terminates.",
+        "correct": false,
+        "feedback": "An infinite while loop can preserve an invariant forever; termination must be established separately."
+      },
+      {
+        "answer": "The termination step shows the loop ends and uses the exit condition with the invariant to prove correctness.",
+        "correct": true,
+        "feedback": "CLRS 4e requires showing the loop terminates and then applying the invariant at the exit state."
+      },
+      {
+        "answer": "A loop invariant must remain true after every single statement inside the loop body.",
+        "correct": false,
+        "feedback": "An invariant may be temporarily broken mid-iteration as long as the loop body restores it before the next iteration starts."
+      }
+    ]
+  }
+]
