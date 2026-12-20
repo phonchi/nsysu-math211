@@ -1,0 +1,74 @@
+[
+  {
+    "front": "Optimal substructure of shortest paths (CLRS Lemma 22.1)",
+    "back": "Every subpath of a shortest path is itself a shortest path between its endpoints. This property underpins relaxation-based SSSP algorithms and dynamic programming for APSP."
+  },
+  {
+    "front": "INITIALIZE-SINGLE-SOURCE(G, s) & RELAX(u, v, w) (CLRS Ch. 22)",
+    "back": "Initialization sets $v.d = \\infty$, $v.\\pi = \\text{NIL}$ for all $v$ and $s.d = 0$ in $\\Theta(V)$ time. RELAX(u, v, w) checks if $v.d > u.d + w(u, v)$ and, if so, updates $v.d$ and sets $v.\\pi = u$ in $O(1)$ time."
+  },
+  {
+    "front": "Triangle inequality (CLRS Lemma 22.10)",
+    "back": "For any edge $(u, v) \\in E$ and source $s$, $\\delta(s, v) \\le \\delta(s, u) + w(u, v)$."
+  },
+  {
+    "front": "Upper-bound & no-path properties (CLRS Lemma 22.11, Corollary 22.12)",
+    "back": "Upper-bound: after initialization and any sequence of relaxations, $v.d \\ge \\delta(s, v)$ for all $v$, and once $v.d = \\delta(s, v)$ it never changes. No-path: if $v$ is unreachable from $s$, $v.d = \\delta(s, v) = \\infty$ always."
+  },
+  {
+    "front": "Convergence property (CLRS Lemma 22.14)",
+    "back": "If $s \\leadsto u \\to v$ is a shortest path in $G$ and $u.d = \\delta(s, u)$ prior to calling RELAX(u, v, w), then $v.d = \\delta(s, v)$ at all times afterward."
+  },
+  {
+    "front": "Path-relaxation property (CLRS Lemma 22.15)",
+    "back": "If $p = \\langle v_0, v_1, \\dots, v_k \\rangle$ is a shortest path from $s = v_0$ to $v_k$ and its edges are relaxed in order $(v_0, v_1), \\dots, (v_{k-1}, v_k)$ (even with other relaxations intermixed), then $v_k.d = \\delta(s, v_k)$."
+  },
+  {
+    "front": "Predecessor-subgraph property (CLRS Lemma 22.17)",
+    "back": "Assuming no negative-weight cycles are reachable from $s$, once $v.d = \\delta(s, v)$ for all $v \\in V$, the predecessor subgraph $G_\\pi$ is a shortest-paths tree rooted at $s$."
+  },
+  {
+    "front": "BELLMAN-FORD(G, w, s) (CLRS 22.1, Theorem 22.4)",
+    "back": "Solves SSSP with arbitrary real weights by relaxing every edge in $|V| - 1$ passes, then checking for a reachable negative-weight cycle. Runs in $O(V^2 + VE)$ time on adjacency lists ($O(VE)$ when $|E| = \\Omega(V)$)."
+  },
+  {
+    "front": "Negative-cycle detection in BELLMAN-FORD (CLRS 22.1)",
+    "back": "After $|V| - 1$ passes, if any edge $(u, v) \\in E$ still satisfies $v.d > u.d + w(u, v)$, BELLMAN-FORD returns FALSE; otherwise TRUE. Detects only negative-weight cycles reachable from $s$."
+  },
+  {
+    "front": "DAG-SHORTEST-PATHS(G, w, s) (CLRS 22.2, Theorem 22.5)",
+    "back": "Topologically sorts the dag, initializes single source, and relaxes all outgoing edges of each vertex in topological order. Handles negative edge weights (no cycles exist) and runs in $\\Theta(V + E)$ time."
+  },
+  {
+    "front": "DIJKSTRA(G, w, s) (CLRS 22.3)",
+    "back": "Greedy SSSP algorithm for nonnegative edge weights ($w \\ge 0$). Maintains finished set $S$ and min-priority queue $Q = V - S$ keyed by $v.d$; repeatedly extracts min $u$, adds $u$ to $S$, and relaxes outgoing edges."
+  },
+  {
+    "front": "Why DIJKSTRA fails on negative edge weights (CLRS Theorem 22.6)",
+    "back": "Correctness relies on $\\delta(s, y) \\le \\delta(s, u)$ for the first non-$S$ vertex $y$ on a shortest $s \\leadsto u$ path. A negative edge on $y \\leadsto u$ can violate this, letting $u$ be finalized prematurely."
+  },
+  {
+    "front": "DIJKSTRA running times (CLRS 22.3)",
+    "back": "Makes $|V|$ EXTRACT-MIN and at most $|E|$ DECREASE-KEY calls: $O(V^2)$ with an array, $O((V + E) \\lg V)$ with a binary min-heap ($O(E \\lg V)$ if $|E| = \\Omega(V)$), and $O(V \\lg V + E)$ with a Fibonacci heap."
+  },
+  {
+    "front": "FLOYD-WARSHALL recurrence (CLRS 23.2, eq. 23.6)",
+    "back": "$d_{ij}^{(k)}$ is the shortest-path weight from $i$ to $j$ using only intermediate vertices in $\\{1, \\dots, k\\}$: $d_{ij}^{(0)} = w_{ij}$, and $d_{ij}^{(k)} = \\min(d_{ij}^{(k-1)}, d_{ik}^{(k-1)} + d_{kj}^{(k-1)})$ for $k \\ge 1$."
+  },
+  {
+    "front": "FLOYD-WARSHALL time and space complexity (CLRS 23.2, Ex. 23.2-4)",
+    "back": "Runs in $\\Theta(V^3)$ time with small constant factors and allows negative edges (no negative cycles). Uses $\\Theta(V^3)$ space as written, or $\\Theta(V^2)$ space in place (FLOYD-WARSHALL') by dropping superscripts."
+  },
+  {
+    "front": "FLOYD-WARSHALL predecessor matrix $\\Pi^{(k)}$ (CLRS eq. 23.7–23.8)",
+    "back": "$\\pi_{ij}^{(0)} = \\text{NIL}$ if $i = j$ or $w_{ij} = \\infty$, else $i$. For $k \\ge 1$, $\\pi_{ij}^{(k)} = \\pi_{kj}^{(k-1)}$ if $d_{ij}^{(k-1)} > d_{ik}^{(k-1)} + d_{kj}^{(k-1)}$ (strict inequality), otherwise $\\pi_{ij}^{(k-1)}$."
+  },
+  {
+    "front": "Negative-cycle detection in FLOYD-WARSHALL (CLRS Ex. 23.2-6)",
+    "back": "Graph $G$ contains a negative-weight cycle if and only if some diagonal entry satisfies $d_{ii}^{(n)} < 0$ at termination (since $d_{ii}^{(0)} = 0$ and any negative cycle through $i$ yields a negative $i \\leadsto i$ path)."
+  },
+  {
+    "front": "TRANSITIVE-CLOSURE(G, n) (CLRS 23.2, eq. 23.9)",
+    "back": "Computes reachability matrix $T^{(n)}$ in $\\Theta(V^3)$ time via $t_{ij}^{(0)} = 1$ iff $i = j$ or $(i, j) \\in E$, and $t_{ij}^{(k)} = t_{ij}^{(k-1)} \\lor (t_{ik}^{(k-1)} \\land t_{kj}^{(k-1)})$."
+  }
+]

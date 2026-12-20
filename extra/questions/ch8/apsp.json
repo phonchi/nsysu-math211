@@ -1,0 +1,132 @@
+[
+  {
+    "question": "In CLRS FLOYD-WARSHALL recurrence (23.6), $d_{ij}^{(k)} = \\min(d_{ij}^{(k-1)}, d_{ik}^{(k-1)} + d_{kj}^{(k-1)})$, what does the superscript $k$ mean?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "The shortest path from $i$ to $j$ uses at most $k$ edges.",
+        "correct": false,
+        "feedback": "Bounding the edge count is the Section 23.1 matrix-multiplication recurrence $l_{ij}^{(r)}$, not FLOYD-WARSHALL's $d_{ij}^{(k)}$."
+      },
+      {
+        "answer": "Both the endpoints $i, j$ and all intermediate vertices must lie in $\\{1, 2, \\dots, k\\}$.",
+        "correct": false,
+        "feedback": "Endpoints $i$ and $j$ can be any vertices in $\\{1, \\dots, n\\}$; for example, $d_{ij}^{(0)} = w_{ij}$ already allows direct edges for all $i, j$."
+      },
+      {
+        "answer": "All intermediate vertices on the path from $i$ to $j$ belong to $\\{1, 2, \\dots, k\\}$ (endpoints $i, j$ are unrestricted).",
+        "correct": true,
+        "feedback": "At step $k$, either $k$ is not an intermediate vertex (giving $d_{ij}^{(k-1)}$) or $k$ splits the path into $i \\leadsto k \\leadsto j$ using intermediates in $\\{1, \\dots, k - 1\\}$."
+      },
+      {
+        "answer": "Vertex $k$ is required to appear as an intermediate vertex on the path from $i$ to $j$.",
+        "correct": false,
+        "feedback": "Intermediate vertices are allowed from $\\{1, \\dots, k\\}$, not required; the $\\min$ keeps $d_{ij}^{(k-1)}$ whenever avoiding $k$ is no worse."
+      }
+    ]
+  },
+  {
+    "question": "How does FLOYD-WARSHALL(W, n) detect that the input graph $G$ contains a negative-weight cycle (CLRS Ex. 23.2-6)?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "At least one diagonal entry satisfies $d_{ii}^{(n)} < 0$, because a negative cycle through $i$ gives a negative-weight $i \\leadsto i$ path.",
+        "correct": true,
+        "feedback": "Initially $d_{ii}^{(0)} = 0$; a diagonal entry drops below $0$ if and only if some path from $i$ back to $i$ has strictly negative weight."
+      },
+      {
+        "answer": "At least one off-diagonal entry satisfies $d_{ij}^{(n)} < 0$.",
+        "correct": false,
+        "feedback": "A graph with negative edge weights and no negative-weight cycles legitimately has negative off-diagonal shortest-path weights $d_{ij}^{(n)} < 0$."
+      },
+      {
+        "answer": "At least one diagonal entry $d_{ii}^{(n)}$ becomes $\\infty$.",
+        "correct": false,
+        "feedback": "Diagonal entries start at $0$ and FLOYD-WARSHALL only takes $\\min$, so $d_{ii}^{(k)}$ can never increase above $0$."
+      },
+      {
+        "answer": "FLOYD-WARSHALL cannot detect negative cycles without running an extra $(n + 1)$-st iteration of the $k$ loop.",
+        "correct": false,
+        "feedback": "By iteration $k = n$, every vertex on a negative cycle has been allowed as an intermediate vertex, so its diagonal entry is already strictly negative."
+      }
+    ]
+  },
+  {
+    "question": "In CLRS eq. (23.8) for FLOYD-WARSHALL's predecessor matrix, $\\pi_{ij}^{(k)} = \\pi_{kj}^{(k-1)}$ when $d_{ij}^{(k-1)} > d_{ik}^{(k-1)} + d_{kj}^{(k-1)}$. Why does changing $>$ to $\\ge$ break $\\Pi^{(k)}$ (CLRS Ex. 23.2-5)?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "It breaks the distance matrix $D^{(k)}$ by double-counting vertex $k$.",
+        "correct": false,
+        "feedback": "$D^{(k)}$ does not depend on $\\Pi^{(k)}$; changing the tie-break affects only predecessor pointers in $\\Pi^{(k)}$."
+      },
+      {
+        "answer": "It prevents FLOYD-WARSHALL from ever updating $\\pi_{ij}^{(k)}$ when edge weights are positive.",
+        "correct": false,
+        "feedback": "Whenever a strictly shorter path through $k$ exists, $d_{ij}^{(k-1)} > d_{ik}^{(k-1)} + d_{kj}^{(k-1)}$ triggers under both $>$ and $\\ge$."
+      },
+      {
+        "answer": "It raises the running time of computing $\\Pi^{(k)}$ from $\\Theta(V^3)$ to $\\Theta(V^4)$.",
+        "correct": false,
+        "feedback": "Changing $>$ to $\\ge$ is an $O(1)$ comparison change and has no effect on the $\\Theta(V^3)$ running time."
+      },
+      {
+        "answer": "When $k = j$ and $d_{jj}^{(k-1)} = 0$, equality holds and overwrites $\\pi_{ij}^{(k)}$ with $\\pi_{jj}^{(k-1)} = \\text{NIL}$ (and zero-weight cycles can form loops).",
+        "correct": true,
+        "feedback": "For any edge $(i, j)$ with $i \\neq j$, at $k = j$ we have $d_{ij}^{(j-1)} = d_{ij}^{(j-1)} + d_{jj}^{(j-1)}$, so $\\ge$ falsely erases $\\pi_{ij}$ to $\\pi_{jj}^{(j-1)} = \\text{NIL}$."
+      }
+    ]
+  },
+  {
+    "question": "How does CLRS TRANSITIVE-CLOSURE(G, n) (eq. 23.9) adapt FLOYD-WARSHALL, and what is its asymptotic running time?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "It replaces $\\min$ and $+$ with $\\lor$ and $\\land$, reducing the asymptotic running time to $\\Theta(V^2)$.",
+        "correct": false,
+        "feedback": "Logical operations save constant factors and space per entry, but the triply nested loops over $k, i, j$ still run in $\\Theta(V^3)$ time."
+      },
+      {
+        "answer": "It replaces $\\min, +$ with $\\lor, \\land$ on $0$/$1$ matrices ($t_{ij}^{(0)} = 1$ iff $i = j$ or $(i, j) \\in E$), taking $\\Theta(V^3)$ time.",
+        "correct": true,
+        "feedback": "Eq. (23.9) sets $t_{ij}^{(k)} = t_{ij}^{(k-1)} \\lor (t_{ik}^{(k-1)} \\land t_{kj}^{(k-1)})$, matching FLOYD-WARSHALL's $\\Theta(V^3)$ loop structure with single-bit operations."
+      },
+      {
+        "answer": "It replaces $\\min$ with $\\land$ and $+$ with $\\lor$, running in $\\Theta(V^3)$ time.",
+        "correct": false,
+        "feedback": "Path existence needs a path either avoiding $k$ or combining $i \\leadsto k$ and $k \\leadsto j$, so $\\min \\mapsto \\lor$ and $+ \\mapsto \\land$, not vice versa."
+      },
+      {
+        "answer": "It initializes $t_{ii}^{(0)} = 0$ and uses $\\lor, \\land$ so $t_{ii}^{(n)} = 1$ iff $i$ lies on a cycle, in $\\Theta(V^3)$ time.",
+        "correct": false,
+        "feedback": "CLRS defines a $0$-edge path from $i$ to $i$ as existing, so TRANSITIVE-CLOSURE initializes $t_{ii}^{(0)} = 1$ for every vertex $i$."
+      }
+    ]
+  },
+  {
+    "question": "Which statements comparing all-pairs shortest-path algorithms (CLRS Ch. 23) are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "On a sparse graph ($|E| = \\Theta(V)$) with nonnegative weights, $|V|$ runs of binary-heap DIJKSTRA take $O(V^2 \\lg V)$, beating FLOYD-WARSHALL's $\\Theta(V^3)$.",
+        "correct": true,
+        "feedback": "Running binary-heap DIJKSTRA from each vertex takes $O(V(V + E) \\lg V) = O(V^2 \\lg V)$ when $|E| = \\Theta(V)$, asymptotically faster than $\\Theta(V^3)$."
+      },
+      {
+        "answer": "On a dense graph ($|E| = \\Theta(V^2)$) with negative edge weights (no negative cycles), FLOYD-WARSHALL takes $\\Theta(V^3)$, beating $|V| \\times$ BELLMAN-FORD's $O(V^4)$.",
+        "correct": true,
+        "feedback": "DIJKSTRA cannot run with negative weights, and $|V|$ runs of BELLMAN-FORD cost $O(V^2 E) = O(V^4)$ on dense graphs."
+      },
+      {
+        "answer": "Dropping superscripts in FLOYD-WARSHALL' to use $\\Theta(V^2)$ space fails whenever $G$ contains any negative-weight edge.",
+        "correct": false,
+        "feedback": "CLRS Ex. 23.2-4 shows in-place FLOYD-WARSHALL' stays correct with negative edges as long as no negative-weight cycle exists (keeping $d_{kk} = 0$)."
+      },
+      {
+        "answer": "On dense graphs with nonnegative weights, FLOYD-WARSHALL and $|V| \\times$ array DIJKSTRA both take $O(V^3)$, beating $|V| \\times$ binary-heap DIJKSTRA's $O(V^3 \\lg V)$.",
+        "correct": true,
+        "feedback": "When $|E| = \\Theta(V^2)$, binary-heap DIJKSTRA takes $O(V^2 \\lg V)$ per source ($O(V^3 \\lg V)$ total), whereas both FLOYD-WARSHALL and array DIJKSTRA take $O(V^3)$."
+      }
+    ]
+  }
+]
