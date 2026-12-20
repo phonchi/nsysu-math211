@@ -210,7 +210,13 @@
     let fe = null;
     try { fe = window.frameElement; } catch (e) { return; }
     if (!fe) return;
-    const fit = () => { fe.style.height = Math.ceil(document.documentElement.scrollHeight + 4) + 'px'; };
+    // measure the body itself: documentElement.scrollHeight is never smaller than the
+    // iframe, so using it made the frame grow by 4px on every resize
+    const fit = () => {
+      const b = document.body, cs = getComputedStyle(b);
+      const h = b.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+      fe.style.height = Math.ceil(h + 4) + 'px';
+    };
     fit();
     if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
   };

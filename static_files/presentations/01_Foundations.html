@@ -8481,7 +8481,13 @@ n = 100,000,000   A:   2,000,000 s   B:  13,288 s
     let fe = null;
     try { fe = window.frameElement; } catch (e) { return; }
     if (!fe) return;
-    const fit = () =&gt; { fe.style.height = Math.ceil(document.documentElement.scrollHeight + 4) + 'px'; };
+    // measure the body itself: documentElement.scrollHeight is never smaller than the
+    // iframe, so using it made the frame grow by 4px on every resize
+    const fit = () =&gt; {
+      const b = document.body, cs = getComputedStyle(b);
+      const h = b.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+      fe.style.height = Math.ceil(h + 4) + 'px';
+    };
     fit();
     if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
   };
@@ -9202,8 +9208,8 @@ $T(n) = an^2 + bn + c$: a <strong>quadratic</strong> function of $n$.</li>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>n =  10000: insert(0, x) 0.006 s, append 0.0001 s
-n =  20000: insert(0, x) 0.023 s, append 0.0002 s
-n =  40000: insert(0, x) 0.092 s, append 0.0004 s
+n =  20000: insert(0, x) 0.024 s, append 0.0002 s
+n =  40000: insert(0, x) 0.091 s, append 0.0004 s
 </pre>
 </div>
 </div>
@@ -9470,9 +9476,9 @@ n =  40000: insert(0, x) 0.092 s, append 0.0004 s
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="2f7c3792-9b7e-421d-b931-debe8a228bf4" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="703e0aad-db22-4452-86c7-9ec1718c5a4f" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('2f7c3792-9b7e-421d-b931-debe8a228bf4');
+var element = document.getElementById('703e0aad-db22-4452-86c7-9ec1718c5a4f');
 var questionsLSLrHjAgbQME=[{"question": "Trace INSERTION-SORT(A, 4) on $A = [4, 2, 5, 1]$. How many element shifts (A[j + 1] = A[j]) occur in total?", "type": "multiple_choice", "answers": [{"answer": "3 shifts", "correct": false, "feedback": "Element 2 shifts past 4 (1 shift) and element 1 shifts past 5, 4, and 2 (3 shifts), totaling more than 3."}, {"answer": "6 shifts", "correct": false, "feedback": "Six shifts is the worst-case maximum $4(3)/2$ for a reverse-sorted array, whereas $A$ already has 5 in place."}, {"answer": "4 shifts", "correct": true, "feedback": "Iteration $i=2$ shifts 4 once, $i=3$ performs 0 shifts, and $i=4$ shifts 5, 4, and 2, giving $1+0+3=4$ shifts."}, {"answer": "5 shifts", "correct": false, "feedback": "Element 5 requires zero shifts because $4 > 5$ is false immediately, so only 4 elements are shifted overall."}]}];
 
 if (typeof Question === 'undefined') {
@@ -10802,9 +10808,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="959ccf2a-1446-4aa7-9ddb-d26680bb8108" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="542b02b4-b829-4dd5-9eb7-01645ec53875" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('959ccf2a-1446-4aa7-9ddb-d26680bb8108');
+var element = document.getElementById('542b02b4-b829-4dd5-9eb7-01645ec53875');
 var questionsWseOJGDZcqKR=[{"question": "INSERTION-SORT(A, n) runs on an already sorted array of $n$ distinct keys. How many times is the while loop condition evaluated?", "type": "multiple_choice", "answers": [{"answer": "$n - 1$ times", "correct": true, "feedback": "For each $i$ from $2$ to $n$, the condition $A[j] > \\text{key}$ fails on the first check, so $t_i = 1$ and $\\sum_{i=2}^{n} 1 = n - 1$."}, {"answer": "$0$ times", "correct": false, "feedback": "The outer loop still runs $n - 1$ iterations, and each iteration must evaluate the while condition once to see it is false."}, {"answer": "$n(n - 1)/2$ times", "correct": false, "feedback": "$n(n-1)/2$ is the worst-case number of shifts (lines 6\u20137). The line-5 test runs $\\sum_{i=2}^{n} t_i$ times: $n(n+1)/2 - 1$ in the worst case, and only $n - 1$ when the array is already sorted."}, {"answer": "$n \\lg n$ times", "correct": false, "feedback": "Insertion sort scans linearly backward rather than using binary splits, so its best-case check count is linear, not $n \\lg n$."}]}];
 
 if (typeof Question === 'undefined') {
@@ -12379,9 +12385,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="a873fda3-61a3-49a7-b4f7-7963747a133a" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="ca6c3c46-cafd-4045-8f8c-51fb52f637bc" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('a873fda3-61a3-49a7-b4f7-7963747a133a');
+var element = document.getElementById('ca6c3c46-cafd-4045-8f8c-51fb52f637bc');
 var questionsdZFuCJeGNfIG=[{"question": "Suppose we state INSERTION-SORT's loop invariant as only: \"At iteration $i$, $A[1 : i - 1]$ is sorted.\" Why is this insufficient?", "type": "multiple_choice", "answers": [{"answer": "It fails initialization because $A[1 : 1]$ is not sorted.", "correct": false, "feedback": "A single-element subarray $A[1 : 1]$ is trivially sorted, so initialization still holds."}, {"answer": "It omits that $A[1 : i - 1]$ must contain the elements originally in $A[1 : i - 1]$.", "correct": true, "feedback": "Without preserving the original elements, an algorithm that overwrote $A[1 : n]$ with zeros would satisfy the invariant yet fail to sort."}, {"answer": "It fails maintenance whenever key is smaller than $A[1]$.", "correct": false, "feedback": "Inserting key at position 1 still leaves $A[1 : i]$ sorted, so maintenance of the weaker claim still holds."}, {"answer": "It cannot be used with 1-indexed arrays in CLRS pseudocode.", "correct": false, "feedback": "Indexing convention has nothing to do with the missing permutation requirement."}]}];
 
 if (typeof Question === 'undefined') {
@@ -13711,9 +13717,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="3421bb0f-3c5b-4d09-ab74-847e468b60ff" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="f4c6b70d-367d-478d-99b5-400f77b4a422" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('3421bb0f-3c5b-4d09-ab74-847e468b60ff');
+var element = document.getElementById('f4c6b70d-367d-478d-99b5-400f77b4a422');
 var questionsabnLEesanNLe=[{"question": "In MERGE(A, p, q, r), what does the main while loop invariant assert about $A[p : k - 1]$ before each iteration?", "type": "multiple_choice", "answers": [{"answer": "$A[p : k - 1]$ contains all elements of $L$ followed by all elements of $R$.", "correct": false, "feedback": "Elements from $L$ and $R$ are interleaved by value, not concatenated in separate blocks."}, {"answer": "Subarrays $L$ and $R$ have the same number of uncopied elements remaining.", "correct": false, "feedback": "Elements may be drawn repeatedly from one subarray, so remaining lengths can differ arbitrarily."}, {"answer": "$A[p : k - 1]$ holds the $k - p$ smallest elements of $L$ and $R$ in sorted order.", "correct": true, "feedback": "Together with $L[i]$ and $R[j]$ being the smallest uncopied elements of $L$ and $R$, this ensures the next chosen element extends the sorted prefix."}, {"answer": "The entire subarray $A[p : r]$ is already sorted before the loop starts.", "correct": false, "feedback": "Only the two halves $A[p : q]$ and $A[q + 1 : r]$ are individually sorted beforehand."}]}];
 
 if (typeof Question === 'undefined') {
@@ -15237,9 +15243,9 @@ last n that fails: 99
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="fb9fcffc-e0df-423f-a7b4-db054e66f1c2" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="f22ab43a-6d76-407a-aff7-b192adacceea" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('fb9fcffc-e0df-423f-a7b4-db054e66f1c2');
+var element = document.getElementById('f22ab43a-6d76-407a-aff7-b192adacceea');
 var questionsSOJVHfaZszVJ=[{"question": "A student claims: \"Merge sort is $O(n \\lg n)$, and $O$ always means worst-case running time.\" What is wrong with this claim?", "type": "multiple_choice", "answers": [{"answer": "$O$ always refers to best-case running time, while $\\Omega$ refers to worst-case.", "correct": false, "feedback": "Neither $O$ nor $\\Omega$ is tied to best-case or worst-case inputs; both bound arbitrary functions asymptotically."}, {"answer": "Merge sort's worst-case running time is $\\Theta(n^2)$, not $O(n \\lg n)$.", "correct": false, "feedback": "Merge sort runs in $\\Theta(n \\lg n)$ time in all cases, including the worst case."}, {"answer": "$O$ denotes an asymptotic upper bound on any function (best, average, or worst case), not specifically worst case.", "correct": true, "feedback": "For instance, insertion sort's best-case time is $O(n)$ and its worst-case time is $\\Omega(n^2)$; upper/lower bounds are orthogonal to input cases."}, {"answer": "Asymptotic notation cannot be applied to worst-case running time at all.", "correct": false, "feedback": "We routinely express worst-case running times using $O$, $\\Omega$, and $\\Theta$."}]}];
 
 if (typeof Question === 'undefined') {
@@ -16569,9 +16575,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="594b45fa-6cc5-4d34-9f4a-e516fdb526b6" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="cefcd1b1-f005-4e60-98ba-f0980cc49366" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('594b45fa-6cc5-4d34-9f4a-e516fdb526b6');
+var element = document.getElementById('cefcd1b1-f005-4e60-98ba-f0980cc49366');
 var questionsnedYMyxlGcef=[{"question": "Which ordering lists the functions strictly from slowest to fastest growth, so each function is $o$ of the next?", "type": "multiple_choice", "answers": [{"answer": "$\\sqrt{n},\\; \\lg^2 n,\\; n^2,\\; n^{\\lg \\lg n},\\; 2^n$", "correct": false, "feedback": "Any positive power of $n$ grows faster than any polylogarithmic function, so $\\lg^2 n = o(\\sqrt{n})$."}, {"answer": "$\\lg^2 n,\\; \\sqrt{n},\\; n^{\\lg \\lg n},\\; n^2,\\; 2^n$", "correct": false, "feedback": "Since $\\lg \\lg n \\to \\infty$, $n^{\\lg \\lg n}$ eventually exceeds $n^2$ and every fixed polynomial."}, {"answer": "$\\lg^2 n,\\; \\sqrt{n},\\; n^2,\\; 2^n,\\; n^{\\lg \\lg n}$", "correct": false, "feedback": "Taking $\\lg$ gives $(\\lg n)(\\lg \\lg n)$ versus $n$, so $n^{\\lg \\lg n} = o(2^n)$."}, {"answer": "$\\lg^2 n,\\; \\sqrt{n},\\; n^2,\\; n^{\\lg \\lg n},\\; 2^n$", "correct": true, "feedback": "Polylogarithmic $<$ polynomial $<$ superpolynomial $n^{\\lg \\lg n}$ $<$ exponential $2^n$, with every consecutive ratio going to 0."}]}];
 
 if (typeof Question === 'undefined') {
@@ -18069,7 +18075,13 @@ function try_show() {
     let fe = null;
     try { fe = window.frameElement; } catch (e) { return; }
     if (!fe) return;
-    const fit = () =&gt; { fe.style.height = Math.ceil(document.documentElement.scrollHeight + 4) + 'px'; };
+    // measure the body itself: documentElement.scrollHeight is never smaller than the
+    // iframe, so using it made the frame grow by 4px on every resize
+    const fit = () =&gt; {
+      const b = document.body, cs = getComputedStyle(b);
+      const h = b.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+      fe.style.height = Math.ceil(h + 4) + 'px';
+    };
     fit();
     if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
   };
@@ -18696,9 +18708,9 @@ men propose:   Monica-Ross, Phoebe-Chandler, Rachel-Joey
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="075a9910-f95d-424c-a264-0af6eb7eea80" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="6395eae5-2883-4297-9090-84abec9ee40c" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('075a9910-f95d-424c-a264-0af6eb7eea80');
+var element = document.getElementById('6395eae5-2883-4297-9090-84abec9ee40c');
 var questionsiAGcYFmfsnSZ=[{"question": "Preferences: $m_1: w_1 > w_2$, $m_2: w_1 > w_2$; $w_1: m_2 > m_1$, $w_2: m_1 > m_2$. Why is $M = \\{(m_1, w_1), (m_2, w_2)\\}$ unstable?", "type": "multiple_choice", "answers": [{"answer": "$(m_1, w_2)$ is a blocking pair because $w_2$ prefers $m_1$ to $m_2$.", "correct": false, "feedback": "Although $w_2$ prefers $m_1$, $m_1$ prefers his current partner $w_1$ to $w_2$, so $(m_1, w_2)$ is not blocking."}, {"answer": "$(m_2, w_1)$ is a blocking pair because $m_2$ prefers $w_1$ to $w_2$ and $w_1$ prefers $m_2$ to $m_1$.", "correct": true, "feedback": "Both $m_2$ and $w_1$ strictly prefer each other over their assigned partners in $M$, which is the exact definition of a blocking pair."}, {"answer": "It is unstable simply because $m_2$ received his second choice.", "correct": false, "feedback": "Receiving a lower-ranked partner does not create instability unless a mutually preferred partner also wants to switch."}, {"answer": "$M$ is actually stable because every participant is matched.", "correct": false, "feedback": "Being a perfect matching is necessary for stability, but it still fails when a blocking pair exists."}]}];
 
 if (typeof Question === 'undefined') {
@@ -20028,9 +20040,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="959bd6de-7273-4f1c-a267-a9193e4d7298" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="085b6f4d-8a05-4af1-9620-e4791f545192" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('959bd6de-7273-4f1c-a267-a9193e4d7298');
+var element = document.getElementById('085b6f4d-8a05-4af1-9620-e4791f545192');
 var questionsIwwvCZRWzJPJ=[{"question": "In the stability proof for Gale\u2013Shapley, suppose proposer $m$ prefers $w$ to his final partner $w'$. Why is $(m, w)$ not a blocking pair?", "type": "multiple_choice", "answers": [{"answer": "Because receivers never reject any proposal once they are engaged.", "correct": false, "feedback": "Receivers frequently reject proposals whenever they prefer their current partner over the new proposer."}, {"answer": "Because $m$ never proposes to any receiver ranked above $w'$.", "correct": false, "feedback": "Proposers propose in strictly decreasing order of preference, so $m$ must have proposed to $w$ before proposing to $w'$."}, {"answer": "Because Gale\u2013Shapley guarantees every proposer receives their first choice.", "correct": false, "feedback": "Two proposers can share the same first choice, so not all proposers can receive their top-ranked receiver."}, {"answer": "Because $m$ proposed to $w$ earlier, so $w$ rejected or left $m$ for someone she strictly prefers, and her partner only improves.", "correct": true, "feedback": "Since a receiver's partner monotonically improves, $w$'s final partner is strictly better than $m$ on $w$'s list."}]}];
 
 if (typeof Question === 'undefined') {
@@ -21516,9 +21528,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="9de6f71a-8bee-464c-bd7d-59b7804508a0" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="4b99561d-cccc-4915-aaf2-c34359b5ebc4" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('9de6f71a-8bee-464c-bd7d-59b7804508a0');
+var element = document.getElementById('4b99561d-cccc-4915-aaf2-c34359b5ebc4');
 /*!
  * swiped-events.js - v1.1.4
  * Pure JavaScript swipe events
