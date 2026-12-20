@@ -1,0 +1,132 @@
+[
+  {
+    "question": "Trace CLRS Lomuto PARTITION(A, 1, 5) on $A = [3, 7, 2, 6, 4]$ (1-indexed, pivot $A[5] = 4$). What are the resulting array and returned pivot index $q$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$[2, 3, 4, 6, 7]$ and $q = 3$",
+        "correct": false,
+        "feedback": "Lomuto partition does not sort the left side; 3 stays at index 1 and 2 swaps into index 2, giving $[3, 2, \\dots]$."
+      },
+      {
+        "answer": "$[3, 2, 4, 7, 6]$ and $q = 3$",
+        "correct": false,
+        "feedback": "At the final step, pivot 4 swaps with $A[3] = 7$, placing 7 at index 5 after 6, not before 6."
+      },
+      {
+        "answer": "$[3, 2, 4, 6, 7]$ and $q = 3$",
+        "correct": true,
+        "feedback": "At $j=1$, 3 stays at index 1; at $j=3$, 2 swaps with 7 to give $[3, 2, 7, 6, 4]$; finally 4 swaps with $A[3]=7$, returning $q = 3$."
+      },
+      {
+        "answer": "$[3, 2, 7, 6, 4]$ and $q = 5$",
+        "correct": false,
+        "feedback": "You forgot the final swap of $A[i + 1]$ ($A[3] = 7$) with the pivot $A[5] = 4$."
+      }
+    ]
+  },
+  {
+    "question": "What is the running time of RANDOMIZED-QUICKSORT using standard CLRS Lomuto PARTITION on an array of $n$ identical elements?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$\\Theta(n^2)$, because $A[j] \\le x$ is always true and PARTITION always returns $q = r$.",
+        "correct": true,
+        "feedback": "Randomly swapping an element into $A[r]$ changes nothing when all keys are equal, so every call produces an $(n - 1, 0)$ split."
+      },
+      {
+        "answer": "$\\Theta(n \\lg n)$ expected, because random pivot selection balances the splits.",
+        "correct": false,
+        "feedback": "Random pivot selection only helps when keys are distinct; with identical keys, Lomuto's $\\le$ test still sends all $r - p$ elements left."
+      },
+      {
+        "answer": "$\\Theta(n)$, because equal elements require no recursive calls.",
+        "correct": false,
+        "feedback": "Standard Lomuto PARTITION does not group equal keys into a middle region, so it still recurses on a subarray of size $n - 1$."
+      },
+      {
+        "answer": "$\\Theta(n \\lg n)$ worst case, because equal keys split evenly across the pivot.",
+        "correct": false,
+        "feedback": "Lomuto places every element $\\le x$ on the left side, creating maximum imbalance rather than an even split."
+      }
+    ]
+  },
+  {
+    "question": "How do deterministic QUICKSORT (Lomuto, last-element pivot) and RANDOMIZED-QUICKSORT perform on an already sorted array of $n$ distinct elements?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Both run in $\\Theta(n)$ time because no swaps are needed.",
+        "correct": false,
+        "feedback": "Neither version detects sorted input; deterministic QUICKSORT actually hits its worst case on sorted input."
+      },
+      {
+        "answer": "Both run in $\\Theta(n^2)$ expected time because the input is not randomly ordered.",
+        "correct": false,
+        "feedback": "RANDOMIZED-QUICKSORT chooses pivots randomly itself, so its expected time does not depend on input order."
+      },
+      {
+        "answer": "RANDOMIZED-QUICKSORT guarantees $O(n \\lg n)$ worst-case time on sorted input.",
+        "correct": false,
+        "feedback": "Even on sorted input, RANDOMIZED-QUICKSORT still has a $\\Theta(n^2)$ worst case if random choices repeatedly pick extreme pivots."
+      },
+      {
+        "answer": "Deterministic QUICKSORT takes $\\Theta(n^2)$ time, while RANDOMIZED-QUICKSORT takes $O(n \\lg n)$ expected time (still $\\Theta(n^2)$ worst case).",
+        "correct": true,
+        "feedback": "Picking the last element on sorted input always yields $(n - 1, 0)$ splits, whereas random pivot selection achieves $O(n \\lg n)$ expected time on any distinct input."
+      }
+    ]
+  },
+  {
+    "question": "Suppose PARTITION always produces a $99$-to-$1$ split, giving $T(n) = T(99n/100) + T(n/100) + \\Theta(n)$. What is the asymptotic running time?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$\\Theta(n^2)$, because $99n/100$ is nearly $n$.",
+        "correct": false,
+        "feedback": "Subtracting a constant fraction ($1/100$) shrinks the problem geometrically, unlike subtracting a constant ($n - 1$)."
+      },
+      {
+        "answer": "$\\Theta(n \\lg n)$, because any constant-fraction split gives $O(\\lg n)$ recursion depth and $\\Theta(n)$ work per full level.",
+        "correct": true,
+        "feedback": "The longest root-to-leaf path has length $\\log_{100/99} n = \\Theta(\\lg n)$ and every level costs at most $c n$, yielding $\\Theta(n \\lg n)$."
+      },
+      {
+        "answer": "$\\Theta(n)$, because the smaller subproblem shrinks rapidly to size 1.",
+        "correct": false,
+        "feedback": "The larger $99n/100$ branch still keeps $\\Theta(n)$ work alive across $\\Omega(\\lg n)$ full levels."
+      },
+      {
+        "answer": "$\\Theta(n \\lg^2 n)$, because asymmetric splits add an extra $\\lg n$ factor.",
+        "correct": false,
+        "feedback": "Asymmetry only changes the base of the logarithm (a constant factor), not the power of $\\lg n$."
+      }
+    ]
+  },
+  {
+    "question": "Which statements about CLRS QUICKSORT and RANDOMIZED-QUICKSORT on $n$ distinct elements are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "Any two elements $z_i$ and $z_j$ ($i < j$) are compared at most once during the entire run.",
+        "correct": true,
+        "feedback": "Two elements are compared only when one is the pivot; after partitioning, the pivot is excluded from all future recursive calls."
+      },
+      {
+        "answer": "RANDOMIZED-QUICKSORT's $O(n \\lg n)$ expected time requires assuming the input array is uniformly randomly permuted.",
+        "correct": false,
+        "feedback": "The expectation is over the algorithm's own random pivot choices, so $O(n \\lg n)$ expected time holds for every distinct input."
+      },
+      {
+        "answer": "In RANDOMIZED-QUICKSORT, the probability that $z_i$ and $z_j$ ($i < j$) are compared is $2 / (j - i + 1)$.",
+        "correct": true,
+        "feedback": "They are compared iff the first pivot chosen from $\\{z_i, \\dots, z_j\\}$ is either $z_i$ or $z_j$, which happens with probability $2/(j - i + 1)$."
+      },
+      {
+        "answer": "Standard Lomuto QUICKSORT sorts in-place (excluding recursion stack space) and is not stable.",
+        "correct": true,
+        "feedback": "PARTITION swaps elements directly inside $A$ using $O(1)$ extra variables, and long-range swaps can reverse equal keys."
+      }
+    ]
+  }
+]

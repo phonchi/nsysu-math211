@@ -1,0 +1,132 @@
+[
+  {
+    "question": "Which 1-indexed array satisfies the CLRS max-heap property ($A[\\text{PARENT}(i)] \\ge A[i]$ for all $i \\ge 2$)?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$[16, 14, 10, 8, 7, 11]$",
+        "correct": false,
+        "feedback": "Index 6 (11) has parent index 3 (10), violating $A[3] \\ge A[6]$."
+      },
+      {
+        "answer": "$[16, 10, 14, 7, 9, 12]$",
+        "correct": true,
+        "feedback": "Every child is $\\le$ its parent ($10, 14 \\le 16$; $7, 9 \\le 10$; $12 \\le 14$); siblings and cousins need not be ordered."
+      },
+      {
+        "answer": "$[16, 14, 10, 15, 7, 9]$",
+        "correct": false,
+        "feedback": "Index 4 (15) has parent index 2 (14), violating $A[2] \\ge A[4]$."
+      },
+      {
+        "answer": "$[14, 16, 10, 8, 7, 9]$",
+        "correct": false,
+        "feedback": "Index 2 (16) exceeds the root at index 1 (14), violating the max-heap property immediately."
+      }
+    ]
+  },
+  {
+    "question": "BUILD-MAX-HEAP(A, n) calls MAX-HEAPIFY $\\lfloor n/2 \\rfloor$ times, and MAX-HEAPIFY is $O(\\lg n)$. Why does BUILD-MAX-HEAP run in $O(n)$ time, a tighter bound than the simple $O(n \\lg n)$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Most nodes have small height (at most $\\lceil n / 2^{h+1} \\rceil$ nodes have height $h$), so $\\sum_{h=0}^{\\lfloor \\lg n \\rfloor} \\lceil n / 2^{h+1} \\rceil ch \\le cn \\sum_{h=0}^{\\lfloor \\lg n \\rfloor} h / 2^h = O(n)$.",
+        "correct": true,
+        "feedback": "MAX-HEAPIFY takes $O(h)$ time at height $h$, $\\lceil n / 2^{h+1} \\rceil \\le n / 2^h$ for $0 \\le h \\le \\lfloor \\lg n \\rfloor$, and the series $\\sum_{h=0}^{\\infty} h / 2^h = 2$ (equation (A.11) with $x = 1/2$) converges to a constant."
+      },
+      {
+        "answer": "MAX-HEAPIFY always runs in $O(1)$ time when called inside BUILD-MAX-HEAP.",
+        "correct": false,
+        "feedback": "Near the root, MAX-HEAPIFY can still sift down $\\Theta(\\lg n)$ levels; only the average cost across all nodes is $O(1)$."
+      },
+      {
+        "answer": "BUILD-MAX-HEAP only calls MAX-HEAPIFY on the top $\\lg n$ nodes.",
+        "correct": false,
+        "feedback": "It calls MAX-HEAPIFY on all $\\lfloor n/2 \\rfloor$ non-leaf nodes, from $\\lfloor n/2 \\rfloor$ down to $1$."
+      },
+      {
+        "answer": "Because a binary heap is already nearly sorted before BUILD-MAX-HEAP begins.",
+        "correct": false,
+        "feedback": "The input array $A$ is completely arbitrary; the $O(n)$ bound holds in the worst case for every input."
+      }
+    ]
+  },
+  {
+    "question": "What are the worst-case running time and auxiliary space complexity of HEAPSORT(A, n) (excluding recursion stack space)?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$O(n)$ time and $O(1)$ auxiliary space.",
+        "correct": false,
+        "feedback": "Although BUILD-MAX-HEAP is $O(n)$, extracting the max $n - 1$ times with MAX-HEAPIFY takes $\\Theta(n \\lg n)$ time."
+      },
+      {
+        "answer": "$O(n \\lg n)$ time and $\\Theta(n)$ auxiliary space.",
+        "correct": false,
+        "feedback": "Unlike merge sort, HEAPSORT rearranges elements directly inside $A$ and needs only constant extra memory."
+      },
+      {
+        "answer": "$O(n^2)$ worst-case time and $O(1)$ auxiliary space.",
+        "correct": false,
+        "feedback": "Because the binary heap is always a nearly complete tree of height $\\lfloor \\lg n \\rfloor$, HEAPSORT never degrades to quadratic time."
+      },
+      {
+        "answer": "$O(n \\lg n)$ time and $O(1)$ auxiliary space.",
+        "correct": true,
+        "feedback": "BUILD-MAX-HEAP takes $O(n)$, followed by $n - 1$ calls to $O(\\lg n)$ MAX-HEAPIFY, all performed in place: only a constant number of array elements are stored outside the input array at any time."
+      }
+    ]
+  },
+  {
+    "question": "In the decision-tree lower bound proof for comparison sorts on $n$ elements, why must the tree have height $h \\ge \\lg(n!) = \\Omega(n \\lg n)$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Each internal comparison eliminates only one permutation, so a root-to-leaf path has length $n!$.",
+        "correct": false,
+        "feedback": "A single comparison can eliminate up to half of the remaining permutations, so path length is logarithmic in $n!$, not $n!$."
+      },
+      {
+        "answer": "A binary tree of height $h$ has at most $h!$ leaves, forcing $h! \\ge n!$.",
+        "correct": false,
+        "feedback": "A binary tree of height $h$ has at most $2^h$ leaves, not $h!$ leaves."
+      },
+      {
+        "answer": "All $n!$ permutations need distinct leaves, and a height-$h$ binary tree has at most $2^h$ leaves, so $n! \\le 2^h$.",
+        "correct": true,
+        "feedback": "Taking base-2 logarithms of $n! \\le 2^h$ gives $h \\ge \\lg(n!) = \\Omega(n \\lg n)$, bounding worst-case comparisons."
+      },
+      {
+        "answer": "Every comparison sort must compare each pair of elements at least once.",
+        "correct": false,
+        "feedback": "Comparing every pair would require $\\binom{n}{2} = \\Theta(n^2)$ comparisons, which merge sort and heapsort avoid."
+      }
+    ]
+  },
+  {
+    "question": "Which statements about heaps and the comparison-sort lower bound are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "No algorithm can ever sort $n$ keys faster than $\\Omega(n \\lg n)$ time.",
+        "correct": false,
+        "feedback": "The $\\Omega(n \\lg n)$ lower bound applies only to comparison sorts; non-comparison sorts like counting and radix sort can run in $O(n)$ time."
+      },
+      {
+        "answer": "Building a max-heap by $n$ repeated MAX-HEAP-INSERT calls takes $\\Theta(n \\lg n)$ worst-case time, unlike bottom-up BUILD-MAX-HEAP.",
+        "correct": true,
+        "feedback": "Inserting keys in strictly increasing order bubbles each new leaf all the way to the root, totaling $\\sum_{i=1}^{n} \\lfloor \\lg i \\rfloor = \\Theta(n \\lg n)$."
+      },
+      {
+        "answer": "Every array that satisfies the max-heap property is sorted in descending order.",
+        "correct": false,
+        "feedback": "A max-heap only constrains parent-child pairs; for example, $[16, 10, 14]$ is a valid max-heap that is not sorted."
+      },
+      {
+        "answer": "Both HEAPSORT and MERGE-SORT are asymptotically optimal comparison sorts in the worst case.",
+        "correct": true,
+        "feedback": "Both achieve $O(n \\lg n)$ worst-case time, matching the $\\Omega(n \\lg n)$ decision-tree lower bound."
+      }
+    ]
+  }
+]

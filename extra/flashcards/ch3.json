@@ -1,0 +1,74 @@
+[
+  {
+    "front": "Lomuto PARTITION(A, p, r) (CLRS 7.1)",
+    "back": "Uses pivot $x = A[r]$, scans $j = p$ to $r - 1$ moving elements $\\le x$ into $A[p : i]$, then swaps $A[i + 1]$ with $A[r]$ and returns $i + 1$ in $\\Theta(r - p + 1)$ time."
+  },
+  {
+    "front": "QUICKSORT worst-case vs. constant-fraction splits",
+    "back": "Maximal $(n - 1, 0)$ splits (e.g., sorted input with last-element pivot) yield $\\Theta(n^2)$ time. Any constant-fraction split like $99:1$ still yields $\\Theta(n \\lg n)$ time."
+  },
+  {
+    "front": "RANDOMIZED-QUICKSORT expected running time",
+    "back": "Swapping a uniformly random element into $A[r]$ before PARTITION gives $O(n \\lg n)$ expected time on any input of $n$ distinct elements (independent of input order), though worst-case remains $\\Theta(n^2)$."
+  },
+  {
+    "front": "Lomuto QUICKSORT on all-equal keys",
+    "back": "When all $n$ keys are identical, $A[j] \\le x$ is always true so Lomuto PARTITION always returns $q = r$, making even RANDOMIZED-QUICKSORT run in $\\Theta(n^2)$ time."
+  },
+  {
+    "front": "Indicator random variable analysis of RANDOMIZED-QUICKSORT",
+    "back": "Sorted elements $z_i$ and $z_j$ ($i < j$) are compared at most once, with probability $2 / (j - i + 1)$—iff the first pivot chosen from $\\{z_i, \\dots, z_j\\}$ is $z_i$ or $z_j$."
+  },
+  {
+    "front": "Binary max-heap property",
+    "back": "A nearly complete binary tree stored in $A[1 : n]$ where $A[\\text{PARENT}(i)] \\ge A[i]$ for every node $i \\ge 2$, ensuring the maximum element resides at $A[1]$."
+  },
+  {
+    "front": "1-indexed binary heap navigation (PARENT, LEFT, RIGHT)",
+    "back": "For node index $i$ in 1-indexed array $A[1 : n]$: PARENT$(i) = \\lfloor i/2 \\rfloor$, LEFT$(i) = 2i$, RIGHT$(i) = 2i + 1$. Leaves occupy indices $\\lfloor n/2 \\rfloor + 1$ through $n$."
+  },
+  {
+    "front": "MAX-HEAPIFY(A, i)",
+    "back": "Restores the max-heap property at node $i$ (assuming its left and right subtrees are already max-heaps) by sifting $A[i]$ down in $O(h)$ time, where $h$ is node $i$'s height ($O(\\lg n)$ worst case)."
+  },
+  {
+    "front": "BUILD-MAX-HEAP(A, n) running time",
+    "back": "Calls MAX-HEAPIFY bottom-up from $\\lfloor n/2 \\rfloor$ down to $1$. Tightly $O(n)$ (not $\\Theta(n \\lg n)$) because at most $\\lceil n / 2^{h+1} \\rceil$ nodes have height $h$ and $\\sum h/2^h = 2$."
+  },
+  {
+    "front": "HEAPSORT(A, n)",
+    "back": "Runs BUILD-MAX-HEAP ($O(n)$), then $n - 1$ times swaps $A[1]$ with $A[i]$, shrinks heap-size, and calls MAX-HEAPIFY$(A, 1)$. Runs in $O(n \\lg n)$ worst-case time, in-place ($O(1)$ space), not stable."
+  },
+  {
+    "front": "Decision-tree lower bound for comparison sorts",
+    "back": "Any comparison sort of $n$ elements must distinguish all $n!$ permutations at distinct leaves of a binary tree of height $h$, so $2^h \\ge n! \\implies h \\ge \\lg(n!) = \\Omega(n \\lg n)$ worst-case comparisons."
+  },
+  {
+    "front": "Stable sorting algorithm",
+    "back": "A sorting algorithm that preserves the original relative order of elements with equal keys. Examples: INSERTION-SORT, MERGE-SORT, COUNTING-SORT, RADIX-SORT (not HEAPSORT or Lomuto QUICKSORT)."
+  },
+  {
+    "front": "COUNTING-SORT(A, n, k)",
+    "back": "Sorts $n$ integers in $\\{0, \\dots, k\\}$ in $\\Theta(n + k)$ time and space without comparisons. Scanning $j = n$ down to $1$ during final placement ensures stability."
+  },
+  {
+    "front": "RADIX-SORT and stability",
+    "back": "Sorts $n$ $d$-digit numbers from least significant to most significant digit using a stable inner sort (like counting sort) in $\\Theta(d(n + k))$ time; stability preserves lower-digit order on higher-digit ties."
+  },
+  {
+    "front": "BUCKET-SORT",
+    "back": "Distributes $n$ inputs in $[0, 1)$ across $n$ equal-width buckets, sorts each bucket (e.g., insertion sort), and concatenates. Expected $\\Theta(n)$ under independent uniform input, but $\\Theta(n^2)$ worst case."
+  },
+  {
+    "front": "Simultaneous minimum and maximum (CLRS 9.1)",
+    "back": "Processing elements in pairs—comparing the pair first, then the smaller to current min and larger to current max—finds both min and max in at most $3\\lfloor n/2 \\rfloor$ comparisons."
+  },
+  {
+    "front": "RANDOMIZED-SELECT(A, p, r, i)",
+    "back": "Finds the $i$-th smallest element by calling RANDOMIZED-PARTITION and recursing on only one side. Runs in $\\Theta(n)$ expected time (for distinct elements) but $\\Theta(n^2)$ worst-case time."
+  },
+  {
+    "front": "Worst-case linear-time SELECT (median-of-medians)",
+    "back": "Divides into groups of 5, recursively finds the median of medians $x$, and partitions around $x$, discarding at least $\\approx 3n/10$ elements. Satisfies $T(n) \\le T(n/5) + T(7n/10) + O(n) = O(n)$."
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "question": "In CLRS COUNTING-SORT(A, n, k), the final placement loop iterates for j = n downto 1. What happens if we change it to for j = 1 to n?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "The output array $B$ is no longer sorted.",
+        "correct": false,
+        "feedback": "Each key still lands within its designated contiguous slot range in $B$, so the values in $B$ remain sorted."
+      },
+      {
+        "answer": "The running time worsens from $\\Theta(n + k)$ to $\\Theta(n^2)$.",
+        "correct": false,
+        "feedback": "Reversing the loop direction still visits each index once, keeping the running time $\\Theta(n + k)$."
+      },
+      {
+        "answer": "An out-of-bounds error occurs when decrementing $C[A[j]]$.",
+        "correct": false,
+        "feedback": "Each key value appears the exact number of times recorded in $C$, so every write $B[C[A[j]]]$ uses an index from $1$ to $n$, and $C[A[j]]$ never drops below $0$."
+      },
+      {
+        "answer": "The output array $B$ is still sorted, but the sort loses stability (equal keys appear in reversed order).",
+        "correct": true,
+        "feedback": "Because $C[A[j]]$ points to the rightmost remaining slot for $A[j]$, scanning left-to-right places earlier equal keys further right."
+      }
+    ]
+  },
+  {
+    "question": "What is the running time of COUNTING-SORT(A, n, k), and what happens when keys range up to $k = n^2$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$\\Theta(n + k)$ time, which is linear when $k = O(n)$, but becomes $\\Theta(n^2)$ time and space when $k = n^2$.",
+        "correct": true,
+        "feedback": "Initializing and prefix-summing the auxiliary array $C[0 : k]$ takes $\\Theta(k)$ time and space, dominating $\\Theta(n)$ when $k = n^2$."
+      },
+      {
+        "answer": "$\\Theta(n)$ time regardless of $k$, because each input element is touched a constant number of times.",
+        "correct": false,
+        "feedback": "This ignores the $\\Theta(k)$ loops that zero out and accumulate counts in $C[0 : k]$."
+      },
+      {
+        "answer": "$\\Theta(n \\lg k)$ time, which becomes $\\Theta(n \\lg n)$ when $k = n^2$.",
+        "correct": false,
+        "feedback": "Counting sort uses direct array indexing into $C[0 : k]$ rather than logarithmic trees, so its dependence on $k$ is linear, not logarithmic."
+      },
+      {
+        "answer": "Counting sort fails to sort correctly whenever $k > n$.",
+        "correct": false,
+        "feedback": "Counting sort remains completely correct for any nonnegative integer $k$, even when $k \\gg n$; it just becomes slower and uses more memory."
+      }
+    ]
+  },
+  {
+    "question": "Suppose LSD RADIX-SORT sorts $[21, 12, 23]$ using an UNSTABLE inner sort. After pass 1 (ones digit), the array is $[21, 12, 23]$. What can go wrong on pass 2 (tens digit)?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "The unstable sort may place 12 after 21 even though $1 < 2$.",
+        "correct": false,
+        "feedback": "Even an unstable sort must order distinct keys ($1 < 2$) correctly; instability only affects tied keys."
+      },
+      {
+        "answer": "Nothing can go wrong, because pass 2 sorts by the most significant digit.",
+        "correct": false,
+        "feedback": "Pass 2 only looks at the tens digit, so it treats 21 and 23 as equal and can destroy their ones-digit order."
+      },
+      {
+        "answer": "Because 21 and 23 tie on tens digit 2, an unstable sort may swap them, yielding the unsorted output $[12, 23, 21]$.",
+        "correct": true,
+        "feedback": "Stability is essential so ties on higher digits preserve the ordering already established by less significant digits."
+      },
+      {
+        "answer": "The running time increases from $\\Theta(d(n + k))$ to $\\Theta(n^2)$.",
+        "correct": false,
+        "feedback": "An unstable inner sort breaks correctness on tied digits, not necessarily the asymptotic running time."
+      }
+    ]
+  },
+  {
+    "question": "Which statement accurately describes CLRS BUCKET-SORT (with insertion sort per bucket) on $n$ real numbers in $[0, 1)$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "It fails to sort correctly if the input is not uniformly distributed.",
+        "correct": false,
+        "feedback": "Bucket sort is always correct on any input in $[0, 1)$; uniformity is only needed for the expected $\\Theta(n)$ running time."
+      },
+      {
+        "answer": "It runs in $\\Theta(n)$ expected time under independent uniform inputs on $[0, 1)$, but $\\Theta(n^2)$ worst-case time, since all inputs can fall into one bucket.",
+        "correct": true,
+        "feedback": "Under uniform input, $E[n_i^2] = 2 - 1/n$ gives $\\Theta(n)$ expected time, while with all $n$ elements in one bucket, insertion sort on that bucket can take $\\Theta(n^2)$ time in the worst case."
+      },
+      {
+        "answer": "Its worst-case running time is $\\Theta(n)$ for every input in $[0, 1)$.",
+        "correct": false,
+        "feedback": "If all $n$ elements fall into the same bucket, insertion sort on that bucket can take $\\Theta(n^2)$ time in the worst case."
+      },
+      {
+        "answer": "It requires all input values to be integers in $\\{0, \\dots, k\\}$.",
+        "correct": false,
+        "feedback": "Integer keys in $\\{0, \\dots, k\\}$ are the assumption of counting sort; bucket sort handles real numbers in $[0, 1)$."
+      }
+    ]
+  },
+  {
+    "question": "Which statements about linear-time sorting algorithms in CLRS Chapter 8 are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "Counting, radix, and bucket sort can beat $\\Omega(n \\lg n)$ because they do not rely solely on pairwise element comparisons.",
+        "correct": true,
+        "feedback": "They use direct array indexing or distribution properties of keys, bypassing the comparison decision-tree model."
+      },
+      {
+        "answer": "Running the same RADIX-SORT loop from most significant digit down to least significant digit still sorts correctly.",
+        "correct": false,
+        "feedback": "Sorting by the least significant digit last destroys the ordering produced by the more significant digits."
+      },
+      {
+        "answer": "Given $n$ $b$-bit numbers and $r \\le b$, RADIX-SORT using counting sort runs in $\\Theta((b/r)(n + 2^r))$ time.",
+        "correct": true,
+        "feedback": "Splitting $b$ bits into $\\lceil b/r \\rceil$ digits of $r$ bits gives $d = \\Theta(b/r)$ passes with $k = 2^r$ values per digit."
+      },
+      {
+        "answer": "COUNTING-SORT sorts in-place using only $O(1)$ extra space.",
+        "correct": false,
+        "feedback": "COUNTING-SORT allocates output array $B[1 : n]$ and count array $C[0 : k]$, using $\\Theta(n + k)$ auxiliary space."
+      }
+    ]
+  }
+]

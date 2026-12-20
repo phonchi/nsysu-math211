@@ -1,0 +1,132 @@
+[
+  {
+    "question": "Both RANDOMIZED-SELECT and RANDOMIZED-QUICKSORT use RANDOMIZED-PARTITION. Why is RANDOMIZED-SELECT expected $\\Theta(n)$ instead of $\\Theta(n \\lg n)$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "RANDOMIZED-PARTITION runs in $O(\\lg n)$ time when called by RANDOMIZED-SELECT.",
+        "correct": false,
+        "feedback": "RANDOMIZED-PARTITION always scans the entire subarray in $\\Theta(n)$ time in both algorithms."
+      },
+      {
+        "answer": "RANDOMIZED-SELECT always chooses the exact median as its pivot.",
+        "correct": false,
+        "feedback": "RANDOMIZED-SELECT chooses a uniformly random pivot, not the exact median."
+      },
+      {
+        "answer": "RANDOMIZED-SELECT recurses on only one side of the partition, so work shrinks geometrically across levels and sums to $\\Theta(n)$.",
+        "correct": true,
+        "feedback": "Recursing on a single shrinking subarray behaves like $T(n) = T(3n/4) + \\Theta(n) = \\Theta(n)$, whereas quicksort recurses on both sides."
+      },
+      {
+        "answer": "RANDOMIZED-SELECT performs at most two recursive calls before terminating.",
+        "correct": false,
+        "feedback": "It can make $\\Theta(\\lg n)$ expected recursive calls (and up to $n - 1$ in the worst case), not just two."
+      }
+    ]
+  },
+  {
+    "question": "RANDOMIZED-SELECT(A, 1, 6, 4) calls RANDOMIZED-PARTITION(A, 1, 6) and gets pivot index $q = 2$ (so $k = q - p + 1 = 2$). Which recursive call runs next?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "RANDOMIZED-SELECT(A, 3, 6, 2)",
+        "correct": true,
+        "feedback": "Since $i = 4 > k = 2$, the 2 smallest elements are in $A[1 : 2]$, so we search $A[3 : 6]$ for its $(4 - 2) = 2$nd smallest element."
+      },
+      {
+        "answer": "RANDOMIZED-SELECT(A, 3, 6, 4)",
+        "correct": false,
+        "feedback": "Forgetting to subtract $k = 2$ from $i = 4$ would look for the 6th smallest element overall instead of the 4th."
+      },
+      {
+        "answer": "RANDOMIZED-SELECT(A, 1, 2, 2)",
+        "correct": false,
+        "feedback": "Because $i = 4 > k = 2$, the target element is strictly larger than the pivot and lies in the right subarray $A[3 : 6]$."
+      },
+      {
+        "answer": "RANDOMIZED-SELECT(A, 2, 6, 2)",
+        "correct": false,
+        "feedback": "The pivot at index $q = 2$ is already ruled out because $k = 2 \\ne 4$, so the right subarray starts at $q + 1 = 3$."
+      }
+    ]
+  },
+  {
+    "question": "What is the worst-case running time of RANDOMIZED-SELECT on $n$ distinct elements, even when searching for the minimum ($i = 1$)?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$\\Theta(n)$, because RANDOMIZED-SELECT is a linear-time selection algorithm.",
+        "correct": false,
+        "feedback": "$\\Theta(n)$ is its expected running time, not its worst-case running time."
+      },
+      {
+        "answer": "$\\Theta(n \\lg n)$, matching the comparison-sort lower bound.",
+        "correct": false,
+        "feedback": "Repeatedly picking the maximum element as pivot shrinks the subarray by only 1 per call, which is worse than $\\Theta(n \\lg n)$."
+      },
+      {
+        "answer": "$\\Theta(\\lg n)$, because finding the minimum requires only binary search.",
+        "correct": false,
+        "feedback": "The array is unsorted, so even inspecting every element requires $\\Omega(n)$ time."
+      },
+      {
+        "answer": "$\\Theta(n^2)$, because unlucky pivots can repeatedly be the largest remaining element, removing only 1 element per step.",
+        "correct": true,
+        "feedback": "If every random pivot is the subarray maximum, the recurrence becomes $T(n) = T(n - 1) + \\Theta(n) = \\Theta(n^2)$."
+      }
+    ]
+  },
+  {
+    "question": "In deterministic worst-case linear-time SELECT using groups of 5, why does $T(n) \\le T(n/5) + T(7n/10) + O(n)$ solve to $O(n)$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Because $T(n/5)$ is $O(\\lg n)$ and $T(7n/10)$ is $O(n)$.",
+        "correct": false,
+        "feedback": "Both terms evaluate the same linear function $T$, so $T(n/5) = O(n/5)$, not $O(\\lg n)$."
+      },
+      {
+        "answer": "Because the recursive subproblem fractions sum to $1/5 + 7/10 = 9/10 < 1$, so total work decreases geometrically across levels.",
+        "correct": true,
+        "feedback": "Substituting $T(n) \\le c n$ gives $c(9n/10) + a n \\le c n$ for $c \\ge 10 a$, proving $T(n) = O(n)$."
+      },
+      {
+        "answer": "Because the master theorem Case 3 applies directly to $T(n/5) + T(7n/10) + O(n)$.",
+        "correct": false,
+        "feedback": "The master theorem requires all recursive subproblems to have the same size $n/b$, so we use substitution instead."
+      },
+      {
+        "answer": "Because partitioning around the median-of-medians always discards exactly half of the array.",
+        "correct": false,
+        "feedback": "The median-of-medians only guarantees discarding at least roughly $3n/10$ elements, leaving up to $7n/10$."
+      }
+    ]
+  },
+  {
+    "question": "Which statements about selection and order statistics (CLRS Chapter 9) are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "Using groups of 3 instead of 5 in median-of-medians gives $T(n) \\le T(n/3) + T(2n/3) + O(n)$, which does not guarantee $O(n)$ time.",
+        "correct": true,
+        "feedback": "Since $1/3 + 2/3 = 1$, work does not decrease geometrically across levels, giving only an $O(n \\lg n)$ upper bound instead of $O(n)$."
+      },
+      {
+        "answer": "Finding both the minimum and maximum of $n$ elements requires at least $2n - 2$ comparisons.",
+        "correct": false,
+        "feedback": "Comparing elements in pairs first and testing the smaller against min and larger against max needs at most $3\\lfloor n/2 \\rfloor$ comparisons."
+      },
+      {
+        "answer": "With groups of 5, at least roughly $3n/10$ elements are $\\ge$ the median-of-medians (and $3n/10$ are $\\le$), leaving at most $7n/10$ elements to recurse on.",
+        "correct": true,
+        "feedback": "At least half of the $n/5$ groups have median $\\ge x$, and each contributes at least 3 elements $\\ge x$, eliminating at least $3n/10$ elements."
+      },
+      {
+        "answer": "Finding the median of $n$ unsorted elements requires $\\Omega(n \\lg n)$ comparisons in the comparison model.",
+        "correct": false,
+        "feedback": "Selection is strictly easier than sorting: SELECT finds the median in $\\Theta(n)$ worst-case comparisons."
+      }
+    ]
+  }
+]
