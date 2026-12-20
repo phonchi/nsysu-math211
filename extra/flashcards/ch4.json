@@ -1,0 +1,74 @@
+[
+  {
+    "front": "Four steps of dynamic programming (CLRS Ch. 14)",
+    "back": "1. Characterize the structure of an optimal solution. 2. Recursively define the value of an optimal solution. 3. Compute the optimal value (typically bottom-up). 4. Construct an optimal solution from computed information (optional if only the value is needed)."
+  },
+  {
+    "front": "Optimal substructure",
+    "back": "A property where an optimal solution to a problem incorporates optimal solutions to related subproblems. Usually proved by a cut-and-paste contradiction argument. Required by both dynamic programming and greedy algorithms."
+  },
+  {
+    "front": "Overlapping subproblems",
+    "back": "A property where a natural recursive algorithm revisits the same small set of distinct subproblems repeatedly. Dynamic programming exploits this by solving each subproblem once and storing its result in a table."
+  },
+  {
+    "front": "Independent vs. overlapping subproblems (CLRS 14.3)",
+    "back": "Independent subproblems of the same problem do not share resources (fails for unweighted longest simple path, which shares vertices). Overlapping subproblems are identical subproblems recurring across different parent problems."
+  },
+  {
+    "front": "Top-down memoization vs. bottom-up DP",
+    "back": "Both usually achieve the same asymptotic running time. Bottom-up solves smaller subproblems first with lower constant overhead (no recursion); memoization recurses naturally and can skip subproblems unreachable from the target instance."
+  },
+  {
+    "front": "Subproblem graph (CLRS 14.1)",
+    "back": "A directed acyclic graph with one vertex per distinct subproblem and edge $(x, y)$ if solving $x$ directly uses $y$. Bottom-up DP follows a reverse topological sort; running time is typically $O(|V| + |E|)$."
+  },
+  {
+    "front": "Rod-cutting recurrence (CLRS eq. 14.2)",
+    "back": "For rod length $n$ and prices $p[1 : n]$: $r_0 = 0$ and $r_n = \\max_{1 \\le i \\le n}(p_i + r_{n - i})$, viewing each decomposition as an uncut first piece of length $i$ plus an optimal remainder of length $n - i$."
+  },
+  {
+    "front": "CUT-ROD vs. BOTTOM-UP-CUT-ROD running time",
+    "back": "Naive recursive CUT-ROD makes $T(n) = 2^n$ total calls (exploring all $2^{n-1}$ cut patterns). Both MEMOIZED-CUT-ROD and BOTTOM-UP-CUT-ROD solve $n + 1$ subproblems in $\\Theta(n^2)$ time and $\\Theta(n)$ space."
+  },
+  {
+    "front": "EXTENDED-BOTTOM-UP-CUT-ROD & PRINT-CUT-ROD-SOLUTION",
+    "back": "Records the optimal first-piece length $s[j]$ alongside revenue $r[j]$. PRINT-CUT-ROD-SOLUTION reconstructs the cuts in $O(n)$ time by repeatedly printing $s[n]$ and updating $n \\gets n - s[n]$ while $n > 0$."
+  },
+  {
+    "front": "Weighted interval scheduling with $p(j)$ (KT 6.1–6.2)",
+    "back": "Sort intervals by finish time $f_1 \\le \\dots \\le f_n$ and define $p(j)$ as the largest $i < j$ compatible with $j$ ($0$ if none). Then $\\text{OPT}(j) = \\max\\{v_j + \\text{OPT}(p(j)),\\, \\text{OPT}(j - 1)\\}$, running in $O(n \\lg n)$ total time."
+  },
+  {
+    "front": "LCS recurrence (CLRS eq. 14.9)",
+    "back": "For prefixes $X_i, Y_j$: $c[i, j] = 0$ if $i = 0$ or $j = 0$; $c[i-1, j-1] + 1$ if $x_i = y_j$; and $\\max\\{c[i-1, j], c[i, j-1]\\}$ if $x_i \\ne y_j$."
+  },
+  {
+    "front": "LCS-LENGTH and PRINT-LCS (CLRS 14.4)",
+    "back": "LCS-LENGTH fills $c[0 : m, 0 : n]$ and arrow table $b[1 : m, 1 : n]$ in $\\Theta(mn)$ time. PRINT-LCS follows $b$ from $(m, n)$ in $O(m + n)$ time, printing $x_i$ after recursing on $\\nwarrow$ entries. Length alone needs only $O(\\min(m, n))$ space."
+  },
+  {
+    "front": "Sequence alignment / edit distance (KT 6.6)",
+    "back": "With gap penalty $\\delta$ and mismatch penalty $\\alpha_{x_i, y_j}$: $\\text{OPT}(i, j) = \\min\\{\\alpha_{x_i, y_j} + \\text{OPT}(i-1, j-1),\\, \\delta + \\text{OPT}(i-1, j),\\, \\delta + \\text{OPT}(i, j-1)\\}$, base cases $i\\delta$ and $j\\delta$, taking $\\Theta(mn)$ time."
+  },
+  {
+    "front": "Matrix-chain multiplication recurrence (CLRS eq. 14.7)",
+    "back": "For chain $A_i \\cdots A_j$ with dimensions $p_{i-1} \\times p_i$: $m[i, i] = 0$ and $m[i, j] = \\min_{i \\le k < j}\\{m[i, k] + m[k+1, j] + p_{i-1} p_k p_j\\}$ for $i < j$."
+  },
+  {
+    "front": "Number of full parenthesizations $P(n)$ (CLRS eq. 14.6)",
+    "back": "$P(1) = 1$ and $P(n) = \\sum_{k=1}^{n-1} P(k)P(n-k)$ for $n \\ge 2$. These are the Catalan numbers, growing as $\\Omega(4^n / n^{3/2})$ (exponential), ruling out exhaustive search."
+  },
+  {
+    "front": "MATRIX-CHAIN-ORDER and PRINT-OPTIMAL-PARENS",
+    "back": "Fills $m[i, j]$ and split table $s[i, j]$ by increasing chain length $l = 2..n$ in $\\Theta(n^3)$ time and $\\Theta(n^2)$ space. PRINT-OPTIMAL-PARENS recursively splits at $s[i, j]$ in $\\Theta(n)$ time."
+  },
+  {
+    "front": "0/1 knapsack DP and pseudo-polynomial time (KT 6.4)",
+    "back": "With integer weights $w_i$ and capacity $W$: $\\text{OPT}(i, w) = \\max\\{\\text{OPT}(i-1, w),\\, v_i + \\text{OPT}(i-1, w - w_i)\\}$ when $w_i \\le w$. Runs in $O(nW)$ time—pseudo-polynomial because $W$ is exponential in its $\\Theta(\\lg W)$-bit encoding."
+  },
+  {
+    "front": "OPTIMAL-BST $e$ and $w$ tables (CLRS 14.5)",
+    "back": "Minimizes expected search cost over keys $p_1..p_n$ and dummy leaves $q_0..q_n$. Updates $w[i, j] = w[i, j-1] + p_j + q_j$ and $e[i, j] = \\min_{i \\le r \\le j}\\{e[i, r-1] + e[r+1, j] + w[i, j]\\}$ in $\\Theta(n^3)$ time."
+  }
+]

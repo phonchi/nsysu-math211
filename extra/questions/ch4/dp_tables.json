@@ -1,0 +1,158 @@
+[
+  {
+    "question": "For matrix chain $\\langle A_1, A_2, A_3 \\rangle$ with dimensions $p = \\langle 2, 10, 3, 4 \\rangle$, what are $m[1, 3]$ and $s[1, 3]$ computed by MATRIX-CHAIN-ORDER?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$m[1, 3] = 200$ and $s[1, 3] = 1$",
+        "correct": false,
+        "feedback": "Splitting at $k = 1$ gives $0 + 120 + 2 \\cdot 10 \\cdot 4 = 200$, which is larger than the $k = 2$ cost of $84$."
+      },
+      {
+        "answer": "$m[1, 3] = 60$ and $s[1, 3] = 2$",
+        "correct": false,
+        "feedback": "$60$ is only $m[1, 2]$; multiplying the $2 \\times 3$ product $A_1 A_2$ by $A_3$ ($3 \\times 4$) adds $p_0 p_2 p_3 = 24$."
+      },
+      {
+        "answer": "$m[1, 3] = 84$ and $s[1, 3] = 2$",
+        "correct": true,
+        "feedback": "Splitting at $k = 2$ yields $m[1, 2] + m[3, 3] + p_0 p_2 p_3 = 60 + 0 + 2 \\cdot 3 \\cdot 4 = 84 < 200$, so $s[1, 3] = 2$."
+      },
+      {
+        "answer": "$m[1, 3] = 84$ and $s[1, 3] = 1$",
+        "correct": false,
+        "feedback": "$s[1, 3]$ records the split index $k = 2$ between $A_2$ and $A_3$ for $((A_1 A_2) A_3)$, not $k = 1$."
+      }
+    ]
+  },
+  {
+    "question": "In MATRIX-CHAIN-ORDER, why does the outer loop iterate over chain length $l = 2 \\text{ to } n$ instead of row-major order ($i = 1 \\text{ to } n$, $j = i \\text{ to } n$)?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Computing $m[i, j]$ reads $m[k + 1, j]$ from lower rows $k + 1 > i$, which row-major order has not computed yet.",
+        "correct": true,
+        "feedback": "Every subproblem $m[i, k]$ and $m[k + 1, j]$ has strictly shorter chain length than $j - i + 1$, so increasing $l$ ensures all dependencies exist."
+      },
+      {
+        "answer": "Row-major order increases the asymptotic running time from $\\Theta(n^3)$ to $\\Theta(n^4)$.",
+        "correct": false,
+        "feedback": "The loop order affects correctness of data dependencies, not the total number of $(i, j, k)$ triples evaluated."
+      },
+      {
+        "answer": "Iterating by chain length $l$ reduces table space from $\\Theta(n^2)$ to $\\Theta(n)$.",
+        "correct": false,
+        "feedback": "Computing $m[1, n]$ still requires entries from all shorter chain lengths, so the full $\\Theta(n^2)$ upper triangle is kept."
+      },
+      {
+        "answer": "Row-major order skips the diagonal $i = j$, leaving base cases uninitialized.",
+        "correct": false,
+        "feedback": "Starting $j$ at $i$ would visit the diagonal; the real issue is referencing uncomputed entries in rows below $i$."
+      }
+    ]
+  },
+  {
+    "question": "Why is exhaustive parenthesization infeasible for $n$ matrices, whereas MATRIX-CHAIN-ORDER runs in $\\Theta(n^3)$ time?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "There are $n!$ parenthesizations, while DP tests only one greedy split per subchain.",
+        "correct": false,
+        "feedback": "The count $P(n)$ is Catalan, not $n!$, and DP tests all $j - i$ splits for each subchain rather than one greedy split."
+      },
+      {
+        "answer": "There are $2^n$ distinct subproblems, and DP cuts them down using Strassen's algorithm.",
+        "correct": false,
+        "feedback": "There are only $\\Theta(n^2)$ distinct subproblems $A_{i:j}$, and MATRIX-CHAIN-ORDER does not use Strassen's algorithm."
+      },
+      {
+        "answer": "There are $\\Theta(n^3)$ parenthesizations, and DP evaluates each parenthesization in $O(1)$ time.",
+        "correct": false,
+        "feedback": "The number of parenthesizations grows exponentially as $\\Omega(4^n / n^{3/2})$, far larger than $\\Theta(n^3)$."
+      },
+      {
+        "answer": "The number of parenthesizations $P(n)$ grows as $\\Omega(4^n / n^{3/2})$, while DP solves $\\Theta(n^2)$ subproblems with $O(n)$ splits each.",
+        "correct": true,
+        "feedback": "Recurrence (14.6) gives Catalan numbers $\\Omega(4^n / n^{3/2})$, whereas MATRIX-CHAIN-ORDER fills $\\binom{n}{2} + n$ entries in $\\Theta(n^3)$ total time."
+      }
+    ]
+  },
+  {
+    "question": "A student says: \"The 0/1 knapsack DP runs in $O(nW)$ time, which is polynomial in the input size, so 0/1 knapsack is polynomial-time solvable.\" Why is this wrong?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "The 0/1 knapsack DP actually runs in $\\Theta(n^2 W^2)$ time, which is never polynomial.",
+        "correct": false,
+        "feedback": "Filling the $(n + 1) \\times (W + 1)$ table takes $O(1)$ per cell, which really is $O(nW)$ time."
+      },
+      {
+        "answer": "Capacity $W$ is encoded in $\\Theta(\\lg W)$ bits, so $W = 2^{\\Theta(\\lg W)}$ is exponential in bit length; $O(nW)$ is pseudo-polynomial.",
+        "correct": true,
+        "feedback": "Input size is measured in bits, not the numeric magnitude of $W$; doubling the bit length of $W$ can square $W$, multiplying the running time by another factor of $W$."
+      },
+      {
+        "answer": "Because $W$ is always a fixed constant, $O(nW)$ is actually linear rather than polynomial.",
+        "correct": false,
+        "feedback": "$W$ is part of the problem input and can be arbitrarily large; linear time is also a special case of polynomial time."
+      },
+      {
+        "answer": "The $O(nW)$ DP only solves fractional knapsack and fails for 0/1 knapsack.",
+        "correct": false,
+        "feedback": "The $O(nW)$ DP specifically solves integer-weight 0/1 knapsack; fractional knapsack is solved greedily in $O(n \\lg n)$ time."
+      }
+    ]
+  },
+  {
+    "question": "In CLRS OPTIMAL-BST, equation (14.14) sets $e[i, j] = \\min_{i \\le r \\le j}\\{e[i, r-1] + e[r+1, j] + w[i, j]\\}$. Why is $w[i, j]$ added regardless of $r$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Because $w[i, j]$ is the cost of rebalancing the subtree into a minimum-height tree.",
+        "correct": false,
+        "feedback": "An optimal BST minimizes expected search cost, not height, and performs no rebalancing rotations."
+      },
+      {
+        "answer": "Because $w[i, j]$ sums only the dummy-key probabilities $q_{i-1}, \\dots, q_j$ and omits $p_r$.",
+        "correct": false,
+        "feedback": "By equation (14.12), $w(i, j) = \\sum_{l=i}^j p_l + \\sum_{l=i-1}^j q_l$, which includes all actual and dummy keys in the range."
+      },
+      {
+        "answer": "Making $k_r$ the root increases every subtree node's depth by $1$ and adds $p_r$, totaling $w(i,r-1)+p_r+w(r+1,j)=w(i,j)$.",
+        "correct": true,
+        "feedback": "Each node in either child subtree has its depth incremented by $1$, raising its cost by its probability, which sums with $p_r$ to $w(i, j)$."
+      },
+      {
+        "answer": "Because $e[i, r-1]$ and $e[r+1, j]$ already count $p_r$, so $w[i, j]$ compensates for overlap.",
+        "correct": false,
+        "feedback": "The left and right subtrees contain disjoint ranges $k_i..k_{r-1}$ and $k_{r+1}..k_j$, neither of which contains $k_r$."
+      }
+    ]
+  },
+  {
+    "question": "Which statements about MATRIX-CHAIN-ORDER, 0/1 knapsack, and OPTIMAL-BST are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "In an optimal binary search tree, the key with the highest probability $p_i$ must always be the root.",
+        "correct": false,
+        "feedback": "CLRS Fig. 14.9(b) gives a counterexample: $k_5$ has the highest probability ($0.20$), yet the optimal BST puts $k_2$ at the root."
+      },
+      {
+        "answer": "OPTIMAL-BST computes $w[i, j] = w[i, j-1] + p_j + q_j$ in $\\Theta(1)$ per entry, running in $\\Theta(n^3)$ time and $\\Theta(n^2)$ space.",
+        "correct": true,
+        "feedback": "Equation (14.15) updates $w[i, j]$ incrementally, and the three nested loops over $l, i, r$ take $\\Theta(n^3)$ time with $\\Theta(n^2)$ tables."
+      },
+      {
+        "answer": "In 0/1 knapsack DP, when $w_i \\le w$, $\\text{OPT}(i, w) = \\max\\{\\text{OPT}(i - 1, w),\\, v_i + \\text{OPT}(i - 1, w - w_i)\\}$.",
+        "correct": true,
+        "feedback": "Each item $i$ is either excluded (leaving capacity $w$) or included (adding $v_i$ and leaving capacity $w - w_i$)."
+      },
+      {
+        "answer": "Without storing table $s$ in MATRIX-CHAIN-ORDER, finding the chosen split for $(i, j)$ during reconstruction takes $\\Theta(j - i)$ time instead of $O(1)$.",
+        "correct": true,
+        "feedback": "As noted in CLRS 14.3, without $s[i, j]$ you would have to re-check all $j - i$ candidate splits $k$ to identify which achieved $m[i, j]$."
+      }
+    ]
+  }
+]

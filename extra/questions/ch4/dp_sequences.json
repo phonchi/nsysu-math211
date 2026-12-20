@@ -1,0 +1,158 @@
+[
+  {
+    "question": "Four intervals sorted by finish time are $1:[0,3),\\,v_1=2$; $2:[1,5),\\,v_2=5$; $3:[4,6),\\,v_3=4$; $4:[4,8),\\,v_4=7$. What are $p(4)$ and $\\text{OPT}(4)$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$p(4) = 2$ and $\\text{OPT}(4) = 12$",
+        "correct": false,
+        "feedback": "Interval $2$ finishes at $5 > 4 = s_4$, so it overlaps interval $4$ and cannot be $p(4)$."
+      },
+      {
+        "answer": "$p(4) = 1$ and $\\text{OPT}(4) = 9$",
+        "correct": true,
+        "feedback": "Interval $1$ ($f_1 = 3 \\le 4$) is the latest compatible interval before $4$, and $\\text{OPT}(4) = \\max(7 + \\text{OPT}(1), \\text{OPT}(3)) = \\max(9, 6) = 9$."
+      },
+      {
+        "answer": "$p(4) = 1$ and $\\text{OPT}(4) = 6$",
+        "correct": false,
+        "feedback": "$6 = \\text{OPT}(3)$ excludes interval $4$; including interval $4$ yields $v_4 + \\text{OPT}(1) = 7 + 2 = 9 > 6$."
+      },
+      {
+        "answer": "$p(4) = 0$ and $\\text{OPT}(4) = 7$",
+        "correct": false,
+        "feedback": "Interval $1$ finishes at $3 \\le 4$, so $p(4) = 1$ rather than $0$, allowing intervals $1$ and $4$ together."
+      }
+    ]
+  },
+  {
+    "question": "In weighted interval scheduling, why must intervals be sorted by monotonically increasing finish time before defining $p(j)$ and $\\text{OPT}(j)$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "So earliest-finish-time greedy solves the weighted problem in $O(n)$ time.",
+        "correct": false,
+        "feedback": "Earliest-finish-time greedy can fail when intervals have arbitrary weights; DP is still required."
+      },
+      {
+        "answer": "So that $p(j)$ always equals $j - 1$, avoiding binary search.",
+        "correct": false,
+        "feedback": "Overlapping intervals can still appear immediately before $j$, so $p(j)$ may be much smaller than $j - 1$."
+      },
+      {
+        "answer": "So that interval weights $v_1 \\le v_2 \\le \\dots \\le v_n$ become nondecreasing.",
+        "correct": false,
+        "feedback": "Sorting by finish time orders intervals chronologically and implies nothing about the order of their weights."
+      },
+      {
+        "answer": "So every earlier interval compatible with $j$ lies in $\\{1, \\dots, p(j)\\}$, reducing the include-$j$ subproblem to $\\text{OPT}(p(j))$.",
+        "correct": true,
+        "feedback": "Because $f_1 \\le \\dots \\le f_{p(j)} \\le s_j < f_{p(j)+1} \\le \\dots \\le f_{j-1}$, the compatible earlier intervals form the contiguous prefix $1..p(j)$."
+      }
+    ]
+  },
+  {
+    "question": "Run CLRS LCS-LENGTH on $X = \\langle A, B, C \\rangle$ and $Y = \\langle B, A, C \\rangle$ (ties break to $\\uparrow$). What do $c[3,3]$ and PRINT-LCS$(b, X, 3, 3)$ produce?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$c[3,3] = 2$ and output $\\langle A, C \\rangle$",
+        "correct": true,
+        "feedback": "At $(2,2)$, $c[1,2] = c[2,1] = 1$ breaks to $\\uparrow$; tracing from $(3,3)$ hits $\\nwarrow$ at $(3,3)$ and $(1,2)$, printing $A$ then $C$."
+      },
+      {
+        "answer": "$c[3,3] = 2$ and output $\\langle B, C \\rangle$",
+        "correct": false,
+        "feedback": "Although $\\langle B, C \\rangle$ is also an LCS, CLRS line 11 tests $c[i-1, j] \\ge c[i, j-1]$, sending $b[2,2]$ up to $(1,2)$ instead of left to $(2,1)$."
+      },
+      {
+        "answer": "$c[3,3] = 2$ and output $\\langle C, A \\rangle$",
+        "correct": false,
+        "feedback": "PRINT-LCS recurses on $(i-1, j-1)$ before printing $x_i$, so it outputs the subsequence in forward order, not reverse."
+      },
+      {
+        "answer": "$c[3,3] = 1$ and output $\\langle C \\rangle$",
+        "correct": false,
+        "feedback": "A subsequence need not be contiguous; skipping one character gives common subsequences $\\langle A, C \\rangle$ and $\\langle B, C \\rangle$ of length $2$."
+      }
+    ]
+  },
+  {
+    "question": "In CLRS LCS-LENGTH, a student drops table $b$ and keeps only two rows of $c$. What can this modified algorithm still do?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Both compute $c[m, n]$ and reconstruct an LCS in $O(m + n)$ time from those two rows.",
+        "correct": false,
+        "feedback": "Overwriting earlier rows discards the values needed to trace back from $(m, n)$ to $(0, 0)$ in $O(m + n)$ time."
+      },
+      {
+        "answer": "Reduce the running time from $\\Theta(mn)$ to $\\Theta(m + n)$ by allocating fewer entries.",
+        "correct": false,
+        "feedback": "All $mn$ subproblem entries are still computed across the nested loops, so the running time remains $\\Theta(mn)$."
+      },
+      {
+        "answer": "Compute the LCS length $c[m, n]$ in $\\Theta(mn)$ time and $\\Theta(\\min(m, n))$ space, without direct $O(m + n)$ backtracking.",
+        "correct": true,
+        "feedback": "Computing row $i$ depends only on row $i - 1$ and row $i$, so two rows (along the shorter sequence) suffice for the length alone."
+      },
+      {
+        "answer": "Neither compute $c[m, n]$ nor reconstruct an LCS, because filling $c[i, j]$ reads $b[i-1, j-1]$.",
+        "correct": false,
+        "feedback": "Table $c$ is filled solely from $X$, $Y$, and prior entries of $c$; table $b$ is used only by PRINT-LCS."
+      }
+    ]
+  },
+  {
+    "question": "In KT sequence alignment with gap penalty $\\delta = 2$ and mismatch penalty $\\alpha = 3$ (match $= 0$), what is the minimum alignment cost of $X = \\text{AC}$ and $Y = \\text{CA}$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$3$, because one mismatch turns $\\text{AC}$ into $\\text{CA}$.",
+        "correct": false,
+        "feedback": "Standard sequence alignment allows match, mismatch, and gaps, not adjacent transpositions; aligning both positions directly incurs two mismatches ($3 + 3 = 6$)."
+      },
+      {
+        "answer": "$4$, by matching one letter and paying two gaps (e.g., $\\text{AC}-$ vs. $-\\text{CA}$).",
+        "correct": true,
+        "feedback": "Matching $\\text{C}$ (or $\\text{A}$) with two gaps costs $2 + 0 + 2 = 4$, beating two mismatches ($6$) and four gaps ($8$)."
+      },
+      {
+        "answer": "$6$, because both positions must mismatch ($3 + 3$).",
+        "correct": false,
+        "feedback": "Since $2\\delta = 4 < 2\\alpha = 6$, inserting two gaps to align one matching letter is strictly cheaper than two mismatches."
+      },
+      {
+        "answer": "$2$, because only a single gap is needed to align $\\text{AC}$ and $\\text{CA}$.",
+        "correct": false,
+        "feedback": "Two equal-length strings require an even number of gaps (at least one in $X$ and one in $Y$) to shift letters relative to each other."
+      }
+    ]
+  },
+  {
+    "question": "Which statements about weighted interval scheduling, LCS, and sequence alignment are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "In eq. (14.9), when $x_i = y_j$, LCS-LENGTH sets $c[i,j] = c[i-1,j-1]+1$ without checking $c[i-1,j]$ or $c[i,j-1]$.",
+        "correct": true,
+        "feedback": "By CLRS Theorem 14.1(1), any LCS when $x_i = y_j$ can end with $x_i = y_j$ appended to an LCS of $X_{i-1}$ and $Y_{j-1}$."
+      },
+      {
+        "answer": "Given intervals sorted by finish time, all $p(j)$ values can be computed via binary search in $O(n \\lg n)$ time.",
+        "correct": true,
+        "feedback": "For each $j$, binary searching the sorted finish times $f_1, \\dots, f_{j-1}$ for the largest $f_i \\le s_j$ takes $O(\\lg n)$ time."
+      },
+      {
+        "answer": "PRINT-LCS$(b, X, m, n)$ runs in $\\Theta(mn)$ time because it visits every cell of table $b$.",
+        "correct": false,
+        "feedback": "Each recursive call decrements $i$, $j$, or both, so PRINT-LCS takes $O(m + n)$ time."
+      },
+      {
+        "answer": "KT sequence alignment computes $\\min\\{\\alpha_{x_i, y_j} + \\text{OPT}(i-1, j-1),\\, \\delta + \\text{OPT}(i-1, j),\\, \\delta + \\text{OPT}(i, j-1)\\}$ in $\\Theta(mn)$ time.",
+        "correct": true,
+        "feedback": "There are $(m + 1)(n + 1)$ table entries, and each non-base entry evaluates three $O(1)$ options."
+      }
+    ]
+  }
+]

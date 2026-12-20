@@ -1,0 +1,158 @@
+[
+  {
+    "question": "For rod prices $p[1 : 4] = [1, 5, 8, 9]$ and rod length $n = 4$, what revenue do greedy maximum-density cutting ($p_i/i$) and BOTTOM-UP-CUT-ROD return?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Both return $10$ (pieces $2 + 2$).",
+        "correct": false,
+        "feedback": "Length $3$ has density $8/3 \\approx 2.67$, higher than length $2$'s $5/2 = 2.5$, so greedy cuts off length $3$ first."
+      },
+      {
+        "answer": "Greedy returns $9$ (uncut length $4$); BOTTOM-UP-CUT-ROD returns $10$.",
+        "correct": false,
+        "feedback": "Length $4$ has density $9/4 = 2.25 < 8/3$, so greedy chooses pieces $3 + 1$ rather than leaving the rod uncut."
+      },
+      {
+        "answer": "Greedy returns $9$ (pieces $3 + 1$); BOTTOM-UP-CUT-ROD returns $10$ (pieces $2 + 2$).",
+        "correct": true,
+        "feedback": "Greedy picks maximum density $p_3/3 = 8/3$ and remaining piece $1$ for $8 + 1 = 9$, while DP finds $p_2 + r_2 = 5 + 5 = 10$."
+      },
+      {
+        "answer": "Greedy returns $8$ (piece $3$ only); BOTTOM-UP-CUT-ROD returns $9$ (uncut length $4$).",
+        "correct": false,
+        "feedback": "Greedy continues selling the length-$1$ remainder to earn $8 + 1 = 9$, and optimal revenue for $n = 4$ is $10$."
+      }
+    ]
+  },
+  {
+    "question": "Naive CUT-ROD$(p, n)$ makes $T(n) = 2^n$ total calls (CLRS eq. 14.4), whereas BOTTOM-UP-CUT-ROD runs in $\\Theta(n^2)$. What causes this speedup?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "There are only $n + 1$ distinct subproblems $r_0, \\dots, r_n$, and saving each avoids exponential recomputation.",
+        "correct": true,
+        "feedback": "Rod cutting has overlapping subproblems: BOTTOM-UP-CUT-ROD solves each length $j = 0, \\dots, n$ once in $O(j)$ time, totaling $\\Theta(n^2)$."
+      },
+      {
+        "answer": "BOTTOM-UP-CUT-ROD limits the rod to at most $\\lg n$ cuts, shrinking the recursion tree.",
+        "correct": false,
+        "feedback": "An optimal solution may still make up to $n - 1$ cuts; the speedup comes from tabulating subproblem values, not restricting cuts."
+      },
+      {
+        "answer": "BOTTOM-UP-CUT-ROD only checks the single highest-priced piece $p_i$ at each length $j$.",
+        "correct": false,
+        "feedback": "Line 5 of BOTTOM-UP-CUT-ROD tries every first-cut length $i = 1, \\dots, j$ to find $\\max_i (p[i] + r[j - i])$."
+      },
+      {
+        "answer": "Removing function-call overhead alone lowers an exponential running time to polynomial.",
+        "correct": false,
+        "feedback": "Avoiding recursion only improves constant factors; memoized top-down MEMOIZED-CUT-ROD also runs in $\\Theta(n^2)$ time."
+      }
+    ]
+  },
+  {
+    "question": "Why does unweighted longest simple path in a directed graph fail to exhibit optimal substructure, unlike unweighted shortest path?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Directed graphs have too many vertices to build a dynamic-programming table.",
+        "correct": false,
+        "feedback": "The failure occurs even on a 4-vertex directed graph (CLRS Fig. 14.6), independent of graph size."
+      },
+      {
+        "answer": "Unweighted graphs cannot contain cycles, so longest and shortest paths coincide.",
+        "correct": false,
+        "feedback": "Unweighted directed graphs can have cycles, which is precisely why the problem restricts attention to simple paths."
+      },
+      {
+        "answer": "Optimal substructure only holds for minimization problems, never for maximization problems.",
+        "correct": false,
+        "feedback": "Rod cutting and LCS are maximization problems that both exhibit optimal substructure."
+      },
+      {
+        "answer": "Subproblems are not independent: vertices used in one longest simple subpath cannot be reused in the other.",
+        "correct": true,
+        "feedback": "Splicing optimal simple subpaths $u \\leadsto w$ and $w \\leadsto v$ can repeat vertices and produce a non-simple path, breaking cut-and-paste."
+      }
+    ]
+  },
+  {
+    "question": "EXTENDED-BOTTOM-UP-CUT-ROD computes first-cut array $s[1 : 7] = [1, 2, 3, 2, 2, 3, 2]$. What piece lengths does PRINT-CUT-ROD-SOLUTION output for $n = 7$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$2, 3, 2$",
+        "correct": false,
+        "feedback": "After printing $s[7] = 2$, $n$ becomes $5$, where $s[5] = 2$ is printed before the final $s[3] = 3$."
+      },
+      {
+        "answer": "$2, 2, 3$",
+        "correct": true,
+        "feedback": "The while loop prints $s[7] = 2$ ($n \\gets 5$), then $s[5] = 2$ ($n \\gets 3$), then $s[3] = 3$ ($n \\gets 0$)."
+      },
+      {
+        "answer": "$2, 5$",
+        "correct": false,
+        "feedback": "$5$ is the remaining length $n - s[7]$, not a final piece; PRINT-CUT-ROD-SOLUTION loops until $n = 0$."
+      },
+      {
+        "answer": "$2, 3$",
+        "correct": false,
+        "feedback": "Those piece lengths sum only to $5 \\ne 7$; you must subtract $s[n]$ from $n$ at each step, not jump directly to $s[3]$."
+      }
+    ]
+  },
+  {
+    "question": "A student claims top-down memoization is always asymptotically slower than bottom-up DP because of recursion. Which statement accurately compares them?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Memoization is always slower by a $\\Theta(\\lg n)$ factor due to call-stack frames.",
+        "correct": false,
+        "feedback": "Each subproblem is computed once and cached; recursion adds constant overhead per call, not a $\\lg n$ factor."
+      },
+      {
+        "answer": "Memoization always uses asymptotically less space because it never allocates a table.",
+        "correct": false,
+        "feedback": "Memoization still stores solved subproblems in an array or hash table, plus recursion stack space."
+      },
+      {
+        "answer": "Both usually share the same asymptotic time; bottom-up often has smaller constants, while memoization can skip unreachable subproblems.",
+        "correct": true,
+        "feedback": "Bottom-up avoids recursion overhead, whereas top-down memoization only evaluates subproblems actually needed for the target instance."
+      },
+      {
+        "answer": "Bottom-up DP works even when the subproblem graph has directed cycles, whereas memoization loops forever.",
+        "correct": false,
+        "feedback": "Neither method works on cyclic subproblem dependencies; bottom-up requires a reverse topological order of a DAG."
+      }
+    ]
+  },
+  {
+    "question": "Which statements about dynamic programming (CLRS 14.1, 14.3) are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "The four steps are: characterize optimal structure, define value recursively, compute optimal value, and optionally construct an optimal solution.",
+        "correct": true,
+        "feedback": "These are the four CLRS steps; step 4 can be omitted when only the optimal value is needed."
+      },
+      {
+        "answer": "Bottom-up DP processes vertices of the subproblem graph in reverse topological order so dependencies are solved first.",
+        "correct": true,
+        "feedback": "If solving $x$ depends on $y$ (edge $x \\to y$), bottom-up computes $y$ before $x$, matching a reverse topological sort."
+      },
+      {
+        "answer": "Independent subproblems and overlapping subproblems contradict each other, so a DP problem cannot have both.",
+        "correct": false,
+        "feedback": "Independence means sibling subproblems of the same problem share no resources; overlapping means different problems share the same subproblem."
+      },
+      {
+        "answer": "Storing optimal choices in an auxiliary table (such as $s$ in rod cutting) simplifies solution reconstruction.",
+        "correct": true,
+        "feedback": "Recording the winning choice per subproblem avoids re-scanning all candidate choices during step 4."
+      }
+    ]
+  }
+]
