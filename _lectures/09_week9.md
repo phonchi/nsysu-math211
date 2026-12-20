@@ -15,5 +15,5 @@ links:
 - [Notebook](https://github.com/phonchi/nsysu-math211/blob/main/static_files/presentations/06_Graph_Traversal.ipynb)
 - [Exercise](https://github.com/phonchi/nsysu-math211/blob/main/static_files/presentations/Ch6.ipynb)
 - [Exercise_sol](https://github.com/phonchi/nsysu-math211/blob/main/static_files/presentations/Ch6_sol.ipynb)
-- [Self-study page (Chinese)](https://phonchi.github.io/algorithm-selfstudy/graphs1.html)
+- [Self-study page (Chinese)](https://phonchi.github.io/algorithm-selfstudy/graph_traversal.html)
 - Textbook: CLRS Chapter 20; Kleinberg–Tardos Chapter 3
