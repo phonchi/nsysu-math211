@@ -1,0 +1,66 @@
+[
+  {
+    "front": "Amortized analysis vs. average-case analysis (CLRS Ch. 16)",
+    "back": "Amortized analysis averages cost over a worst-case sequence of operations with no probability involved, guaranteeing average performance per operation in the worst case. Average-case analysis averages over an assumed probability distribution on inputs."
+  },
+  {
+    "front": "Aggregate analysis (CLRS 16.1)",
+    "back": "Shows that any sequence of $n$ operations takes $T(n)$ total worst-case time, assigning every operation the same amortized cost $T(n)/n$ regardless of operation type."
+  },
+  {
+    "front": "Stack with MULTIPOP(S, k) (CLRS 16.1)",
+    "back": "Pops $\\min(s, k)$ items in $\\Theta(\\min(s, k))$ time. Since each item can be popped at most once per push, $n$ PUSH/POP/MULTIPOP calls on an empty stack cost $O(n)$ total, or $O(1)$ amortized."
+  },
+  {
+    "front": "Binary counter INCREMENT(A, k) (CLRS 16.1)",
+    "back": "On an initially zero $k$-bit array $A[0 : k - 1]$, bit $A[i]$ flips $\\lfloor n/2^i \\rfloor$ times in $n$ calls. Total flips $< n \\sum_{i=0}^{\\infty} 2^{-i} = 2n$, giving $O(1)$ amortized cost."
+  },
+  {
+    "front": "Why adding DECREMENT breaks counter amortization (CLRS Ex. 16.1-2)",
+    "back": "Alternating INCREMENT and DECREMENT between $2^{k-1}-1$ ($011\\dots1$) and $2^{k-1}$ ($100\\dots0$) flips all $k$ bits on every step, causing $n$ operations to take $\\Theta(nk)$ time."
+  },
+  {
+    "front": "Accounting method & credit invariant (CLRS 16.2, eq. 16.1)",
+    "back": "Assigns possibly differing amortized costs $\\hat{c}_i$ to operations, storing overcharges as credit on specific objects. Total credit $\\sum_{i=1}^n \\hat{c}_i - \\sum_{i=1}^n c_i$ must remain nonnegative at all times."
+  },
+  {
+    "front": "Accounting charges for stack and binary counter (CLRS 16.2)",
+    "back": "Stack: charge $2$ for PUSH ($1$ actual, $1$ credit on item) and $0$ for POP/MULTIPOP. Counter: charge $2$ to set a $0$-bit to $1$ ($1$ actual, $1$ credit to later reset it to $0$)."
+  },
+  {
+    "front": "Potential method & amortized cost (CLRS 16.3, eq. 16.2)",
+    "back": "Maps each data-structure state $D_i$ to a real potential $\\Phi(D_i)$ representing prepaid work for the whole structure. The $i$-th amortized cost is $\\hat{c}_i = c_i + \\Phi(D_i) - \\Phi(D_{i-1})$."
+  },
+  {
+    "front": "Potential telescoping sum (CLRS 16.3, eq. 16.3)",
+    "back": "Summing equation (16.2) telescopes to $\\sum_{i=1}^n \\hat{c}_i = \\sum_{i=1}^n c_i + \\Phi(D_n) - \\Phi(D_0)$. Requiring $\\Phi(D_i) \\ge \\Phi(D_0)$ for all $i$ (usually $\\Phi(D_0)=0, \\Phi(D_i)\\ge 0$) ensures total amortized cost upper-bounds actual cost."
+  },
+  {
+    "front": "Potential functions for stack and binary counter (CLRS 16.3)",
+    "back": "Stack: $\\Phi(D_i) =$ number of items on the stack (PUSH $\\hat{c}=2$, POP/MULTIPOP $\\hat{c}=0$). Binary counter: $\\Phi(D_i) = b_i$, the number of $1$-bits (INCREMENT $\\hat{c} \\le 2$)."
+  },
+  {
+    "front": "Dynamic table & load factor $\\alpha(T)$ (CLRS 16.4)",
+    "back": "A table resizing its backing array on demand. Load factor $\\alpha(T) = T.\\text{num}/T.\\text{size}$ for nonempty tables (and $\\alpha(T) = 1$ when $T.\\text{size} = 0$). Bounding $\\alpha$ below by a constant limits wasted space."
+  },
+  {
+    "front": "TABLE-INSERT(T, x) doubling analysis (CLRS 16.4.1)",
+    "back": "Doubles $T.\\text{size}$ when $T.\\text{num} = T.\\text{size}$, keeping $\\alpha(T) \\ge 1/2$. Expansion occurs only when $i - 1$ is a power of $2$, so $n$ insertions cost $< n + 2n = 3n$, giving amortized cost $3 = O(1)$."
+  },
+  {
+    "front": "Accounting analysis of TABLE-INSERT (CLRS 16.4.1)",
+    "back": "Charge $3$ per insertion: $1$ pays the immediate elementary insertion, $1$ sits on the new item for its next copy, and $1$ sits on an older item present after the last expansion."
+  },
+  {
+    "front": "Potential function for TABLE-INSERT (CLRS 16.4.1, eq. 16.4)",
+    "back": "$\\Phi(T) = 2(T.\\text{num} - T.\\text{size}/2) = 2 \\cdot T.\\text{num} - T.\\text{size}$. Equals $0$ right after doubling ($\\alpha=1/2$), reaches $T.\\text{size}$ when full ($\\alpha=1$), stays $\\ge 0$, and gives $\\hat{c}_i = 3$ for every insertion after the first ($\\hat{c}_1 = 2$), so each costs at most 3 amortized."
+  },
+  {
+    "front": "Python list.append amortized complexity",
+    "back": "CPython lists are dynamic arrays that grow geometrically on overflow (overallocation), giving $O(1)$ amortized time per append (and $O(n)$ worst-case time on a resizing call), just like TABLE-INSERT doubling."
+  },
+  {
+    "front": "Dynamic table contraction & $1/4$ threshold (CLRS 16.4.2, eq. 16.5)",
+    "back": "Halving at $\\alpha < 1/2$ causes $\\Theta(n^2)$ thrashing on alternating inserts/deletes. Halving only when $\\alpha < 1/4$ keeps $\\alpha \\ge 1/4$ and yields $O(1)$ amortized cost using $\\Phi = T.\\text{size}/2 - T.\\text{num}$ when $\\alpha < 1/2$."
+  }
+]

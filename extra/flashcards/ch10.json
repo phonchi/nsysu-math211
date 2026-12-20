@@ -1,0 +1,66 @@
+[
+  {
+    "front": "Flow network $G = (V, E)$ (CLRS 24.1)",
+    "back": "A directed graph with source $s$, sink $t$, and capacities $c(u, v) \\ge 0$ ($0$ if $(u, v) \\notin E$), without self-loops or antiparallel edges. Every vertex lies on some $s \\leadsto t$ path, so $|E| \\ge |V| - 1$."
+  },
+  {
+    "front": "Capacity constraint & flow conservation (CLRS 24.1)",
+    "back": "A flow $f : V \\times V \\to \\mathbb{R}$ satisfies $0 \\le f(u, v) \\le c(u, v)$ for all $u, v \\in V$, and $\\sum_{v \\in V} f(v, u) = \\sum_{v \\in V} f(u, v)$ for all $u \\in V - \\{s, t\\}$."
+  },
+  {
+    "front": "Value of a flow $|f|$ (CLRS 24.1, eq. 24.1)",
+    "back": "Defined as $|f| = \\sum_{v \\in V} f(s, v) - \\sum_{v \\in V} f(v, s)$: total flow leaving $s$ minus total flow entering $s$. The maximum-flow problem seeks a flow of maximum value."
+  },
+  {
+    "front": "Eliminating antiparallel edges (CLRS 24.1, Fig. 24.2)",
+    "back": "If both $(v_1, v_2)$ and $(v_2, v_1)$ appear, pick one—say $(v_1, v_2)$—add a new vertex $v'$, and replace $(v_1, v_2)$ with $(v_1, v')$ and $(v', v_2)$, each having capacity $c(v_1, v_2)$."
+  },
+  {
+    "front": "Multiple sources and multiple sinks (CLRS 24.1, Fig. 24.3)",
+    "back": "Reduce to single-source, single-sink max flow by adding a supersource $s$ with edges $(s, s_i)$ of capacity $\\infty$ to every source $s_i$, and a supersink $t$ with edges $(t_j, t)$ of capacity $\\infty$ from every sink $t_j$."
+  },
+  {
+    "front": "Residual capacity $c_f(u, v)$ & residual network $G_f$ (CLRS 24.2, eq. 24.2–24.3)",
+    "back": "$c_f(u, v) = c(u, v) - f(u, v)$ if $(u, v) \\in E$, $f(v, u)$ if $(v, u) \\in E$, and $0$ otherwise. $G_f = (V, E_f)$ has $E_f = \\{(u, v) : c_f(u, v) > 0\\}$, with $|E_f| \\le 2|E|$ (antiparallel edges allowed)."
+  },
+  {
+    "front": "Flow augmentation $f \\uparrow f'$ & cancellation (CLRS 24.2, eq. 24.4, Lemma 24.1)",
+    "back": "For $(u, v) \\in E$, $(f \\uparrow f')(u, v) = f(u, v) + f'(u, v) - f'(v, u)$. Flow on reverse edge $(v, u) \\in E_f$ cancels flow on $(u, v)$. Lemma 24.1 proves $f \\uparrow f'$ is a flow of value $|f| + |f'|$."
+  },
+  {
+    "front": "Augmenting path & residual capacity $c_f(p)$ (CLRS 24.2, Lemma 24.2)",
+    "back": "A simple path $p$ from $s$ to $t$ in $G_f$. Its residual capacity is $c_f(p) = \\min\\{c_f(u, v) : (u, v) \\in p\\} > 0$. Augmenting along $p$ increases $|f|$ by $c_f(p)$ (Corollary 24.3)."
+  },
+  {
+    "front": "Cut $(S, T)$, net flow $f(S, T)$, and capacity $c(S, T)$ (CLRS 24.2, eq. 24.8–24.9)",
+    "back": "$(S, T)$ partitions $V$ with $s \\in S, t \\in T$. Net flow $f(S, T) = \\sum_{u\\in S, v\\in T} (f(u, v) - f(v, u))$ subtracts backward flow; capacity $c(S, T) = \\sum_{u\\in S, v\\in T} c(u, v)$ sums only $S \\to T$ edges."
+  },
+  {
+    "front": "Flow-cut equality & weak duality (CLRS Lemma 24.4, Corollary 24.5)",
+    "back": "Lemma 24.4: for any flow $f$ and any cut $(S, T)$, $f(S, T) = |f|$. Corollary 24.5: $|f| \\le c(S, T)$ for every flow $f$ and every cut $(S, T)$."
+  },
+  {
+    "front": "Max-flow min-cut theorem (CLRS Theorem 24.6)",
+    "back": "For any flow $f$ in $G$, three conditions are equivalent: (1) $f$ is a maximum flow; (2) $G_f$ has no augmenting path; (3) $|f| = c(S, T)$ for some cut $(S, T)$ of $G$."
+  },
+  {
+    "front": "FORD-FULKERSON(G, s, t) running time & caveat (CLRS 24.2)",
+    "back": "Repeatedly finds an augmenting path in $G_f$ ($O(E)$ via DFS/BFS) and augments along it. With integer capacities it runs in $O(E|f^*|)$ time (pseudo-polynomial in capacity values); with irrational capacities it may never terminate."
+  },
+  {
+    "front": "Edmonds-Karp algorithm & distance monotonicity (CLRS 24.2, Lemma 24.7)",
+    "back": "Implements FORD-FULKERSON by choosing a shortest augmenting path (fewest edges) in $G_f$ via BFS. Lemma 24.7 proves that $\\delta_f(s, v)$ increases monotonically for every $v \\in V - \\{s, t\\}$ across augmentations."
+  },
+  {
+    "front": "Edmonds-Karp critical edges & complexity (CLRS Theorem 24.8)",
+    "back": "An edge $(u, v)$ is critical on path $p$ if $c_f(u, v) = c_f(p)$; it vanishes from $G_f$ and $\\delta_f(s, u)$ grows by $\\ge 2$ before it can reappear. Each edge is critical $\\le |V|/2$ times, giving $O(VE)$ augmentations and $O(VE^2)$ time."
+  },
+  {
+    "front": "Integrality theorem (CLRS Theorem 24.10)",
+    "back": "If all edge capacities $c(u, v)$ are integers, then the maximum flow $f$ produced by the Ford-Fulkerson method has integer value $|f|$ and integer flow $f(u, v)$ on every edge."
+  },
+  {
+    "front": "Maximum bipartite matching via max flow (CLRS 24.3, Corollary 24.11; KT 7.5)",
+    "back": "Direct edges of bipartite $G = (L \\cup R, E)$ from $L$ to $R$, add $s \\to L$ and $R \\to t$, and set all capacities to $1$. By Lemma 24.9 and Theorem 24.10, FORD-FULKERSON finds a maximum matching in $O(VE)$ time."
+  }
+]

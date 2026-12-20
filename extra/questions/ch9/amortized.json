@@ -1,0 +1,158 @@
+[
+  {
+    "question": "A student says: \"Python's list.append takes $O(1)$ amortized time, so its average-case time over random inputs is $O(1)$, though a worst-case sequence could take $\\Theta(n^2)$.\" What is wrong?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Amortized analysis guarantees worst-case $O(1)$ time for every single list.append call, never $\\Theta(n)$.",
+        "correct": false,
+        "feedback": "Individual resizing calls still take $\\Theta(n)$ actual time; amortized analysis bounds the average cost over a sequence, not each individual call."
+      },
+      {
+        "answer": "list.append actually has $\\Theta(n)$ amortized time because table resizing copies every element.",
+        "correct": false,
+        "feedback": "Geometric resizing copies items only rarely, spreading the copying work across insertions so $n$ appends take $O(n)$ total time."
+      },
+      {
+        "answer": "Amortized analysis uses no probability; it bounds the average cost per operation in any worst-case sequence, so $n$ appends take $O(n)$.",
+        "correct": true,
+        "feedback": "CLRS Ch. 16 emphasizes that amortized analysis is deterministic and guarantees worst-case average performance per operation across any sequence of $n$ operations."
+      },
+      {
+        "answer": "Average-case and amortized analysis are identical whenever the data structure itself is deterministic.",
+        "correct": false,
+        "feedback": "Average-case analysis averages over an assumed probability distribution on inputs, whereas amortized analysis averages over all operations in a worst-case sequence."
+      }
+    ]
+  },
+  {
+    "question": "Starting from $0$, calling INCREMENT(A, k) $16$ times on an $8$-bit counter $A[0 : 7]$ flips how many bits in total, and what happens if DECREMENT is also allowed?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$31$ bit flips; adding DECREMENT breaks $O(1)$ amortized time because $n$ operations can cost $\\Theta(nk)$.",
+        "correct": true,
+        "feedback": "Bit $A[i]$ flips $\\lfloor 16/2^i \\rfloor$ times, totaling $16 + 8 + 4 + 2 + 1 = 31$ (CLRS Fig. 16.2). Alternating INCREMENT and DECREMENT between $2^{k-1}-1$ and $2^{k-1}$ flips $k$ bits per operation (Ex. 16.1-2)."
+      },
+      {
+        "answer": "$32$ bit flips; adding DECREMENT still keeps the amortized cost $O(1)$ by symmetry.",
+        "correct": false,
+        "feedback": "The total is strictly less than $2n = 32$ ($31$ flips), and alternating INCREMENT/DECREMENT around $2^{k-1}$ flips all $k$ bits every step."
+      },
+      {
+        "answer": "$31$ bit flips; adding DECREMENT keeps $O(1)$ amortized cost since each higher bit still flips rarely.",
+        "correct": false,
+        "feedback": "Once the counter reaches $2^{k-1} - 1$, alternating INCREMENT and DECREMENT flips every bit $A[0]$ through $A[k - 1]$ on every single operation."
+      },
+      {
+        "answer": "$16$ bit flips; INCREMENT flips one bit on average, and DECREMENT preserves $O(1)$ amortized cost.",
+        "correct": false,
+        "feedback": "$A[0]$ alone flips $16$ times while higher bits add $15$ more flips, and allowing DECREMENT makes worst-case sequences cost $\\Theta(nk)$."
+      }
+    ]
+  },
+  {
+    "question": "For a stack with PUSH, POP, and MULTIPOP, a student charges $1$ for PUSH, $1$ for POP, and $0$ for MULTIPOP. Why does this accounting proof fail?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Because the accounting method requires every operation type to receive the same amortized cost.",
+        "correct": false,
+        "feedback": "Aggregate analysis assigns one uniform cost, whereas the accounting method explicitly allows different amortized costs for different operation types."
+      },
+      {
+        "answer": "Because MULTIPOP cannot be assigned an amortized cost of $0$ under any valid accounting scheme.",
+        "correct": false,
+        "feedback": "CLRS 16.2 validly assigns amortized costs of $2$ to PUSH, $0$ to POP, and $0$ to MULTIPOP."
+      },
+      {
+        "answer": "Because PUSH cannot store credit unless the stack starts nonempty.",
+        "correct": false,
+        "feedback": "Starting with an empty stack ($0$ credit) is standard; PUSH deposits credit whenever its amortized charge exceeds its actual cost of $1$."
+      },
+      {
+        "answer": "Because total credit becomes negative on PUSH followed by MULTIPOP(S, 1), violating CLRS inequality (16.1).",
+        "correct": true,
+        "feedback": "Charging $1$ for PUSH leaves $0$ credit on the item, so MULTIPOP(S, 1) incurs actual cost $1$ with amortized cost $0$, driving total credit to $-1 < 0$."
+      }
+    ]
+  },
+  {
+    "question": "In the potential method (CLRS 16.3), $\\hat{c}_i = c_i + \\Phi(D_i) - \\Phi(D_{i-1})$. Why must we verify $\\Phi(D_i) \\ge \\Phi(D_0)$ for all $i$ (typically $\\Phi(D_0) = 0, \\Phi(D_i) \\ge 0$)?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Otherwise the telescoping sum $\\sum_{i=1}^n \\hat{c}_i = \\sum_{i=1}^n c_i + \\Phi(D_n) - \\Phi(D_0)$ fails to hold.",
+        "correct": false,
+        "feedback": "CLRS equation (16.3) telescopes algebraically for any real-valued function $\\Phi$, regardless of whether $\\Phi(D_i) \\ge \\Phi(D_0)$."
+      },
+      {
+        "answer": "Otherwise $\\Phi(D_n) - \\Phi(D_0)$ could be negative, so total amortized cost would not upper-bound total actual cost.",
+        "correct": true,
+        "feedback": "By equation (16.3), $\\sum_{i=1}^n c_i = \\sum_{i=1}^n \\hat{c}_i - (\\Phi(D_n) - \\Phi(D_0))$. Ensuring $\\Phi(D_i) \\ge \\Phi(D_0)$ guarantees $\\sum_{i=1}^n \\hat{c}_i \\ge \\sum_{i=1}^n c_i$ at every prefix $n$."
+      },
+      {
+        "answer": "Otherwise an individual operation's amortized cost $\\hat{c}_i$ could be $0$ or negative.",
+        "correct": false,
+        "feedback": "Individual amortized costs may validly be $0$ or negative—for instance, TABLE-DELETE has $\\hat{c}_i = -1$ when $\\alpha \\ge 1/2$ in CLRS 16.4.2."
+      },
+      {
+        "answer": "Otherwise the potential values could not be stored as attributes inside the data structure.",
+        "correct": false,
+        "feedback": "CLRS Ch. 16 stresses that credits and potentials exist purely for analysis and should never appear in the implementation."
+      }
+    ]
+  },
+  {
+    "question": "In TABLE-INSERT doubling (CLRS 16.4.1) with $\\Phi(T) = 2(T.\\text{num} - T.\\text{size}/2)$, a full table has $T.\\text{num} = T.\\text{size} = 8$. On the $9$-th insertion, what are $c_9$, $\\Delta\\Phi_9$, and $\\hat{c}_9$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$c_9 = 9$, $\\Delta\\Phi_9 = -6$, and $\\hat{c}_9 = 3$.",
+        "correct": true,
+        "feedback": "Expanding copies $8$ items and inserts the $9$-th ($c_9 = 9$); $\\Phi$ drops from $2(8 - 4) = 8$ to $2(9 - 8) = 2$ ($\\Delta\\Phi_9 = -6$), giving $\\hat{c}_9 = 9 - 6 = 3$."
+      },
+      {
+        "answer": "$c_9 = 8$, $\\Delta\\Phi_9 = -8$, and $\\hat{c}_9 = 0$.",
+        "correct": false,
+        "feedback": "The $9$-th insertion performs $8$ copies plus $1$ new elementary insertion ($c_9 = 9$), and after inserting into the $16$-slot table, $\\Phi_9 = 2(9 - 8) = 2$, not $0$."
+      },
+      {
+        "answer": "$c_9 = 9$, $\\Delta\\Phi_9 = -8$, and $\\hat{c}_9 = 1$.",
+        "correct": false,
+        "feedback": "The potential reaches $0$ right after copying the $8$ old items, then rises to $2$ when the $9$-th item is inserted, so $\\Delta\\Phi_9 = 2 - 8 = -6$."
+      },
+      {
+        "answer": "$c_9 = 16$, $\\Delta\\Phi_9 = -13$, and $\\hat{c}_9 = 3$.",
+        "correct": false,
+        "feedback": "CLRS 16.4.1 measures cost by elementary insertions ($8$ copies plus $1$ new item $= 9$), not the $16$ allocated slots."
+      }
+    ]
+  },
+  {
+    "question": "Which statements about amortized analysis (CLRS Ch. 16) are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "Aggregate analysis assigns the same amortized cost $T(n)/n$ to every operation, even when multiple operation types occur.",
+        "correct": true,
+        "feedback": "CLRS 16.1 notes that aggregate analysis divides total worst-case time $T(n)$ uniformly by $n$, whereas accounting and potential methods can assign distinct costs per operation type."
+      },
+      {
+        "answer": "If a dynamic table doubles when full and halves as soon as $\\alpha < 1/2$, $n$ operations can cost $\\Theta(n^2)$.",
+        "correct": true,
+        "feedback": "CLRS 16.4.2 shows that alternating insert, delete, delete, insert, insert at a power-of-2 boundary triggers $\\Theta(n)$ resizes of cost $\\Theta(n)$ each."
+      },
+      {
+        "answer": "On a $k$-bit binary counter starting with $b_0$ 1-bits (not $0$), $n$ INCREMENT calls still take $O(n)$ time whenever $n = \\Omega(k)$.",
+        "correct": true,
+        "feedback": "CLRS 16.3 rewrites equation (16.3) as $\\sum c_i \\le 2n - b_n + b_0 \\le 2n + k$, which is $O(n)$ whenever $k = O(n)$."
+      },
+      {
+        "answer": "Growing a dynamic table by a constant additive amount (say $+100$ slots) instead of doubling still gives $O(1)$ amortized insertion time.",
+        "correct": false,
+        "feedback": "Additive growth triggers $\\Theta(n)$ expansions copying $100, 200, \\dots, n$ items, totaling $\\Theta(n^2)$ time and $\\Theta(n)$ amortized cost per insertion."
+      }
+    ]
+  }
+]

@@ -1,0 +1,184 @@
+[
+  {
+    "question": "A directed network has antiparallel edges $(v_1, v_2)$ and $(v_2, v_1)$ of capacities $10$ and $4$, plus multiple sources $s_1, s_2$. How does CLRS 24.1 convert it to a standard flow network?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Replace $(v_1, v_2)$ and $(v_2, v_1)$ by one edge $(v_1, v_2)$ of capacity $6$, and merge $s_1, s_2$ into one vertex.",
+        "correct": false,
+        "feedback": "Replacing antiparallel edges by their capacity difference prohibits sending flow from $v_2$ to $v_1$, and merging sources can create new antiparallel edges."
+      },
+      {
+        "answer": "Split one antiparallel edge via a new vertex $v'$ with two edges of its capacity, and add supersource $s$ with $\\infty$-capacity edges to $s_1, s_2$.",
+        "correct": true,
+        "feedback": "CLRS Fig. 24.2 replaces $(v_1, v_2)$ with $(v_1, v')$ and $(v', v_2)$ of capacity $10$, and Fig. 24.3 adds a supersource $s$ with edges $(s, s_i)$ of capacity $\\infty$."
+      },
+      {
+        "answer": "Delete the smaller-capacity edge $(v_2, v_1)$, and connect a supersource $s$ to $s_1, s_2$ with unit-capacity edges.",
+        "correct": false,
+        "feedback": "Deleting $(v_2, v_1)$ forbids routing flow from $v_2$ to $v_1$ when needed, and unit edges from $s$ artificially cap each source's output at $1$."
+      },
+      {
+        "answer": "Split $(v_1, v_2)$ into two edges of capacity $5$ each, and add $\\infty$-capacity edges $(s_1, s)$ and $(s_2, s)$.",
+        "correct": false,
+        "feedback": "Both halves of a split edge must retain the original capacity $10$ (not half), and supersource edges must point from $s$ into each $s_i$."
+      }
+    ]
+  },
+  {
+    "question": "In flow network $G$, edge $(u, v) \\in E$ has $c(u, v) = 16$ and $f(u, v) = 11$. Which edges between $u$ and $v$ lie in $G_f$, and what does pushing $4$ units on $(v, u)$ do?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Only $(u, v)$ with $c_f(u, v) = 5$; $(v, u)$ is absent because $G$ forbids antiparallel edges.",
+        "correct": false,
+        "feedback": "Although $G$ forbids antiparallel edges, the residual network $G_f$ allows them: $(v, u)$ has residual capacity $c_f(v, u) = f(u, v) = 11 > 0$."
+      },
+      {
+        "answer": "$(u, v)$ with $c_f = 16$ and $(v, u)$ with $c_f = 5$; pushing $4$ on $(v, u)$ increases $f(u, v)$ to $15$.",
+        "correct": false,
+        "feedback": "By CLRS equation (24.2), $c_f(u, v) = c(u, v) - f(u, v) = 5$ and $c_f(v, u) = f(u, v) = 11$, and pushing on $(v, u)$ decreases $f(u, v)$."
+      },
+      {
+        "answer": "$(u, v)$ with $c_f = 5$ and $(v, u)$ with $c_f = 11$; pushing $4$ on $(v, u)$ sets $f(v, u) = 4$ in $G$.",
+        "correct": false,
+        "feedback": "Edge $(v, u) \\notin E$ always has $f(v, u) = 0$; by CLRS equation (24.4), pushing $4$ along $(v, u) \\in E_f$ cancels $4$ units of flow on $(u, v)$."
+      },
+      {
+        "answer": "$(u, v)$ with $c_f = 5$ and $(v, u)$ with $c_f = 11$; pushing $4$ on $(v, u)$ cancels flow, reducing $f(u, v)$ to $7$.",
+        "correct": true,
+        "feedback": "By CLRS equation (24.2), $c_f(u, v) = 16 - 11 = 5$ and $c_f(v, u) = 11$; equation (24.4) updates $f(u, v)$ to $11 - 4 = 7$."
+      }
+    ]
+  },
+  {
+    "question": "Across cut $(S, T)$, forward edges from $S$ to $T$ carry flow/capacity $12/12$ and $11/14$, while backward edge $(v_3, v_2)$ from $T$ to $S$ carries $4/9$. What are net flow $f(S, T)$ and capacity $c(S, T)$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$f(S, T) = 19$ and $c(S, T) = 26$, because capacity sums only edges from $S$ to $T$.",
+        "correct": true,
+        "feedback": "By CLRS equations (24.8)–(24.9) and Fig. 24.5, net flow subtracts backward flow ($12 + 11 - 4 = 19$), while cut capacity sums only forward edges ($12 + 14 = 26$)."
+      },
+      {
+        "answer": "$f(S, T) = 19$ and $c(S, T) = 17$, because backward edge capacity $9$ is subtracted from $26$.",
+        "correct": false,
+        "feedback": "Cut capacity never subtracts backward edges; doing so here yields $17 < 19$, violating Corollary 24.5 ($|f| \\le c(S, T)$)."
+      },
+      {
+        "answer": "$f(S, T) = 23$ and $c(S, T) = 26$, because net flow sums only forward edges from $S$ to $T$.",
+        "correct": false,
+        "feedback": "Omitting backward flow from $f(S, T)$ breaks Lemma 24.4 ($f(S, T) = |f|$), since the $4$ units returning to $S$ do not reach $t$."
+      },
+      {
+        "answer": "$f(S, T) = 19$ and $c(S, T) = 35$, because cut capacity sums edges in both directions across $(S, T)$.",
+        "correct": false,
+        "feedback": "Counting $T \\to S$ capacities inflates $c(S, T)$ above the true bottleneck and breaks the max-flow min-cut theorem (Theorem 24.6)."
+      }
+    ]
+  },
+  {
+    "question": "In CLRS Theorem 24.6's proof of $(2) \\Rightarrow (3)$, $G_f$ has no augmenting path, and $S = \\{v \\in V : s \\leadsto v \\text{ in } G_f\\}$, $T = V - S$. Why does $f(S, T) = c(S, T)$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Every edge of $G$ crossing $(S, T)$ in either direction must be saturated at full capacity.",
+        "correct": false,
+        "feedback": "Edges from $T$ to $S$ must carry $0$ flow, not full capacity; positive flow on $(v, u) \\in E$ would put $(u, v)$ into $G_f$."
+      },
+      {
+        "answer": "No edge of $G$ can go from $T$ to $S$ once FORD-FULKERSON terminates.",
+        "correct": false,
+        "feedback": "Edges $(v, u) \\in E$ with $v \\in T, u \\in S$ may exist in $G$; they must simply carry $f(v, u) = 0$ so $(u, v) \\notin E_f$."
+      },
+      {
+        "answer": "Every $S \\to T$ edge $(u, v) \\in E$ has $f(u, v) = c(u, v)$, and every $T \\to S$ edge carries zero flow.",
+        "correct": true,
+        "feedback": "If $f(u, v) < c(u, v)$ or $f(v, u) > 0$, then $(u, v) \\in E_f$, making $v$ reachable from $s$ in $G_f$ and contradicting $v \\in T$."
+      },
+      {
+        "answer": "Set $S$ contains only $s$, so $c(S, T)$ equals the total capacity of edges leaving $s$.",
+        "correct": false,
+        "feedback": "Set $S$ contains all vertices reachable from $s$ in $G_f$, which typically includes intermediate vertices in addition to $s$."
+      }
+    ]
+  },
+  {
+    "question": "A student says: \"With integer capacities, basic FORD-FULKERSON runs in $O(E|f^*|)$, which is already polynomial time, so Edmonds-Karp is just a heuristic.\" What is wrong?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Basic FORD-FULKERSON might not terminate even when all edge capacities are finite integers.",
+        "correct": false,
+        "feedback": "With integer capacities, each augmentation increases $|f|$ by at least $1$, guaranteeing termination in at most $|f^*|$ iterations; nontermination requires irrational capacities."
+      },
+      {
+        "answer": "$|f^*|$ can be exponential in the binary input size; Edmonds-Karp uses BFS to guarantee $O(VE)$ augmentations and $O(VE^2)$ time.",
+        "correct": true,
+        "feedback": "CLRS Fig. 24.7 shows $2{,}000{,}000$ augmentations on $4$ vertices. Choosing shortest augmenting paths via BFS bounds augmentations by $O(VE)$ (Theorem 24.8), independent of capacity values."
+      },
+      {
+        "answer": "Edmonds-Karp chooses the widest (maximum residual capacity) augmenting path to guarantee $O(VE^2)$ time.",
+        "correct": false,
+        "feedback": "Edmonds-Karp selects a shortest augmenting path (fewest edges) using BFS; widest augmenting paths give $O(E \\ln |f^*|)$ augmentations (CLRS Problem 24-6)."
+      },
+      {
+        "answer": "Basic FORD-FULKERSON takes $O(V^2|f^*|)$ time, whereas Edmonds-Karp improves it to $O(E \\lg V)$.",
+        "correct": false,
+        "feedback": "Because $|E| \\ge |V| - 1$, each search in $G_f$ takes $O(E)$ time, giving $O(E|f^*|)$ for basic FORD-FULKERSON and $O(VE^2)$ for Edmonds-Karp."
+      }
+    ]
+  },
+  {
+    "question": "To find a maximum matching in bipartite graph $G = (L \\cup R, E)$ via flow network $G'$ (CLRS 24.3), why is the integrality theorem (Theorem 24.10) essential, and what is FORD-FULKERSON's running time?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Without integrality, $G'$ might have no maximum flow; FORD-FULKERSON runs in $O(VE^2)$ time on $G'$.",
+        "correct": false,
+        "feedback": "A maximum flow always exists in $G'$, and since $|f^*| \\le \\min(|L|, |R|) = O(V)$ and $|E'| = \\Theta(E)$, FORD-FULKERSON runs in $O(VE)$ time."
+      },
+      {
+        "answer": "Without integrality, flow conservation would fail on $L$ and $R$; FORD-FULKERSON runs in $O(V + E)$ time.",
+        "correct": false,
+        "feedback": "Fractional flows still obey flow conservation, and up to $O(V)$ augmenting paths of cost $O(E)$ each take $O(VE)$ time, not $O(V + E)$."
+      },
+      {
+        "answer": "Integrality guarantees every vertex in $L$ gets matched; FORD-FULKERSON runs in $O(E|L||R|)$ time.",
+        "correct": false,
+        "feedback": "A maximum matching need not cover all of $L$, and the flow value is at most $\\min(|L|, |R|) = O(V)$, giving $O(VE)$ time."
+      },
+      {
+        "answer": "Fractional flows can split $1$ unit across multiple edges out of $u \\in L$; integrality ensures a matching, found in $O(VE)$ time.",
+        "correct": true,
+        "feedback": "Lemma 24.9 maps integer flows in $G'$ to matchings in $G$. Theorem 24.10 ensures integer flows on unit capacities, and $|f^*| = O(V), |E'| = \\Theta(E)$ yields $O(VE)$ time."
+      }
+    ]
+  },
+  {
+    "question": "Which statements about maximum flow (CLRS Ch. 24) are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "For any flow $f$ and any cut $(S, T)$ of $G$, the net flow satisfies $f(S, T) = |f| \\le c(S, T)$.",
+        "correct": true,
+        "feedback": "CLRS Lemma 24.4 proves $f(S, T) = |f|$ for every cut, and Corollary 24.5 bounds $|f|$ above by $c(S, T)$."
+      },
+      {
+        "answer": "In Edmonds-Karp, for every $v \\in V - \\{s, t\\}$, the shortest-path distance $\\delta_f(s, v)$ in $G_f$ never decreases after an augmentation.",
+        "correct": true,
+        "feedback": "CLRS Lemma 24.7 proves monotonicity of $\\delta_f(s, v)$, which implies each edge becomes critical at most $|V|/2$ times (Theorem 24.8)."
+      },
+      {
+        "answer": "If augmenting paths are chosen poorly on a network with irrational capacities, FORD-FULKERSON may fail to terminate.",
+        "correct": true,
+        "feedback": "CLRS 24.2 notes that with irrational capacities, arbitrary augmenting paths can cause flow to increase forever without converging to the maximum flow value."
+      },
+      {
+        "answer": "In FORD-FULKERSON, once an edge $(u, v) \\in E$ carries positive flow, its flow $f(u, v)$ can only increase in later iterations.",
+        "correct": false,
+        "feedback": "Reverse edges in $G_f$ allow cancellation, decreasing $f(u, v)$ so flow can be rerouted along other paths to reach a maximum flow."
+      }
+    ]
+  }
+]
