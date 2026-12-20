@@ -1,0 +1,132 @@
+[
+  {
+    "question": "Which binary code for $\\{a, b, c, d\\}$ is both prefix-free and represented by a full binary tree?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$a = 0,\\; b = 01,\\; c = 10,\\; d = 11$",
+        "correct": false,
+        "feedback": "Codeword $0$ is a prefix of $01$, so this code is not prefix-free and cannot be decoded unambiguously on the fly."
+      },
+      {
+        "answer": "$a = 00,\\; b = 01,\\; c = 100,\\; d = 101$",
+        "correct": false,
+        "feedback": "This code is prefix-free, but internal node $1$ has only one child ($10$), so the tree is not full and shortening $c, d$ to $10, 11$ lowers cost."
+      },
+      {
+        "answer": "$a = 0,\\; b = 10,\\; c = 110,\\; d = 111$",
+        "correct": true,
+        "feedback": "No codeword prefixes another, and every internal node (root, $1$, $11$) has exactly two children, giving $4$ leaves and $3$ internal nodes."
+      },
+      {
+        "answer": "$a = 0,\\; b = 1,\\; c = 00,\\; d = 11$",
+        "correct": false,
+        "feedback": "Both $0$ and $1$ are prefixes of other codewords ($00$ and $11$), violating the prefix-free property."
+      }
+    ]
+  },
+  {
+    "question": "Trace HUFFMAN on frequencies $a:3, b:4, c:5, d:6, e:10$. What is the optimal tree cost $B(T) = \\sum c.\\text{freq} \\cdot d_T(c)$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$63$",
+        "correct": true,
+        "feedback": "Merges are $3+4=7$, $5+6=11$, $7+10=17$, and $11+17=28$; depths are $c,d,e:2$ and $a,b:3$, giving $B(T) = 7+11+17+28 = 63$."
+      },
+      {
+        "answer": "$65$",
+        "correct": false,
+        "feedback": "$65$ comes from chaining $3+4=7$, $7+5=12$, $12+6=18$, $18+10=28$; after step 1 the two minimum queue elements are $5$ and $6$, not $5$ and $7$."
+      },
+      {
+        "answer": "$84$",
+        "correct": false,
+        "feedback": "$84 = 28 \\times 3$ is the cost of a fixed-length 3-bit code, not the optimal variable-length Huffman code."
+      },
+      {
+        "answer": "$28$",
+        "correct": false,
+        "feedback": "$28$ is only the total frequency at the root; $B(T)$ weights each character's frequency by its leaf depth $d_T(c)$."
+      }
+    ]
+  },
+  {
+    "question": "With a binary min-heap for $Q$ on an alphabet of $n = |C|$ characters, how many merges does HUFFMAN perform and what is its running time?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$n$ merges in $O(n)$ total time, because BUILD-MIN-HEAP runs in $O(n)$ time.",
+        "correct": false,
+        "feedback": "Building $Q$ takes $O(n)$, but the $n - 1$ loop iterations perform $O(\\lg n)$-time EXTRACT-MIN and INSERT calls, totaling $O(n \\lg n)$."
+      },
+      {
+        "answer": "$n - 1$ merges in $\\Theta(n^2)$ total time, because each merge scans all remaining nodes.",
+        "correct": false,
+        "feedback": "A binary min-heap extracts minimums and inserts merged nodes in $O(\\lg n)$ time rather than linear scanning."
+      },
+      {
+        "answer": "$2n - 1$ merges in $O(n \\lg n)$ total time, one merge for every node in the tree.",
+        "correct": false,
+        "feedback": "A full binary tree with $n$ leaves has $2n - 1$ total nodes, of which only $n - 1$ are internal nodes created by merges."
+      },
+      {
+        "answer": "$n - 1$ merges in $O(n \\lg n)$ total time ($O(n)$ build plus $O(\\lg n)$ per EXTRACT-MIN and INSERT).",
+        "correct": true,
+        "feedback": "Each merge reduces $|Q|$ by $1$ until one root remains ($n - 1$ merges), with $3$ heap operations of cost $O(\\lg n)$ per iteration."
+      }
+    ]
+  },
+  {
+    "question": "In CLRS Lemma 15.2, swapping minimum-frequency leaf $x$ with a deepest leaf $a$ gives $B(T) - B(T') = (a.\\text{freq} - x.\\text{freq})(d_T(a) - d_T(x))$. Why is this $\\ge 0$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Both factors are strictly negative, making their product positive.",
+        "correct": false,
+        "feedback": "Neither factor can be negative: $x$ cannot exceed $a$'s frequency, and $x$ cannot sit deeper than a maximum-depth leaf $a$."
+      },
+      {
+        "answer": "Both factors are nonnegative: $x$ has minimum frequency ($a.\\text{freq} \\ge x.\\text{freq}$) and $a$ has maximum depth ($d_T(a) \\ge d_T(x)$).",
+        "correct": true,
+        "feedback": "Multiplying two nonnegative differences guarantees $B(T') \\le B(T)$, so moving $x$ (and then $y$) to deepest siblings preserves optimality."
+      },
+      {
+        "answer": "Swapping $a$ and $x$ always decreases the number of internal nodes in $T$ by $1$.",
+        "correct": false,
+        "feedback": "Exchanging two leaves keeps the tree shape and internal-node count identical; only leaf depths of $a$ and $x$ swap."
+      },
+      {
+        "answer": "Every optimal Huffman tree is unique, so $a$ and $x$ must already have equal depth.",
+        "correct": false,
+        "feedback": "Optimal trees are not unique, and $x$ may initially sit strictly higher than $a$ ($d_T(x) < d_T(a)$) when frequencies tie."
+      }
+    ]
+  },
+  {
+    "question": "Which statements about Huffman codes (CLRS 15.3) are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "In Lemma 15.3, merging sibling leaves $x, y$ into a leaf $z$ of frequency $x.\\text{freq} + y.\\text{freq}$ gives $B(T) = B(T') + x.\\text{freq} + y.\\text{freq}$.",
+        "correct": true,
+        "feedback": "Leaves $x$ and $y$ have depth $d_{T'}(z) + 1$, so expanding $z$ adds $(x.\\text{freq} + y.\\text{freq}) \\cdot 1$ to $B(T')$ while other depths stay unchanged."
+      },
+      {
+        "answer": "Huffman coding always produces a unique set of binary codewords for a given frequency table.",
+        "correct": false,
+        "feedback": "Swapping left and right children at any internal node (or breaking frequency ties differently) yields a different code of the same optimal cost."
+      },
+      {
+        "answer": "An optimal prefix-free code for $n$ positive-frequency characters is always a full binary tree with $n$ leaves and $n - 1$ internal nodes.",
+        "correct": true,
+        "feedback": "Any internal node with only one child could be bypassed to shorten codewords in its subtree, strictly lowering $B(T)$."
+      },
+      {
+        "answer": "Decoding a prefix-free code is unambiguous because every codeword corresponds to a leaf, so no codeword prefixes another.",
+        "correct": true,
+        "feedback": "Walking from root to leaf along the encoded bits uniquely identifies each character before restarting at the root."
+      }
+    ]
+  }
+]

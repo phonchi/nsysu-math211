@@ -1,0 +1,66 @@
+[
+  {
+    "front": "Greedy-choice property (CLRS 15.2)",
+    "back": "A globally optimal solution can be assembled by making a locally optimal (greedy) choice first, without solving subproblems beforehand. Proved by showing some optimal solution contains the greedy choice."
+  },
+  {
+    "front": "Optimal substructure in greedy algorithms (CLRS 15.2)",
+    "back": "After making the greedy choice, combining that choice with an optimal solution to the single remaining subproblem yields an optimal solution to the original problem."
+  },
+  {
+    "front": "Greedy vs. dynamic programming",
+    "back": "Both require optimal substructure. DP solves subproblems before choosing (often bottom-up across many choices); greedy makes one local choice top-down first and reduces the problem to a single smaller subproblem."
+  },
+  {
+    "front": "Activity-selection problem (CLRS 15.1)",
+    "back": "Given $n$ activities with half-open intervals $[s_i, f_i)$ competing for one resource, find a maximum-size subset of mutually compatible activities ($s_i \\ge f_j$ or $s_j \\ge f_i$)."
+  },
+  {
+    "front": "Earliest-finish-time greedy choice (CLRS Theorem 15.1)",
+    "back": "In any nonempty subproblem $S_k$, an activity $a_m$ with earliest finish time belongs to some optimal subset: replacing the earliest-finishing activity $a_j$ in an optimal set $A_k$ with $a_m$ preserves size and compatibility since $f_m \\le f_j$."
+  },
+  {
+    "front": "RECURSIVE-ACTIVITY-SELECTOR & GREEDY-ACTIVITY-SELECTOR",
+    "back": "Both assume activities are sorted by increasing finish time ($f_1 \\le \\dots \\le f_n$) and select the next compatible activity ($s[m] \\ge f[k]$) in $\\Theta(n)$ time ($O(n \\lg n)$ if sorting is needed)."
+  },
+  {
+    "front": "Greedy-stays-ahead proof technique (KT 4.1)",
+    "back": "Compare greedy's solution step-by-step against any optimal solution using induction. For interval scheduling, show $f(i_r) \\le f(j_r)$ for all $r \\le k$, proving greedy never falls behind and therefore selects at least as many intervals."
+  },
+  {
+    "front": "Exchange argument proof technique (KT 4.2)",
+    "back": "Transform an arbitrary optimal solution into the greedy solution via a sequence of local swaps without worsening the objective. Example: swapping adjacent deadline inversions in minimizing maximum lateness never increases maximum lateness."
+  },
+  {
+    "front": "Fractional vs. 0/1 knapsack (CLRS 15.2)",
+    "back": "Both have optimal substructure, but greedy by maximum value per pound ($v_i/w_i$) solves only fractional knapsack ($O(n \\lg n)$ via sorting). In 0/1 knapsack, unfilled capacity can make the greedy choice suboptimal (CLRS Fig. 15.3)."
+  },
+  {
+    "front": "Prefix-free code (CLRS 15.3)",
+    "back": "A binary code where no codeword is a prefix of any other codeword. Represented by placing characters strictly at the leaves of a binary tree, allowing unambiguous left-to-right decoding."
+  },
+  {
+    "front": "Full binary tree property of optimal codes (CLRS 15.3)",
+    "back": "Every optimal prefix-free code for $n$ positive-frequency characters corresponds to a full binary tree (every internal node has two children), having $n$ leaves and $n - 1$ internal nodes."
+  },
+  {
+    "front": "Cost of a prefix-free code tree $B(T)$ (CLRS eq. 15.4)",
+    "back": "$B(T) = \\sum_{c \\in C} c.\\text{freq} \\cdot d_T(c)$, where $d_T(c)$ is leaf $c$'s depth (codeword length). For a full binary tree, $B(T)$ also equals the sum of frequencies of all internal (merged) nodes."
+  },
+  {
+    "front": "HUFFMAN$(C)$ algorithm and running time (CLRS 15.3)",
+    "back": "Builds an optimal prefix-free tree bottom-up using a min-priority queue $Q$: performs $n - 1$ merges of the two lowest-frequency nodes. With a binary min-heap, runs in $O(n \\lg n)$ time."
+  },
+  {
+    "front": "Huffman greedy-choice property (CLRS Lemma 15.2)",
+    "back": "For the two lowest-frequency characters $x, y$, some optimal prefix-free code places them as sibling leaves of maximum depth. Swapping $x$ with a deepest leaf $a$ changes cost by $(a.\\text{freq} - x.\\text{freq})(d_T(a) - d_T(x)) \\ge 0$."
+  },
+  {
+    "front": "Huffman optimal substructure (CLRS Lemma 15.3)",
+    "back": "Replacing lowest-frequency characters $x, y$ with a merged symbol $z$ ($z.\\text{freq} = x.\\text{freq} + y.\\text{freq}$) gives $B(T) = B(T') + x.\\text{freq} + y.\\text{freq}$, so expanding an optimal tree $T'$ for $C'$ yields an optimal tree $T$ for $C$."
+  },
+  {
+    "front": "Non-uniqueness of Huffman codes",
+    "back": "An optimal Huffman code is not unique: swapping left and right children at any internal node or breaking frequency ties differently produces distinct valid prefix-free codes with the exact same minimum cost $B(T)$."
+  }
+]

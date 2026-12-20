@@ -1,0 +1,158 @@
+[
+  {
+    "question": "On activities $a_1=[1,4)$, $a_2=[3,5)$, $a_3=[4,7)$, $a_4=[0,8)$, which greedy rule guarantees a maximum-size compatible subset, and what does it select?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Earliest start time, selecting $\\{a_4\\}$.",
+        "correct": false,
+        "feedback": "Selecting $a_4 = [0, 8)$ overlaps every other activity, giving size $1$ instead of the optimal size $2$."
+      },
+      {
+        "answer": "Earliest finish time (GREEDY-ACTIVITY-SELECTOR), selecting $\\{a_1, a_3\\}$.",
+        "correct": true,
+        "feedback": "Sorted by finish time, the algorithm picks $a_1 = [1, 4)$, skips $a_2$ ($s_2 = 3 < 4$), picks $a_3 = [4, 7)$, and skips $a_4$."
+      },
+      {
+        "answer": "Shortest duration, selecting $\\{a_2\\}$.",
+        "correct": false,
+        "feedback": "Although $a_2 = [3, 5)$ is shortest (duration $2$), it overlaps both $a_1$ and $a_3$, yielding only $1$ activity."
+      },
+      {
+        "answer": "Earliest finish time (GREEDY-ACTIVITY-SELECTOR), selecting $\\{a_1, a_2, a_3\\}$.",
+        "correct": false,
+        "feedback": "Activity $a_2$ starts at $3 < f_1 = 4$, so $a_2$ is incompatible with $a_1$ and is skipped."
+      }
+    ]
+  },
+  {
+    "question": "A student adapts CLRS Theorem 15.1's exchange proof to earliest start time: replace $A_k$'s first activity $a_j$ with earliest-starting $a_m$. Which step breaks?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "The size $|(A_k - \\{a_j\\}) \\cup \\{a_m\\}|$ strictly decreases after substituting $a_m$ for $a_j$.",
+        "correct": false,
+        "feedback": "Replacing one activity with another leaves the subset size unchanged (assuming $a_m \\notin A_k$); the flaw is compatibility."
+      },
+      {
+        "answer": "Activity selection loses optimal substructure whenever intervals are ordered by start time.",
+        "correct": false,
+        "feedback": "Optimal substructure is a property of the problem itself and does not depend on how the input array is sorted."
+      },
+      {
+        "answer": "Activity $a_m$ cannot belong to the subproblem $S_k$.",
+        "correct": false,
+        "feedback": "By definition, $a_m$ is chosen from the nonempty subproblem $S_k$."
+      },
+      {
+        "answer": "Compatibility of $(A_k - \\{a_j\\}) \\cup \\{a_m\\}$ fails because $s_m \\le s_j$ does not guarantee $f_m \\le f_j$.",
+        "correct": true,
+        "feedback": "Activity $a_m$ can start earlier yet finish much later than $a_j$, overlapping subsequent activities in $A_k$."
+      }
+    ]
+  },
+  {
+    "question": "In KT's greedy-stays-ahead proof for interval scheduling, let $i_1, \\dots, i_k$ be greedy's intervals and $j_1, \\dots, j_m$ be an optimal schedule. What invariant is proved by induction on $r$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$f(i_r) \\le f(j_r)$ for all $1 \\le r \\le k$: greedy finishes its $r$-th interval no later than optimal.",
+        "correct": true,
+        "feedback": "Finishing at least as early at every step ensures that if $m > k$, interval $j_{k+1}$ would be compatible with $i_k$, contradicting greedy stopping."
+      },
+      {
+        "answer": "$s(i_r) \\le s(j_r)$ for all $1 \\le r \\le k$: greedy starts every interval no later than optimal.",
+        "correct": false,
+        "feedback": "Greedy chooses by earliest finish time, so its $r$-th interval can start later than $j_r$ while still finishing earlier."
+      },
+      {
+        "answer": "$i_r = j_r$ for all $1 \\le r \\le k$: greedy matches the optimal schedule interval by interval.",
+        "correct": false,
+        "feedback": "Optimal schedules are generally not unique; greedy need only achieve the same maximum cardinality $k = m$."
+      },
+      {
+        "answer": "$f(i_r) - s(i_r) \\le f(j_r) - s(j_r)$ for all $1 \\le r \\le k$: greedy always picks shorter intervals.",
+        "correct": false,
+        "feedback": "Greedy compares finish times, not durations; a longer interval that finishes earlier is preferred over a shorter one finishing later."
+      }
+    ]
+  },
+  {
+    "question": "With capacity $W = 50$ and items $(w, v) = (10, 60), (20, 100), (30, 120)$, what optimal values do fractional and 0/1 knapsack achieve (CLRS Fig. 15.3)?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Both achieve $240$, because greedy by value per pound solves both knapsack variants.",
+        "correct": false,
+        "feedback": "0/1 knapsack forbids taking $2/3$ of item 3, so $240$ is unattainable and greedy by $v_i/w_i$ fails on 0/1 knapsack."
+      },
+      {
+        "answer": "Fractional achieves $220$ and 0/1 achieves $160$, because item 1 must always be chosen first.",
+        "correct": false,
+        "feedback": "Fractional reaches $240$ by adding $20$ pounds of item 3, and 0/1 reaches $220$ by skipping item 1 and taking items 2 and 3."
+      },
+      {
+        "answer": "Fractional achieves $240$ (greedy by $v_i/w_i$); 0/1 achieves $220$ (items 2 and 3, beating greedy's $160$).",
+        "correct": true,
+        "feedback": "Fractional takes items 1, 2, and $2/3$ of 3 ($60 + 100 + 80 = 240$), while 0/1 takes items 2 and 3 ($100 + 120 = 220$)."
+      },
+      {
+        "answer": "Fractional achieves $240$ and 0/1 achieves $180$ (items 1 and 3), since item 1 has the best ratio.",
+        "correct": false,
+        "feedback": "Taking items 1 and 3 leaves $10$ pounds unused for value $180$, which is beaten by items 2 and 3 filling $50$ pounds for $220$."
+      }
+    ]
+  },
+  {
+    "question": "Given $n$ activities already sorted by increasing finish time, how fast do RECURSIVE-ACTIVITY-SELECTOR and GREEDY-ACTIVITY-SELECTOR run, and how do greedy and DP differ?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "RECURSIVE-ACTIVITY-SELECTOR takes $\\Theta(n^2)$ due to its while loop, while GREEDY-ACTIVITY-SELECTOR takes $\\Theta(n)$.",
+        "correct": false,
+        "feedback": "Across all recursive calls, $m$ advances monotonically from $1$ to $n$, examining each activity once for $\\Theta(n)$ total time."
+      },
+      {
+        "answer": "Both run in $\\Theta(n)$ time; greedy commits to a local choice before solving one subproblem, whereas DP solves subproblems first.",
+        "correct": true,
+        "feedback": "Both scan the sorted array once in $\\Theta(n)$ time; greedy makes its choice top-down without inspecting subproblem solutions."
+      },
+      {
+        "answer": "Both run in $\\Theta(n \\lg n)$ even when pre-sorted, and greedy requires overlapping subproblems while DP does not.",
+        "correct": false,
+        "feedback": "Pre-sorted input avoids sorting so both take $\\Theta(n)$, and overlapping subproblems is a hallmark of DP, not greedy."
+      },
+      {
+        "answer": "Both run in $\\Theta(n)$ time, and a greedy strategy works on every problem with optimal substructure.",
+        "correct": false,
+        "feedback": "Optimal substructure alone is insufficient for greedy; 0/1 knapsack has optimal substructure yet requires DP because greedy choice fails."
+      }
+    ]
+  },
+  {
+    "question": "Which statements about greedy algorithms (CLRS 15.1–15.2; KT 4.1–4.2) are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "Both greedy algorithms and dynamic programming rely on optimal substructure, while greedy also needs the greedy-choice property.",
+        "correct": true,
+        "feedback": "CLRS 15.2 highlights optimal substructure as shared by both paradigms, with the greedy-choice property distinguishing greedy problems."
+      },
+      {
+        "answer": "In KT's minimizing-lateness exchange argument, swapping an adjacent inverted pair (earlier deadline after later deadline) never increases maximum lateness.",
+        "correct": true,
+        "feedback": "Swapping adjacent jobs $(i, j)$ with $d_i > d_j$ only moves $i$ to $j$'s old finish time, so $i$'s new lateness cannot exceed $j$'s old lateness."
+      },
+      {
+        "answer": "If an optimization problem has optimal substructure, then a greedy algorithm is guaranteed to find an optimal solution.",
+        "correct": false,
+        "feedback": "0/1 knapsack and matrix-chain multiplication have optimal substructure but lack a greedy-choice property."
+      },
+      {
+        "answer": "If $n$ input activities are unsorted, sorting by finish time first yields an $O(n \\lg n)$ total time for activity selection.",
+        "correct": true,
+        "feedback": "Sorting takes $O(n \\lg n)$ time and GREEDY-ACTIVITY-SELECTOR then scans the sorted list in $\\Theta(n)$ time."
+      }
+    ]
+  }
+]
