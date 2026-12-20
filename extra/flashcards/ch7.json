@@ -1,0 +1,70 @@
+[
+  {
+    "front": "Disjoint-set operations (CLRS 19.1)",
+    "back": "Maintains a dynamic collection of disjoint sets, each identified by a representative, supporting MAKE-SET(x) (new singleton set), FIND-SET(x) (return representative), and UNION(x, y) (merge the two sets)."
+  },
+  {
+    "front": "Linked-list disjoint sets & simple UNION (CLRS 19.2)",
+    "back": "Each set is a linked list with head and tail pointers; every node points to its set object. MAKE-SET and FIND-SET take $O(1)$, but naive UNION can take $\\Theta(n^2)$ across $2n - 1$ operations."
+  },
+  {
+    "front": "Weighted-union heuristic (CLRS Theorem 19.1)",
+    "back": "In linked-list disjoint sets, always append the shorter list onto the longer. Each object's set pointer is updated at most $\\lceil \\lg n \\rceil$ times, so $m$ operations ($n$ MAKE-SETs) take $O(m + n \\lg n)$ time."
+  },
+  {
+    "front": "Disjoint-set forest (CLRS 19.3)",
+    "back": "Represents each set as a rooted tree where every node $x$ points only to its parent $x.p$ and the root ($x.p = x$) is the representative. FIND-SET follows the find path to the root."
+  },
+  {
+    "front": "Union by rank & LINK(x, y) (CLRS 19.3)",
+    "back": "Each node stores $x.\\text{rank}$, an upper bound on its height (initialized to $0$). LINK(x, y) attaches the smaller-rank root under the larger-rank root; only when $x.\\text{rank} == y.\\text{rank}$ does the new root's rank increment by $1$."
+  },
+  {
+    "front": "Path compression in FIND-SET(x) (CLRS 19.3)",
+    "back": "Two-pass recursive heuristic: FIND-SET walks up to the root, then sets $x.p$ of every node on the find path directly to the root as recursion unwinds. Leaves all rank values unchanged."
+  },
+  {
+    "front": "Rank invariants in disjoint-set forests (CLRS Lemma 19.4 & Corollary 19.5)",
+    "back": "For every node $x$, $x.\\text{rank} \\le x.p.\\text{rank}$, strictly if $x \\neq x.p$; thus ranks strictly increase along any path to a root. A node's rank increases only while it is a root and never exceeds $\\lfloor \\lg n \\rfloor$."
+  },
+  {
+    "front": "Disjoint-set forest running times (CLRS 19.3–19.4, Theorem 19.14)",
+    "back": "For $m$ operations ($n$ MAKE-SETs): union by rank alone takes $O(m \\lg n)$ (tight); combining union by rank and path compression takes $O(m \\alpha(n))$ time, where $\\alpha(n) \\le 4$ for practical inputs, although the bound is mathematically superlinear."
+  },
+  {
+    "front": "Minimum spanning tree (MST) & GENERIC-MST (CLRS 21.1)",
+    "back": "An acyclic subset $T \\subseteq E$ connecting all vertices of a connected undirected weighted graph with minimum total weight. GENERIC-MST grows an edge set $A$ (subset of some MST) by repeatedly adding a safe edge."
+  },
+  {
+    "front": "Cut, crossing edge, respects, and light edge (CLRS 21.1)",
+    "back": "A cut $(S, V - S)$ partitions $V$. An edge crosses the cut if its endpoints lie on opposite sides. A cut respects $A$ if no edge in $A$ crosses it; a light edge has minimum weight among crossing edges."
+  },
+  {
+    "front": "Safe-edge theorem / Cut property (CLRS Theorem 21.1)",
+    "back": "If $A$ is a subset of some MST, $(S, V - S)$ respects $A$, and $(u, v)$ is a light edge crossing $(S, V - S)$, then $(u, v)$ is safe for $A$ (proved by cut-and-paste). Its converse is false."
+  },
+  {
+    "front": "Safe-edge corollary for forest components (CLRS Corollary 21.2)",
+    "back": "If $A$ is a subset of some MST and $C = (V_C, E_C)$ is a connected component (tree) in forest $G_A = (V, A)$, then any light edge connecting $C$ to another component in $G_A$ is safe for $A$."
+  },
+  {
+    "front": "Cycle property (CLRS Ex. 21.1-5; KT 4.5)",
+    "back": "If $e$ is a maximum-weight edge on some cycle of connected graph $G$, there exists an MST of $G$ not containing $e$. If all edge weights are distinct, $e$ belongs to no MST of $G$."
+  },
+  {
+    "front": "MST uniqueness with distinct weights (CLRS Ex. 21.1-6; KT 4.5)",
+    "back": "If every cut has a unique light edge (in particular, if all edge weights are distinct), then $G$ has a unique MST. The converse is false: a unique MST does not require distinct edge weights."
+  },
+  {
+    "front": "MST-KRUSKAL(G, w) (CLRS 21.2)",
+    "back": "Sorts edges in monotonically increasing weight and scans them, adding $(u, v)$ when $\\text{FIND-SET}(u) \\neq \\text{FIND-SET}(v)$ and calling UNION(u, v). Runs in $O(E \\lg V)$ time on connected graphs (sorting dominates $O(E \\alpha(V))$ union-find work)."
+  },
+  {
+    "front": "MST-PRIM(G, w, r) (CLRS 21.2)",
+    "back": "Grows a single tree from root $r$ using a min-priority queue $Q$ of non-tree vertices keyed by $v.\\text{key}$ (minimum weight of an edge connecting $v$ to $V - Q$). Extracts min $u$ and relaxes keys of neighbors $v \\in Q$."
+  },
+  {
+    "front": "MST-PRIM running times (CLRS 21.2)",
+    "back": "Performs $|V|$ EXTRACT-MIN and up to $|E|$ DECREASE-KEY operations: runs in $O(E \\lg V)$ with a binary min-heap, $O(E + V \\lg V)$ with a Fibonacci heap, or $O(V^2)$ with an array or adjacency matrix."
+  }
+]

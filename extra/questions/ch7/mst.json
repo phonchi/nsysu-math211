@@ -1,0 +1,158 @@
+[
+  {
+    "question": "In CLRS Theorem 21.1's cut-and-paste proof, why does replacing edge $(x, y) \\in T$ with light edge $(u, v)$ guarantee that $A \\cup \\{(u, v)\\} \\subseteq T'$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Because $(x, y)$ crosses $(S, V - S)$ and the cut respects $A$, so $(x, y) \\notin A$ and removing $(x, y)$ preserves $A$.",
+        "correct": true,
+        "feedback": "Since $A \\subseteq T$ and no edge of $A$ crosses $(S, V - S)$, the removed edge $(x, y)$ cannot belong to $A$, ensuring $A \\cup \\{(u, v)\\} \\subseteq T'$."
+      },
+      {
+        "answer": "Because $(x, y)$ is the globally heaviest edge in $T$, whereas $A$ contains only minimum-weight edges.",
+        "correct": false,
+        "feedback": "The proof only needs $w(u, v) \\le w(x, y)$ because both cross the cut; $(x, y)$ need not be the globally heaviest edge in $T$."
+      },
+      {
+        "answer": "Because $(x, y)$ does not lie on the unique simple path from $u$ to $v$ in $T$.",
+        "correct": false,
+        "feedback": "On the contrary, $(x, y)$ is chosen specifically from the unique simple path from $u$ to $v$ in $T$ so that $(T - \\{(x, y)\\}) \\cup \\{(u, v)\\}$ remains a spanning tree."
+      },
+      {
+        "answer": "Because $A$ is always a single connected tree, so removing any edge outside $S$ cannot affect $A$.",
+        "correct": false,
+        "feedback": "In GENERIC-MST (and Kruskal's algorithm), $A$ is generally a forest of multiple trees, not a single tree; respecting $A$ is what keeps $(x, y)$ out of $A$."
+      }
+    ]
+  },
+  {
+    "question": "A student conjectures the converse of CLRS Theorem 21.1: every safe edge $(u, v)$ for $A$ crossing a cut $(S, V - S)$ that respects $A$ must be a light edge for that cut. Is this true?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Yes: if a lighter edge $(x, y)$ crossed the cut, adding $(u, v)$ would always create a heavier spanning tree.",
+        "correct": false,
+        "feedback": "An MST can include multiple edges crossing the same cut, including both the light edge and heavier edges when both are needed for connectivity."
+      },
+      {
+        "answer": "Yes, provided all edge weights in $G$ are distinct.",
+        "correct": false,
+        "feedback": "Even with distinct weights, a tree graph has a unique MST containing every edge, yet heavier edges still cross cuts alongside lighter edges."
+      },
+      {
+        "answer": "No: in path $a$–$b$–$c$ (weights $1, 2$), with $A = \\emptyset$ and $S = \\{b\\}$, edge $(b, c)$ is safe yet not light.",
+        "correct": true,
+        "feedback": "Both edges belong to the unique MST, so $(b, c)$ is safe for $\\emptyset$, even though $(a, b)$ crosses $(\\{b\\}, \\{a, c\\})$ with smaller weight $1 < 2$ (CLRS Ex. 21.1-2)."
+      },
+      {
+        "answer": "No, only because ties in edge weights allow multiple light edges across the cut.",
+        "correct": false,
+        "feedback": "If $(u, v)$ were tied for minimum weight across the cut, it would still be a light edge; the converse fails even with strictly distinct weights."
+      }
+    ]
+  },
+  {
+    "question": "Let $G$ be a connected undirected graph with distinct edge weights, and let $e$ be the maximum-weight edge on some cycle $C$ of $G$. What does the cycle property (KT 4.5; CLRS Ex. 21.1-5) guarantee?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Edge $e$ must belong to the MST if $C$ contains the minimum-weight edge of $G$.",
+        "correct": false,
+        "feedback": "Regardless of what other edges lie on $C$, the strictly heaviest edge on any cycle can always be swapped out for a lighter edge on $C$."
+      },
+      {
+        "answer": "Edge $e$ may still belong to the MST if $e$ is a light edge for some cut of $G$.",
+        "correct": false,
+        "feedback": "No cut can have $e$ as a light edge: any cut crossed by $e$ must also be crossed by at least one other edge of cycle $C$, which is strictly lighter than $e$."
+      },
+      {
+        "answer": "Removing $e$ disconnects $G$, so $e$ must appear in every spanning tree.",
+        "correct": false,
+        "feedback": "An edge on a cycle is never a bridge: $C - \\{e\\}$ still provides a path between $e$'s endpoints after $e$ is removed."
+      },
+      {
+        "answer": "Edge $e$ cannot belong to any minimum spanning tree of $G$.",
+        "correct": true,
+        "feedback": "If $e \\in T$, deleting $e$ splits $T$ into two components; some other edge $f \\in C - \\{e\\}$ crosses that cut with $w(f) < w(e)$, giving a strictly lighter spanning tree."
+      }
+    ]
+  },
+  {
+    "question": "If all edge weights of a connected undirected graph $G$ are distinct, $G$ has a unique MST. Does a unique MST conversely imply that all edge weights of $G$ are distinct?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Yes: any two equal-weight edges can always be swapped to produce two distinct MSTs.",
+        "correct": false,
+        "feedback": "Two equal-weight edges can both be forced into the unique MST, so neither can be replaced by a heavier alternative."
+      },
+      {
+        "answer": "No: a triangle with edge weights $1, 1, 2$ has duplicate weights yet a unique MST consisting of the two weight-$1$ edges.",
+        "correct": true,
+        "feedback": "Any spanning tree using the weight-$2$ edge has total weight $3 > 2$, so the MST is unique despite two edges sharing weight $1$."
+      },
+      {
+        "answer": "Yes, as long as $G$ contains at least one cycle.",
+        "correct": false,
+        "feedback": "The triangle with weights $1, 1, 2$ contains a cycle and duplicate weights yet still has a unique MST."
+      },
+      {
+        "answer": "No, only when all edge weights in $G$ are equal and $G$ is a complete graph.",
+        "correct": false,
+        "feedback": "A complete graph $K_n$ ($n \\ge 3$) with all equal weights has $n^{n-2} \\ge 3$ distinct MSTs, not a unique MST."
+      }
+    ]
+  },
+  {
+    "question": "For a connected graph $G = (V, E)$, what determines the $O(E \\lg V)$ running time of MST-KRUSKAL (with disjoint-set forest) and MST-PRIM (with binary min-heap)?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Sorting $|E|$ edges in MST-KRUSKAL ($O(E \\lg E) = O(E \\lg V)$); $|V|$ EXTRACT-MIN and up to $|E|$ DECREASE-KEY calls in MST-PRIM.",
+        "correct": true,
+        "feedback": "In MST-KRUSKAL, $O(E \\lg E) = O(E \\lg V)$ sorting dominates $O(E \\alpha(V))$ union-find work; in MST-PRIM, binary-heap operations total $O((V + E) \\lg V) = O(E \\lg V)$."
+      },
+      {
+        "answer": "Disjoint-set operations take $\\Theta(E \\lg V)$ in MST-KRUSKAL, while BUILD-MIN-HEAP takes $\\Theta(E \\lg V)$ in MST-PRIM.",
+        "correct": false,
+        "feedback": "With union by rank and path compression, disjoint-set calls take only $O(E \\alpha(V))$, and initializing MST-PRIM's heap takes $O(V)$ time."
+      },
+      {
+        "answer": "MST-KRUSKAL takes $O(V \\lg V)$ since it adds only $|V| - 1$ edges, while MST-PRIM takes $O(E \\lg V)$.",
+        "correct": false,
+        "feedback": "MST-KRUSKAL sorts all $|E|$ edges up front (taking $O(E \\lg E) = O(E \\lg V)$) and may inspect up to $|E|$ edges in the main loop."
+      },
+      {
+        "answer": "Both algorithms spend $O(E \\lg V)$ solely in EXTRACT-MIN calls on a priority queue of edges.",
+        "correct": false,
+        "feedback": "CLRS MST-KRUSKAL sorts an edge list rather than using a heap, and CLRS MST-PRIM stores vertices (not edges) in $Q$, making only $|V|$ EXTRACT-MIN calls."
+      }
+    ]
+  },
+  {
+    "question": "Which statements about minimum spanning trees (CLRS 21.1–21.2) are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "Both MST-KRUSKAL and MST-PRIM invoke CLRS Corollary 21.2 by adding a light edge connecting a component of $G_A$ to another component.",
+        "correct": true,
+        "feedback": "MST-KRUSKAL picks a global minimum edge joining two distinct trees in $G_A$; MST-PRIM picks a minimum edge leaving the single growing tree."
+      },
+      {
+        "answer": "Implementing MST-PRIM's priority queue with a Fibonacci heap gives $O(E + V \\lg V)$ time, asymptotically beating binary heaps on dense graphs.",
+        "correct": true,
+        "feedback": "Fibonacci heaps reduce DECREASE-KEY to $O(1)$ amortized time, yielding $O(V^2)$ instead of $O(V^2 \\lg V)$ when $|E| = \\Theta(V^2)$."
+      },
+      {
+        "answer": "In MST-PRIM, checking $v \\in Q$ before updating $v.\\text{key}$ can be safely omitted because tree vertices already have smaller keys than incident edges.",
+        "correct": false,
+        "feedback": "A tree vertex $v$ may later see a lighter edge from a newly added vertex $u$; omitting $v \\in Q$ would corrupt $v.\\pi$ or call DECREASE-KEY on a vertex outside $Q$."
+      },
+      {
+        "answer": "Both MST-KRUSKAL and MST-PRIM remain correct when $G$ has negative edge weights.",
+        "correct": true,
+        "feedback": "CLRS Theorem 21.1 holds for any real-valued weight function $w : E \\to \\mathbb{R}$, so negative weights require no change to either algorithm."
+      }
+    ]
+  }
+]

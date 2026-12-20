@@ -1,0 +1,132 @@
+[
+  {
+    "question": "In the linked-list disjoint-set representation, why does the weighted-union heuristic improve $m$ operations ($n$ MAKE-SETs) from $\\Theta(n^2)$ worst-case to $O(m + n \\lg n)$ (CLRS Theorem 19.1)?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Every individual UNION call takes $O(\\lg n)$ worst-case time once list lengths are stored.",
+        "correct": false,
+        "feedback": "A single UNION of two $\\Omega(n)$-element sets still updates $\\Omega(n)$ pointers; the $O(n \\lg n)$ bound is aggregated across all UNION calls."
+      },
+      {
+        "answer": "Storing a tail pointer eliminates the need to update any object's pointer back to its set object.",
+        "correct": false,
+        "feedback": "The tail pointer only avoids scanning the first list to append; every object in the appended list must still have its set pointer updated."
+      },
+      {
+        "answer": "Appending the shorter list to the longer doubles each updated object's set size, limiting updates to $\\lceil \\lg n \\rceil$ per object.",
+        "correct": true,
+        "feedback": "After $k$ pointer updates, an object's set has at least $2^k$ members, capping updates at $\\lceil \\lg n \\rceil$ per object ($O(n \\lg n)$ total) plus $O(m)$ for MAKE-SET and FIND-SET."
+      },
+      {
+        "answer": "It reduces FIND-SET from $O(n)$ to $O(\\lg n)$ time by balancing list lengths.",
+        "correct": false,
+        "feedback": "In the linked-list representation, every object points directly to its set object, so FIND-SET already takes $O(1)$ time without weighted union."
+      }
+    ]
+  },
+  {
+    "question": "After MAKE-SET on $a, b, c, d$, we run UNION(a, b), UNION(c, d), UNION(a, c) (CLRS LINK breaks ties via $x.p = y$), then FIND-SET(a). What are $a.p$, $b.\\text{rank}$, and $d.\\text{rank}$?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$a.p = d$, $b.\\text{rank} = 1$, and $d.\\text{rank} = 2$.",
+        "correct": true,
+        "feedback": "The unions form $a \\to b \\to d$ and $c \\to d$ with ranks $0, 1, 0, 2$; FIND-SET(a) redirects $a.p$ to $d$ via path compression without changing any ranks."
+      },
+      {
+        "answer": "$a.p = d$, $b.\\text{rank} = 0$, and $d.\\text{rank} = 1$.",
+        "correct": false,
+        "feedback": "Path compression flattens the tree to height $1$ with $b$ as a leaf, but CLRS FIND-SET never decreases or recomputes rank values."
+      },
+      {
+        "answer": "$a.p = b$, $b.\\text{rank} = 1$, and $d.\\text{rank} = 2$.",
+        "correct": false,
+        "feedback": "Without path compression $a.p$ would remain $b$, but FIND-SET(a) updates every node on the find path to point directly to the root $d$."
+      },
+      {
+        "answer": "$a.p = d$, $b.\\text{rank} = 1$, and $d.\\text{rank} = 1$.",
+        "correct": false,
+        "feedback": "Linking equal-rank roots $b$ and $d$ (both rank $1$) increments $d.\\text{rank}$ to $2$, and path compression leaves $d.\\text{rank}$ unchanged."
+      }
+    ]
+  },
+  {
+    "question": "A student says a node's rank in a disjoint-set forest with union by rank and path compression always equals the exact height of its subtree. Why is this FALSE?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Because LINK increments rank on every UNION, so rank equals the subtree size instead of height.",
+        "correct": false,
+        "feedback": "LINK increments a root's rank only when both roots have equal rank, so rank never exceeds $\\lfloor \\lg n \\rfloor$."
+      },
+      {
+        "answer": "Because MAKE-SET initializes rank to $1$ while a singleton tree has height $0$.",
+        "correct": false,
+        "feedback": "CLRS MAKE-SET(x) initializes $x.\\text{rank} = 0$, matching the initial height $0$ of a one-node tree."
+      },
+      {
+        "answer": "Because union by rank only changes rank when linking trees of strictly different ranks.",
+        "correct": false,
+        "feedback": "The opposite is true: when ranks differ, the smaller-rank root attaches under the larger-rank root and no rank changes; rank increases only on equal ranks."
+      },
+      {
+        "answer": "Because path compression can shorten subtrees without updating rank, making rank only an upper bound on height.",
+        "correct": true,
+        "feedback": "Without path compression, rank equals exact height, but path compression moves descendants up to the root while leaving all rank attributes intact."
+      }
+    ]
+  },
+  {
+    "question": "For $m$ disjoint-set operations ($n$ of which are MAKE-SET) on a disjoint-set forest, how do the heuristics compare asymptotically (CLRS 19.3–19.4)?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Union by rank alone takes $O(m \\alpha(n))$ time; path compression improves only constant factors.",
+        "correct": false,
+        "feedback": "Union by rank alone has a tight $\\Theta(m \\lg n)$ worst-case bound (CLRS Exercise 19.3-3); both heuristics are needed for $O(m \\alpha(n))$."
+      },
+      {
+        "answer": "Union by rank alone takes $O(m \\lg n)$ time; combining union by rank and path compression takes $O(m \\alpha(n))$ time (Theorem 19.14).",
+        "correct": true,
+        "feedback": "Union by rank bounds tree height by $\\lfloor \\lg n \\rfloor$ for $O(m \\lg n)$ total time, while adding path compression achieves $O(m \\alpha(n))$."
+      },
+      {
+        "answer": "Combining both heuristics achieves $\\Theta(m)$ strictly linear worst-case time because $\\alpha(n) = O(1)$.",
+        "correct": false,
+        "feedback": "Although $\\alpha(n) \\le 4$ for all practical inputs, $\\alpha(n)$ grows without bound as $n \\to \\infty$, so $O(m \\alpha(n))$ is mathematically superlinear."
+      },
+      {
+        "answer": "Neither heuristic alone beats $\\Theta(mn)$ worst-case time; both are required to reach $O(m \\lg n)$.",
+        "correct": false,
+        "feedback": "Either heuristic alone already breaks the $\\Theta(mn)$ barrier: union by rank alone gives $O(m \\lg n)$ and path compression alone gives $\\Theta(n + f(1 + \\log_{2+f/n} n))$."
+      }
+    ]
+  },
+  {
+    "question": "Which statements about disjoint-set data structures (CLRS 19.2–19.4) are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "In the linked-list representation with weighted union, a single UNION can still take $\\Omega(n)$ time even though $m$ operations take $O(m + n \\lg n)$.",
+        "correct": true,
+        "feedback": "Uniting two sets of size $n/2$ updates $n/2$ pointers in one UNION, though aggregate analysis bounds the entire sequence by $O(m + n \\lg n)$."
+      },
+      {
+        "answer": "Along any simple path from a node up toward a root in a disjoint-set forest, node ranks strictly increase (CLRS Corollary 19.5).",
+        "correct": true,
+        "feedback": "By CLRS Lemma 19.4, $x.\\text{rank} < x.p.\\text{rank}$ whenever $x \\neq x.p$, and path compression only replaces $x.p$ with an ancestor of strictly larger rank."
+      },
+      {
+        "answer": "In a disjoint-set forest with union by rank, a node's rank can increase even after it becomes a non-root child.",
+        "correct": false,
+        "feedback": "CLRS LINK only increments the rank of a tree root; once a node has $x \\neq x.p$, its rank never changes again (Lemma 19.4)."
+      },
+      {
+        "answer": "CLRS FIND-SET with path compression is a two-pass method: recursing up the find path to the root, then updating parent pointers as recursion unwinds.",
+        "correct": true,
+        "feedback": "On the way up, FIND-SET locates the root; on the way back down, $x.p = \\text{FIND-SET}(x.p)$ points each visited node directly to the root."
+      }
+    ]
+  }
+]
