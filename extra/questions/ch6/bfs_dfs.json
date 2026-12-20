@@ -1,0 +1,158 @@
+[
+  {
+    "question": "On a connected sparse graph with $|E| = \\Theta(V)$, BFS(G, s) runs in $O(V + E)$ time using adjacency lists. What is its running time using an adjacency matrix?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$\\Theta(V + E)$, because only existing edges cause vertices to be enqueued.",
+        "correct": false,
+        "feedback": "With an adjacency matrix, finding the neighbors of each dequeued vertex $u$ requires scanning all $|V|$ entries in row $u$, even the zeros."
+      },
+      {
+        "answer": "$\\Theta(V \\lg V)$, because row lookups can be binary searched.",
+        "correct": false,
+        "feedback": "An adjacency matrix row stores $0$/$1$ indicators in arbitrary vertex order, so binary search cannot locate $1$-entries."
+      },
+      {
+        "answer": "$\\Theta(V^2)$, because each of the $|V|$ dequeued vertices scans an entire row of length $|V|$.",
+        "correct": true,
+        "feedback": "Since $G$ is connected, every vertex is dequeued once, and scanning its $|V|$-entry matrix row takes $\\Theta(V)$ time, totaling $\\Theta(V^2)$."
+      },
+      {
+        "answer": "$\\Theta(V^3)$, because each dequeued vertex scans the entire $|V| \\times |V|$ matrix.",
+        "correct": false,
+        "feedback": "Each dequeued vertex $u$ scans only its own row $u$, so the matrix is scanned at most once overall, costing $\\Theta(V^2)$ rather than $\\Theta(V^3)$."
+      }
+    ]
+  },
+  {
+    "question": "Suppose BFS(G, s) runs twice on the same unweighted graph $G$, differing only in the ordering of vertices inside each adjacency list $G.\\text{Adj}[u]$. What can change?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Neither $v.d$ nor $v.\\pi$ changes, because breadth-first search always produces a unique tree.",
+        "correct": false,
+        "feedback": "When multiple shortest paths reach $v$ from $s$, the neighbor dequeued first becomes $v.\\pi$, so the breadth-first tree is not unique."
+      },
+      {
+        "answer": "The predecessor tree ($v.\\pi$) may change, but every shortest-path distance $v.d = \\delta(s, v)$ remains identical.",
+        "correct": true,
+        "feedback": "By CLRS Theorem 20.5, BFS always computes the exact unweighted shortest-path distance $v.d = \\delta(s, v)$, though tie-breaking can alter $v.\\pi$."
+      },
+      {
+        "answer": "Both $v.d$ and $v.\\pi$ may change, because discovering a neighbor later can increase $v.d$.",
+        "correct": false,
+        "feedback": "Queue monotonicity (CLRS Lemma 20.3) guarantees vertices are discovered in nondecreasing order of distance, so $v.d$ is invariant to list order."
+      },
+      {
+        "answer": "Only on directed graphs can $v.\\pi$ change; on undirected graphs the breadth-first tree is unique.",
+        "correct": false,
+        "feedback": "Even in an undirected $4$-cycle, the vertex opposite $s$ has two shortest paths and gets a different parent depending on neighbor order."
+      }
+    ]
+  },
+  {
+    "question": "During DFS of a directed graph, vertices receive $[d, f]$ intervals $a:[1, 8]$, $b:[2, 5]$, $c:[3, 4]$, and $d:[6, 7]$. If edge $(d, b)$ exists, what type of edge is it?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Tree edge, because $b$ and $d$ are both descendants of $a$ in the same DFS tree.",
+        "correct": false,
+        "feedback": "Being in the same tree does not make $(d, b)$ a tree edge; $b$ was already discovered and finished before $d$ was discovered."
+      },
+      {
+        "answer": "Back edge, because $b.d < d.d$ means $b$ was discovered earlier than $d$.",
+        "correct": false,
+        "feedback": "For $(d, b)$ to be a back edge, $b$ must be an ancestor of $d$ (GRAY at $d.d$), requiring $b.d < d.d < d.f < b.f$, which fails since $b.f = 5 < 6$."
+      },
+      {
+        "answer": "Forward edge, because $b$ is already BLACK when $d$ explores $(d, b)$.",
+        "correct": false,
+        "feedback": "A BLACK target $b$ indicates a forward edge only when $d.d < b.d$; here $d.d = 6 > 2 = b.d$ and intervals $[2, 5], [6, 7]$ are disjoint."
+      },
+      {
+        "answer": "Cross edge, because $[2, 5]$ and $[6, 7]$ are disjoint and $b$ is BLACK with $d.d > b.d$.",
+        "correct": true,
+        "feedback": "By CLRS Theorem 20.7, disjoint intervals mean neither vertex is an ancestor of the other, so $(d, b)$ is a cross edge within $a$'s DFS tree."
+      }
+    ]
+  },
+  {
+    "question": "A student claims: 'In DFS, if $u.d < v.d$ and $v$ is reachable from $u$, then $v$ is a descendant of $u$.' Which counterexample refutes this (CLRS Theorem 20.9)?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Edges $(x,u), (u,x), (x,v)$ starting at $x$ then $u$: $u.d < v.d$, yet $x$ on $u \\to x \\to v$ is GRAY at $u.d$.",
+        "correct": true,
+        "feedback": "This gives $x:[1, 6], u:[2, 3], v:[4, 5]$, so $u.d < v.d$ and $v$ is reachable from $u$, yet no all-white path exists at $u.d$ (White-path Theorem 20.9)."
+      },
+      {
+        "answer": "Edges $(u, v)$ and $(v, u)$ starting at $u$: $u.d < v.d$ and $(v, u)$ is a back edge.",
+        "correct": false,
+        "feedback": "Starting at $u$ discovers $v$ from $u$, giving $u:[1, 4], v:[2, 3]$, so $v$ actually is a descendant of $u$."
+      },
+      {
+        "answer": "Edge $(v, u)$ starting at $v$: $u$ becomes a descendant of $v$.",
+        "correct": false,
+        "feedback": "Here $v.d < u.d$ rather than $u.d < v.d$, and $v$ is not reachable from $u$, so the premise of the claim is not even met."
+      },
+      {
+        "answer": "Edges $(u, w)$ and $(w, v)$ starting at $u$: $w$ lies between $u$ and $v$.",
+        "correct": false,
+        "feedback": "At time $u.d$, both $w$ and $v$ are WHITE, so by Theorem 20.9 $v$ becomes a descendant of $u$."
+      }
+    ]
+  },
+  {
+    "question": "In DFS of an undirected graph $G$, why can forward and cross edges never occur (CLRS Theorem 20.10)?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Because undirected graphs have no cycles, so every edge is a tree edge.",
+        "correct": false,
+        "feedback": "Undirected graphs can have cycles, which produce back edges during DFS."
+      },
+      {
+        "answer": "Because DFS on an undirected graph only visits each vertex once and never inspects an edge twice.",
+        "correct": false,
+        "feedback": "Each undirected edge $(u, v)$ appears in both $G.\\text{Adj}[u]$ and $G.\\text{Adj}[v]$ and is inspected from both endpoints, though classified upon first exploration."
+      },
+      {
+        "answer": "For any edge $(u, v)$ with $u.d < v.d$, $v$ is in $G.\\text{Adj}[u]$ and must be discovered and finished while $u$ is GRAY.",
+        "correct": true,
+        "feedback": "Thus $v$ is a descendant of $u$: if $(u, v)$ is first explored from $u$ to $v$, $v$ is WHITE (tree edge); if from $v$ to $u$, $u$ is GRAY (back edge)."
+      },
+      {
+        "answer": "Because undirected graphs always form a single depth-first tree, preventing cross edges between trees.",
+        "correct": false,
+        "feedback": "A disconnected undirected graph produces multiple depth-first trees, and cross edges can also occur within one tree in directed graphs."
+      }
+    ]
+  },
+  {
+    "question": "Which statements about graph representations, BFS, and DFS (CLRS 20.1–20.3) are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "In an undirected graph's adjacency-list representation, the sum of all list lengths is $2|E|$ and total space is $\\Theta(V + E)$.",
+        "correct": true,
+        "feedback": "Each undirected edge $(u, v)$ appears in both $G.\\text{Adj}[u]$ and $G.\\text{Adj}[v]$, while the array $G.\\text{Adj}[1 : |V|]$ itself has $|V|$ entries."
+      },
+      {
+        "answer": "During BFS(G, s), queue $Q$ contains all GRAY vertices, whose $d$ values differ by at most $1$ (CLRS Lemma 20.3).",
+        "correct": true,
+        "feedback": "Vertices enter $Q$ when colored GRAY and leave when colored BLACK, with $v_r.d \\le v_1.d + 1$ and nondecreasing $d$ values."
+      },
+      {
+        "answer": "In DFS of a directed graph, exploring $(u, v)$ to a BLACK vertex $v$ always identifies a cross edge.",
+        "correct": false,
+        "feedback": "A BLACK target $v$ gives a forward edge when $u.d < v.d$ and a cross edge when $u.d > v.d$."
+      },
+      {
+        "answer": "By the Parenthesis Theorem (CLRS Theorem 20.7), DFS intervals $[u.d, u.f]$ and $[v.d, v.f]$ are either disjoint or nested.",
+        "correct": true,
+        "feedback": "Because DFS-VISIT calls follow a LIFO stack discipline, two discovery/finish intervals can never partially overlap."
+      }
+    ]
+  }
+]

@@ -1,0 +1,158 @@
+[
+  {
+    "question": "A student claims a directed graph has a cycle whenever DFS encounters any non-tree edge (back, forward, or cross). Which edge class actually characterizes cycles (CLRS Lemma 20.11)?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "Back edges and cross edges, because both connect vertices that have already been visited.",
+        "correct": false,
+        "feedback": "Cross edges can connect two branches of a dag without creating any cycle, such as $(c, d)$ after $a \\to b \\to d$ and $a \\to c$."
+      },
+      {
+        "answer": "Only back edges: a directed graph is acyclic if and only if DFS produces no back edges.",
+        "correct": true,
+        "feedback": "CLRS Lemma 20.11 proves a back edge $(u, v)$ closes a cycle via tree path $v \\leadsto u$, and any cycle yields a back edge to its first-discovered vertex."
+      },
+      {
+        "answer": "Back edges and forward edges, because both link an ancestor and a descendant.",
+        "correct": false,
+        "feedback": "A forward edge $(u, v)$ points downward in the same direction as the tree path $u \\leadsto v$, forming a parallel path rather than a cycle."
+      },
+      {
+        "answer": "All non-tree edges, because removing all non-tree edges always turns a graph into a forest.",
+        "correct": false,
+        "feedback": "A dag can have forward and cross edges while remaining completely acyclic; being a forest is stricter than being a dag."
+      }
+    ]
+  },
+  {
+    "question": "On the dag with edges $(a, b), (a, c), (b, d), (c, d)$, DFS starts at $a$ and explores $b$ before $c$. What vertex order does TOPOLOGICAL-SORT return?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$a, b, d, c$ (increasing discovery times $1, 2, 3, 6$).",
+        "correct": false,
+        "feedback": "Placing $d$ before $c$ violates edge $(c, d)$; TOPOLOGICAL-SORT orders by decreasing finish times, not increasing discovery times."
+      },
+      {
+        "answer": "$d, b, c, a$ (increasing finish times $4, 5, 7, 8$).",
+        "correct": false,
+        "feedback": "Increasing finish times reverses every edge; TOPOLOGICAL-SORT inserts each finished vertex onto the front of the list, giving decreasing finish times."
+      },
+      {
+        "answer": "$a, c, b, d$ (decreasing finish times $8, 7, 5, 4$).",
+        "correct": true,
+        "feedback": "DFS assigns $a:[1, 8], b:[2, 5], d:[3, 4], c:[6, 7]$; prepending on finish produces $a, c, b, d$, so every edge goes left to right."
+      },
+      {
+        "answer": "$a, b, c, d$ (alphabetical order).",
+        "correct": false,
+        "feedback": "While $a, b, c, d$ is also a valid topological sort of this dag, visiting $b$ before $c$ gives $b.f = 5 < 7 = c.f$, so TOPOLOGICAL-SORT outputs $c$ before $b$."
+      }
+    ]
+  },
+  {
+    "question": "Why does ordering vertices by increasing DFS discovery time $v.d$ fail to produce a valid topological sort in general?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "An edge $(u, v)$ can be a cross edge where $v$ was discovered and finished before $u$ was discovered, giving $v.d < u.d$.",
+        "correct": true,
+        "feedback": "For a single edge $(u, v)$, if DFS starts at $v$ first, $v:[1, 2]$ and $u:[3, 4]$; then $v.d < u.d$ violates $(u, v)$, whereas $u.f > v.f$ respects it."
+      },
+      {
+        "answer": "In a dag, DFS can produce back edges that invert the discovery times of endpoints.",
+        "correct": false,
+        "feedback": "By CLRS Lemma 20.11, DFS on a dag never produces back edges; the issue is cross edges, not back edges."
+      },
+      {
+        "answer": "Discovery times are not unique, so ties between endpoints can be broken wrongly.",
+        "correct": false,
+        "feedback": "Every discovery and finish timestamp in DFS is a distinct integer from $1$ to $2|V|$."
+      },
+      {
+        "answer": "Tree edges $(u, v)$ satisfy $u.d > v.d$, so increasing discovery time reverses tree edges.",
+        "correct": false,
+        "feedback": "For a tree edge $(u, v)$, $u$ discovers $v$, so $u.d < v.d$; tree and forward edges satisfy $u.d < v.d$, while cross edges violate it."
+      }
+    ]
+  },
+  {
+    "question": "In directed graph $G$, let $C$ and $C'$ be distinct SCCs with an edge $(u, v) \\in E$ ($u \\in C, v \\in C'$). Which holds for the first DFS(G) (CLRS Lemma 20.14)?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "$d(C) < d(C')$, because $C$ must be discovered before $C'$.",
+        "correct": false,
+        "feedback": "The outer loop of DFS can start in $C'$ first, giving $d(C') < d(C)$, while $C'$ finishes completely before $C$ is even discovered."
+      },
+      {
+        "answer": "$f(C) < f(C')$, because edges go from lower to higher finish times.",
+        "correct": false,
+        "feedback": "Edges between distinct SCCs go from strictly higher component finish time to lower, just like edges in TOPOLOGICAL-SORT."
+      },
+      {
+        "answer": "$x.f > y.f$ for every vertex $x \\in C$ and every vertex $y \\in C'$.",
+        "correct": false,
+        "feedback": "If DFS discovers $C$ first, some vertices of $C$ can finish before $C'$ is explored; Lemma 20.14 guarantees only the maximum $f(C) > f(C')$."
+      },
+      {
+        "answer": "$f(C) > f(C')$, where $f(U) = \\max_{x \\in U} x.f$.",
+        "correct": true,
+        "feedback": "By CLRS Lemma 20.14, whether $d(C) < d(C')$ or $d(C') < d(C)$, the latest finish time in $C$ strictly exceeds that in $C'$."
+      }
+    ]
+  },
+  {
+    "question": "In STRONGLY-CONNECTED-COMPONENTS(G), suppose the second DFS runs on $G^T$ in increasing (instead of decreasing) order of first-pass finish times $u.f$. What breaks?",
+    "type": "multiple_choice",
+    "answers": [
+      {
+        "answer": "The second DFS fails to visit all vertices of $G^T$, leaving some SCCs undiscovered.",
+        "correct": false,
+        "feedback": "The outer loop of DFS iterates over all vertices in $V$, so every vertex is still visited."
+      },
+      {
+        "answer": "A DFS tree in $G^T$ can follow reversed inter-component edges into unvisited SCCs, merging distinct SCCs.",
+        "correct": true,
+        "feedback": "On $E = \\{(a, b)\\}$, $f(\\{a\\}) > f(\\{b\\})$ and $(b, a) \\in E^T$; starting at $b$ first traverses $(b, a)$ and merges $\\{a\\}$ and $\\{b\\}$ into one tree."
+      },
+      {
+        "answer": "Each SCC is split into multiple single-vertex trees because intra-component edges are reversed.",
+        "correct": false,
+        "feedback": "$G$ and $G^T$ have identical SCCs, so starting at any vertex of an unvisited SCC still reaches every vertex inside that SCC."
+      },
+      {
+        "answer": "Nothing breaks: it simply outputs the exact same SCCs in reverse topological order.",
+        "correct": false,
+        "feedback": "By Corollary 20.15, inter-component edges in $G^T$ point toward higher $f(C)$; visiting lower $f(C)$ first lets the search escape into unvisited higher-$f$ components."
+      }
+    ]
+  },
+  {
+    "question": "Which statements about TOPOLOGICAL-SORT and STRONGLY-CONNECTED-COMPONENTS (CLRS 20.4–20.5) are TRUE? Select all that apply.",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "A directed graph $G$ and its transpose $G^T$ have the exact same strongly connected components.",
+        "correct": true,
+        "feedback": "Reversing all edges preserves mutual reachability: $u \\leadsto v$ and $v \\leadsto u$ in $G$ if and only if $v \\leadsto u$ and $u \\leadsto v$ in $G^T$."
+      },
+      {
+        "answer": "The component graph $G^{\\text{SCC}}$ of any directed graph $G$ is a dag (CLRS Lemma 20.13).",
+        "correct": true,
+        "feedback": "If two distinct SCCs had paths to each other, their vertices would be mutually reachable and would form a single larger SCC."
+      },
+      {
+        "answer": "Constructing $G^T$ from adjacency lists takes $\\Theta(V^2)$ time, making STRONGLY-CONNECTED-COMPONENTS run in $\\Theta(V^2)$ time.",
+        "correct": false,
+        "feedback": "Scanning all adjacency lists to insert reversed edges constructs $G^T$ in $\\Theta(V + E)$ time, so the entire algorithm takes $\\Theta(V + E)$ time."
+      },
+      {
+        "answer": "Both TOPOLOGICAL-SORT and STRONGLY-CONNECTED-COMPONENTS run in $\\Theta(V + E)$ time on adjacency lists.",
+        "correct": true,
+        "feedback": "TOPOLOGICAL-SORT runs one DFS plus $O(1)$ list insertions; STRONGLY-CONNECTED-COMPONENTS runs two DFS passes plus $\\Theta(V + E)$ transpose."
+      }
+    ]
+  }
+]

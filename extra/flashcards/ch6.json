@@ -1,0 +1,74 @@
+[
+  {
+    "front": "Adjacency-list representation (CLRS 20.1)",
+    "back": "Array $G.\\text{Adj}[1 : |V|]$ of neighbor lists. Uses $\\Theta(V + E)$ space (list lengths sum to $|E|$ directed, $2|E|$ undirected), scans all edges in $\\Theta(V + E)$ time, and tests $(u, v) \\in E$ in $O(\\text{out-degree}(u))$ time."
+  },
+  {
+    "front": "Adjacency-matrix representation (CLRS 20.1)",
+    "back": "A $|V| \\times |V|$ matrix $A$ with $a_{ij} = 1$ iff $(i, j) \\in E$ (symmetric $A = A^T$ for undirected graphs). Uses $\\Theta(V^2)$ space, tests $(i, j) \\in E$ in $O(1)$ time, and scans all edges in $\\Theta(V^2)$ time."
+  },
+  {
+    "front": "Breadth-first search BFS(G, s) (CLRS 20.2)",
+    "back": "Explores graph $G$ outward from source $s$ using a FIFO queue $Q$ of GRAY frontier vertices, setting $v.d$ and $v.\\pi$. Runs in $O(V + E)$ time on adjacency lists and computes unweighted shortest-path distances $\\delta(s, v)$ (Theorem 20.5)."
+  },
+  {
+    "front": "BFS queue monotonicity (CLRS Lemma 20.3 & Corollary 20.4)",
+    "back": "If BFS queue $Q$ holds $\\langle v_1, v_2, \\dots, v_r \\rangle$, then $v_r.d \\le v_1.d + 1$ and $v_i.d \\le v_{i+1}.d$ for all $i$. Consequently, vertices are enqueued in nondecreasing order of their $d$ values."
+  },
+  {
+    "front": "Breadth-first tree $G_\\pi$ (CLRS Theorem 20.5 & Lemma 20.6)",
+    "back": "The predecessor subgraph formed by vertices reachable from $s$ and edges $(v.\\pi, v)$. Every simple path from $s$ to $v$ in $G_\\pi$ is a shortest path in $G$; the tree depends on adjacency-list order, while distances $v.d$ do not."
+  },
+  {
+    "front": "Depth-first search DFS(G) & DFS-VISIT(G, u) (CLRS 20.3)",
+    "back": "Explores as deep as possible before backtracking, restarting from unvisited vertices to build a depth-first forest. Assigns distinct timestamps $1 \\le u.d < u.f \\le 2|V|$ (discovery GRAY, finish BLACK) and runs in $\\Theta(V + E)$ time."
+  },
+  {
+    "front": "Parenthesis theorem (CLRS Theorem 20.7)",
+    "back": "In any DFS, for any two vertices $u, v$, the intervals $[u.d, u.f]$ and $[v.d, v.f]$ are either entirely disjoint (neither is a descendant of the other) or one is entirely contained within the other."
+  },
+  {
+    "front": "Nesting of descendants' intervals (CLRS Corollary 20.8)",
+    "back": "Vertex $v$ is a proper descendant of vertex $u$ in a depth-first forest if and only if $u.d < v.d < v.f < u.f$."
+  },
+  {
+    "front": "White-path theorem (CLRS Theorem 20.9)",
+    "back": "In a depth-first forest of $G$, vertex $v$ is a descendant of vertex $u$ if and only if at discovery time $u.d$ there exists a path from $u$ to $v$ consisting entirely of WHITE vertices."
+  },
+  {
+    "front": "DFS edge classification (CLRS 20.3)",
+    "back": "When DFS first explores $(u, v)$: $v$ WHITE $\\Rightarrow$ tree edge; $v$ GRAY $\\Rightarrow$ back edge (including self-loops); $v$ BLACK $\\Rightarrow$ forward edge if $u.d < v.d$ (proper descendant) or cross edge if $u.d > v.d$."
+  },
+  {
+    "front": "DFS edges in undirected graphs (CLRS Theorem 20.10)",
+    "back": "In any DFS of an undirected graph, every edge is either a tree edge or a back edge; forward edges and cross edges never occur."
+  },
+  {
+    "front": "Acyclicity characterization (CLRS Lemma 20.11)",
+    "back": "A directed graph $G$ is acyclic (a dag) if and only if a depth-first search of $G$ yields no back edges."
+  },
+  {
+    "front": "TOPOLOGICAL-SORT(G) (CLRS 20.4, Theorem 20.12)",
+    "back": "Linear ordering of a dag's vertices where every edge $(u, v)$ places $u$ before $v$. Runs DFS(G) and inserts each vertex onto the front of a linked list as it finishes (decreasing $v.f$) in $\\Theta(V + E)$ time."
+  },
+  {
+    "front": "Strongly connected component (SCC) (CLRS 20.5)",
+    "back": "A maximal subset $C \\subseteq V$ of a directed graph such that every pair $u, v \\in C$ is mutually reachable ($u \\leadsto v$ and $v \\leadsto u$)."
+  },
+  {
+    "front": "Transpose graph $G^T$ (CLRS 20.5)",
+    "back": "Directed graph $G^T = (V, E^T)$ with all edges reversed: $(u, v) \\in E^T \\iff (v, u) \\in E$. Built from adjacency lists in $\\Theta(V + E)$ time; has the exact same SCCs as $G$."
+  },
+  {
+    "front": "Component graph $G^{\\text{SCC}}$ (CLRS Lemma 20.13)",
+    "back": "Graph obtained by contracting each SCC of $G$ into a single vertex while keeping edges between distinct SCCs. By Lemma 20.13, $G^{\\text{SCC}}$ is always a dag."
+  },
+  {
+    "front": "SCC finish-time lemma (CLRS Lemma 20.14 & Corollary 20.15)",
+    "back": "If $(u, v) \\in E$ goes from SCC $C$ to distinct SCC $C'$, then $f(C) > f(C')$ (where $f(U) = \\max_{x \\in U} x.f$). Equivalently, $E^T$ has no edge from $C$ to $C'$ when $f(C) > f(C')$."
+  },
+  {
+    "front": "STRONGLY-CONNECTED-COMPONENTS(G) (CLRS 20.5, Theorem 20.16)",
+    "back": "Runs DFS(G) for finish times $u.f$, computes $G^T$, then runs DFS($G^T$) taking vertices in decreasing order of first-pass $u.f$. Each resulting DFS tree is one SCC; total time is $\\Theta(V + E)$."
+  }
+]
