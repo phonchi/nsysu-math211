@@ -7546,52 +7546,117 @@ types, topological sort and components are new.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="20.1-Representations-of-Graphs">20.1 Representations of Graphs<a class="anchor-link" href="#20.1-Representations-of-Graphs">¶</a></h2><p>A graph $G=(V,E)$ has vertex set $V$ and edge set $E$.
-Inside asymptotic notation, $V$ and $E$ mean $|V|$ and $|E|$:
-"$\Theta(V+E)$" is linear in the size of the graph.</p>
-<ul>
-<li><strong>Sparse</strong>: $|E|$ much less than $|V|^2$; use adjacency lists.</li>
-<li><strong>Dense</strong>: $|E|$ close to $|V|^2$, or fast edge tests needed:
-an adjacency matrix may be better.</li>
-</ul>
+<h2 id="20.1-Representations-of-Graphs">20.1 Representations of Graphs<a class="anchor-link" href="#20.1-Representations-of-Graphs">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In MATH208 you stored graphs in the pythonds <code>Graph</code> class, used breadth-first search to solve word ladders, and used depth-first search to find a knight's tour. This lecture revisits both searches in the notation of CLRS, proves that they work, and then builds new tools on depth-first search: timestamps, edge types, topological sorting and strongly connected components.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-002">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Every one of these algorithms first needs the graph $G=(V,E)$ in memory. There are two standard representations, a collection of <u>adjacency lists</u> and an <u>adjacency matrix</u>, and both work for directed as well as undirected graphs. Which one is better depends mainly on how many edges the graph has.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a72b77a5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Figure-20.1:-an-undirected-graph">Figure 20.1: an undirected graph<a class="anchor-link" href="#Figure-20.1:-an-undirected-graph">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d06_fig201.png" width="860"/>
-<p>(a) 5 vertices, 7 edges. (b) Adjacency lists: $G.Adj[u]$ holds every
-vertex adjacent to $u$. (c) Adjacency matrix: $a_{ij}=1$ iff $(i,j)\in E$.
-The matrix is symmetric: $A=A^{\mathrm T}$.</p>
+<img alt="No description has been provided for this image" src="imgs/d06_fig201.png" width="860"/>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-003">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Figure 20.1 shows an undirected graph with 5 vertices and 7 edges (a), its adjacency lists (b) and its adjacency matrix (c). The list of vertex 2 holds 1, 5, 3 and 4, its four neighbors.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c94fa06a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Figure-20.2:-a-directed-graph">Figure 20.2: a directed graph<a class="anchor-link" href="#Figure-20.2:-a-directed-graph">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d06_fig202.png" width="860"/>
-<p>6 vertices, 8 edges; vertex 6 has a self-loop.
-The order inside each list is arbitrary.</p>
+<img alt="No description has been provided for this image" src="imgs/d06_fig202.png" width="860"/>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-004">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Figure 20.2 is a directed graph with 6 vertices and 8 edges; vertex 6 has a <u>self-loop</u>, an edge to itself. Each edge $(u,v)$ appears once, as $v$ in the list of $u$, in arbitrary order.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-005">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The adjacency-list representation is an array $Adj$ of $|V|$ lists, where $G.Adj[u]$ holds every vertex $v$ with $(u,v)\in E$. An undirected edge is stored at both endpoints, so the lengths in Figure 20.1 add up to $2\cdot7=14$; for a directed graph they add up to $|E|$. The memory is $\Theta(V+E)$.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-006">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Inside asymptotic notation, $V$ means $|V|$ and $E$ means $|E|$. Lists suit <u>sparse</u> graphs, whose $|E|$ is much less than $|V|^2$; most algorithms here assume lists.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-007">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The adjacency matrix numbers the vertices $1,\dots,|V|$ and sets $a_{ij}=1$ if $(i,j)\in E$ and $a_{ij}=0$ otherwise. It needs $\Theta(V^2)$ memory, and for an undirected graph $A=A^{\mathrm T}$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7a693f71">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Lists-or-matrix?">Lists or matrix?<a class="anchor-link" href="#Lists-or-matrix?">¶</a></h3><table>
+<table>
 <thead>
 <tr>
 <th></th>
@@ -7612,7 +7677,7 @@ The order inside each list is arbitrary.</p>
 </tr>
 <tr>
 <td>Is $(u,v)\in E$?</td>
-<td>search $Adj[u]$: $O(\text{degree})$</td>
+<td>search $Adj[u]$: $O(\lvert Adj[u]\rvert)$</td>
 <td>$O(1)$</td>
 </tr>
 <tr>
@@ -7622,28 +7687,43 @@ The order inside each list is arbitrary.</p>
 </tr>
 </tbody>
 </table>
-<p>Matrices are simpler and need one bit per entry for unweighted graphs.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-008">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The matrix wins when we must test single edges quickly, or when the graph is <u>dense</u>, with $|E|$ close to $|V|^2$. Visiting every edge costs $\Theta(V^2)$ with the matrix but only $\Theta(V+E)$ with lists.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e50653f6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Attributes-and-weights">Attributes and weights<a class="anchor-link" href="#Attributes-and-weights">¶</a></h3><p>CLRS writes vertex attributes as $v.d$ and $v.\pi$, and edge
-attributes as $(u,v).f$. One implementation: arrays parallel to
-$Adj$, so $u.d$ lives in $d[u]$.</p>
-<p><strong>Weighted graphs</strong>: store $w(u,v)$ with $v$ in $Adj[u]$,
-or as matrix entry $a_{uv}$ (NIL, or 0 or $\infty$, if absent).</p>
-<p>In Python: <code>adj = {"a": [("b", 4), ("c", 1)], ...}</code>
-and attribute dicts <code>d = {}</code>, <code>pi = {}</code>.</p>
+<p>Algorithms also attach data to vertices and edges. CLRS writes $v.d$ for an attribute of a vertex and $(u,v).f$ for one of an edge, and arrays parallel to $Adj$ can store them, with $u.d$ in $d[u]$. A <u>weighted graph</u> keeps $w(u,v)$ beside $v$ in the list of $u$, or in matrix entry $(u,v)$.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ff449c8f">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-009">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In Python a dictionary of lists plays $Adj$, and attributes become dictionaries keyed by vertex, such as <code>d</code> and <code>pi</code>. The cell below builds the lists of Figure 20.1, appending each edge to both <code>adj[u]</code> and <code>adj[v]</code>, and checks that the lengths add up to $2|E|$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ff449c8f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7678,52 +7758,36 @@ and attribute dicts <code>d = {}</code>, <code>pi = {}</code>.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e415e22b">
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-010">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
-<span class="n">A</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>   <span class="c1"># row/column 0 unused</span>
-<span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">:</span>
-    <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">[</span><span class="n">u</span><span class="p">]:</span>
-        <span class="n">A</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
-<span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">A</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="mi">1</span><span class="p">:])</span>
-<span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="n">A</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">adj</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">)</span>  <span class="c1"># A = A^T</span>
-</pre></div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The printed lists agree with Figure 20.1(b) up to the order inside each list. For example, our list for vertex 4 is <code>[2, 3, 5]</code> while the figure shows 2, 5, 3, and both are valid representations of the same graph. The total length is 14, twice the 7 edges.</p>
 </div>
 </div>
 </div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-011">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>1 [0, 1, 0, 0, 1]
-2 [1, 0, 1, 1, 1]
-3 [0, 1, 0, 1, 0]
-4 [0, 1, 1, 0, 1]
-5 [1, 1, 0, 1, 0]
-</pre>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The notebook continues with the adjacency matrix of Figure 20.1(c), a classic Python trap when building it, and the degrees and transpose of Figure 20.2. The table on the next slide translates the MATH208 classes into these plain dictionaries.</p>
 </div>
 </div>
 </div>
-</div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=720901f7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="pythonds-Graph-vs.-a-dict-of-lists">pythonds <code>Graph</code> vs. a dict of lists<a class="anchor-link" href="#pythonds-Graph-vs.-a-dict-of-lists">¶</a></h3><table>
+<table>
 <thead>
 <tr>
 <th>pythonds (MATH208)</th>
@@ -7748,51 +7812,92 @@ and attribute dicts <code>d = {}</code>, <code>pi = {}</code>.</p>
 <td><code>d[v]</code>, <code>f[v]</code></td>
 </tr>
 <tr>
-<td><code>vert_queue.pop(0)</code></td>
-<td><code>deque.popleft()</code></td>
+<td><code>vert_queue.enqueue(v)</code>, <code>.dequeue()</code></td>
+<td><code>Q.append(v)</code>, <code>Q.popleft()</code></td>
 </tr>
 </tbody>
 </table>
-<p><code>list.pop(0)</code> shifts the whole list, which costs $\Theta(n)$;
-<code>collections.deque</code> pops from the left in $O(1)$.</p>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-015">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The MATH208 <code>Queue</code> enqueued with <code>insert(0, item)</code>, which shifts every element of its list. A <code>collections.deque</code> adds and removes at either end in $O(1)$ time, so we use it.</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a120eabe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="20.2-Breadth-First-Search">20.2 Breadth-First Search<a class="anchor-link" href="#20.2-Breadth-First-Search">¶</a></h2><p>Given a source $s$, BFS discovers every vertex reachable from $s$,
-computes its distance (fewest edges) from $s$, and builds a
-breadth-first tree. It works on directed and undirected graphs.</p>
-<p>It discovers vertices in waves: all at distance 1, then 2, …
-A FIFO queue holds part of wave $k$ followed by part of wave $k+1$.</p>
+<h2 id="20.2-Breadth-First-Search">20.2 Breadth-First Search<a class="anchor-link" href="#20.2-Breadth-First-Search">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-017">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Recall the word ladder from MATH208: turn FOOL into SAGE one letter at a time, in as few steps as possible. Words are vertices, one-letter changes are edges, and we want a path with the <strong>fewest edges</strong>. <u>Breadth-first search</u> (BFS) finds such paths from a <u>source</u> $s$ to every vertex at once.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-018">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>It also builds a <u>breadth-first tree</u> whose paths realize those distances, on directed and undirected graphs alike.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-019">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Vertices are discovered in waves, at distance 1, then 2, and so on. One first-in, first-out queue keeps the waves in order: it holds some vertices at distance $k$, then some at distance $k+1$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=767ac3ca">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Colours-and-attributes">Colours and attributes<a class="anchor-link" href="#Colours-and-attributes">¶</a></h3><ul>
-<li><strong>white</strong>: not yet discovered (unreachable vertices stay white);</li>
-<li><strong>gray</strong>: discovered, on the frontier; the queue holds exactly
-the gray vertices;</li>
-<li><strong>black</strong>: every edge leaving it has been explored.</li>
-</ul>
-<p>$v.d$ is the distance computed by BFS and $v.\pi$ the predecessor
-(parent) in the breadth-first tree; NIL for $s$ and for undiscovered
-vertices.</p>
+<p>To track its progress BFS colors every vertex. All vertices start <u>white</u>, meaning undiscovered, and a vertex that $s$ cannot reach stays white to the end. A vertex turns <u>gray</u> when it is first discovered, and the gray vertices form the <u>frontier</u> of the search. The main loop keeps an invariant: at the start of each iteration, the queue holds exactly the gray vertices.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-020">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>A vertex turns <u>black</u> once its whole adjacency list has been examined. Each vertex $v$ also stores the distance $v.d$ and its <u>predecessor</u> $v.\pi$, its parent in the breadth-first tree, which stays <span style="font-variant:small-caps">nil</span> for $s$ and for undiscovered vertices.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e8be1729">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7803,77 +7908,73 @@ vertices.</p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=80a6e18a">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-021">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="How-BFS-works">How BFS works<a class="anchor-link" href="#How-BFS-works">¶</a></h3><ul>
-<li>Lines 1–4 paint every vertex but $s$ white, with $d=\infty$, $\pi=$ NIL.</li>
-<li>Lines 5–9 discover $s$ and put it in the queue.</li>
-<li>Lines 10–18 run while gray vertices remain. Invariant:
-<em>at the test in line 10, $Q$ consists of the set of gray vertices.</em></li>
-<li>Lines 14–17 discover a white neighbour $v$ of $u$:
-gray, $v.d=u.d+1$, $v.\pi=u$, enqueue.</li>
-</ul>
-<p>Neighbour order (line 12) may change the tree, never the distances
-(Exercise 20.2-5).</p>
+<p>Lines 1–4 make every vertex but $s$ white with $d=\infty$; lines 5–9 discover and enqueue $s$. Each pass of lines 10–18 dequeues $u$, discovers its white neighbors (lines 14–17) and blackens $u$.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4d5618da">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Figure-20.3:-BFS-from-s">Figure 20.3: BFS from s<a class="anchor-link" href="#Figure-20.3:-BFS-from-s">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d06_bfs.png" width="430"/>
-<p>Each vertex shows $v.d$; blue edges form the breadth-first tree.
-Adjacency lists are in alphabetical order.</p>
+<img alt="No description has been provided for this image" src="imgs/d06_bfs.png" width="430"/>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-023">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Figure 20.3: BFS from $s$, final $d$ in each vertex, tree edges blue. Dequeuing $s$ discovers $r,u,v$ at distance 1. Dequeuing $r$ adds $t,w$ at distance 2, and dequeuing $u$ adds $y$, since $t$ is gray.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9a56b7c9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Pseudocode-%E2%86%94-Python">Pseudocode ↔ Python<a class="anchor-link" href="#Pseudocode-%E2%86%94-Python">¶</a></h3><table>
-<thead>
-<tr>
-<th>CLRS</th>
-<th>Python</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>$u.color$, $u.d$, $u.\pi$</td>
-<td>dicts <code>color[u]</code>, <code>d[u]</code>, <code>pi[u]</code></td>
-</tr>
-<tr>
-<td>$\infty$, NIL</td>
-<td><code>float("inf")</code>, <code>None</code></td>
-</tr>
-<tr>
-<td>ENQUEUE, DEQUEUE</td>
-<td><code>Q.append</code>, <code>Q.popleft</code> on a <code>deque</code></td>
-</tr>
-<tr>
-<td>$G.Adj[u]$</td>
-<td><code>adj[u]</code></td>
-</tr>
-</tbody>
-</table>
-<p>Vertices are dict keys (letters here), so no index shift is needed.</p>
+<p>Our <code>bfs(adj, s)</code> follows the pseudocode line by line. The attributes become dictionaries keyed by vertex, <code>color</code>, <code>d</code> and <code>pi</code>, with <code>float("inf")</code> for $\infty$ and <code>None</code> for <span style="font-variant:small-caps">nil</span>. The three comprehensions initialize every vertex, $s$ included, and the next statement makes $s$ gray with <code>d[s] = 0</code>; together they do lines 1–7, since <code>pi[s]</code> is already <code>None</code>.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3b0f81c4">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-024">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The queue is a deque: <code>deque([s])</code> performs lines 8–9, <code>Q.popleft()</code> is <span style="font-variant:small-caps">Dequeue</span> and <code>Q.append(v)</code> is <span style="font-variant:small-caps">Enqueue</span>. Vertices are letters used as keys, so no index needs shifting, and <code>adj[u]</code> is $G.Adj[u]$.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-025">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The second cell builds Figure 20.3 from its 13 edges and asserts the distances of the figure.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3b0f81c4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7944,52 +8045,29 @@ pi s - r s s r w u w
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=692ea2ec">
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=80a6e18a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">bfs_trace</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>            <span class="c1"># print Q at each test of line 10</span>
-    <span class="n">d</span><span class="p">,</span> <span class="n">Q</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span> <span class="n">deque</span><span class="p">([</span><span class="n">s</span><span class="p">])</span>
-    <span class="k">while</span> <span class="n">Q</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">d</span><span class="p">[</span><span class="n">v</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">Q</span><span class="p">))</span>
-        <span class="n">u</span> <span class="o">=</span> <span class="n">Q</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
-        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">[</span><span class="n">u</span><span class="p">]:</span>
-            <span class="k">if</span> <span class="n">v</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">d</span><span class="p">:</span>        <span class="c1"># white = not yet in d</span>
-                <span class="n">d</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
-                <span class="n">Q</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
-
-<span class="n">bfs_trace</span><span class="p">(</span><span class="n">G3</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">)</span>
-</pre></div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The $d$ row reproduces Figure 20.3: $s$ has 0, the vertices $r$, $u$ and $v$ have 1, then $t$, $w$ and $y$ have 2, and $x$ and $z$ have 3. The <code>pi</code> row encodes the breadth-first tree. For instance, $z$ was discovered from $w$, $w$ from $r$ and $r$ from $s$, so the tree path to $z$ is $s,r,w,z$, a path with 3 edges.</p>
 </div>
 </div>
 </div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-027">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>s:0
-r:1 u:1 v:1
-u:1 v:1 t:2 w:2
-v:1 t:2 w:2 y:2
-t:2 w:2 y:2
-w:2 y:2
-y:2 x:3 z:3
-x:3 z:3
-z:3
-</pre>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The animation replays this run step by step with the colors, the $d$ values and the queue. Its menu also offers the directed graph of Figure 20.2(a) from source 3, and random graphs.</p>
 </div>
 </div>
 </div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=74d6e85d">
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=74d6e85d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9084,103 +9162,166 @@ z:3
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Analysis-(aggregate)">Analysis (aggregate)<a class="anchor-link" href="#Analysis-(aggregate)">¶</a></h3><ul>
-<li>After initialization no vertex is whitened again, so line 13
-lets each vertex be enqueued, and dequeued, at most once:
-queue operations cost $O(V)$ in total.</li>
-<li>Each adjacency list is scanned only when its vertex is dequeued,
-so at most once: $\sum_u |Adj[u]|=\Theta(E)$.</li>
-<li>Initialization is $O(V)$.</li>
-</ul>
-<p>Total $O(V+E)$: linear in the size of the adjacency-list representation.</p>
+<h3 id="Running-time">Running time<a class="anchor-link" href="#Running-time">¶</a></h3><p>How long does BFS take? <u>Aggregate analysis</u> adds up each kind of work over the whole run instead of bounding one iteration. No vertex is ever whitened again, so the test in line 13 lets each vertex be enqueued, and dequeued, at most once. Queue operations take $O(1)$ time each, $O(V)$ in total.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-029">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>A vertex's list is scanned only when the vertex is dequeued, so each list is scanned at most once, and the lists have total length $\Theta(E)$. With $O(V)$ for initialization, BFS takes $O(V+E)$ time, linear in the total size of the adjacency lists.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=52a5cafe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Shortest-path-distance">Shortest-path distance<a class="anchor-link" href="#Shortest-path-distance">¶</a></h3><p>$\delta(s,v)$ is the minimum number of edges in any path from $s$ to $v$,
-or $\infty$ if there is no path. A path of length $\delta(s,v)$ is a
-<em>shortest path</em>. Goal: BFS ends with $v.d=\delta(s,v)$ for all $v$.</p>
-<p><strong>Lemma 20.1</strong> Let $G=(V,E)$ be a directed or undirected graph, and
-let $s\in V$ be an arbitrary vertex. Then, for any edge $(u,v)\in E$,
-$$\delta(s,v)\le\delta(s,u)+1.$$</p>
-<p><em>Proof.</em> If $u$ is reachable, a shortest path to $u$ followed by
-$(u,v)$ reaches $v$. Otherwise $\delta(s,u)=\infty$.</p>
+<h3 id="Correctness">Correctness<a class="anchor-link" href="#Correctness">¶</a></h3><p>Why are the computed distances right? The <u>shortest-path distance</u> $\delta(s,v)$ is the fewest edges on any path from $s$ to $v$, or $\infty$ if there is none, and a path with $\delta(s,v)$ edges is a <u>shortest path</u>. BFS should end with $v.d=\delta(s,v)$.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-031">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Lemma 20.1.</strong> Every edge $(u,v)$ of a directed or undirected graph satisfies $\delta(s,v)\le\delta(s,u)+1$: a shortest path to $u$ plus the edge $(u,v)$ reaches $v$, and if $u$ is unreachable the right side is $\infty$.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-032">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Lemma 20.2</strong> gives one half: always $v.d\ge\delta(s,v)$, because every finite value assigned to $v.d$ counts the edges of an actual path from $s$ to $v$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6b151a66">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Lemmas-20.2,-20.3-and-Corollary-20.4-(sketch)">Lemmas 20.2, 20.3 and Corollary 20.4 (sketch)<a class="anchor-link" href="#Lemmas-20.2,-20.3-and-Corollary-20.4-(sketch)">¶</a></h3><ul>
-<li><strong>Lemma 20.2</strong> $v.d\ge\delta(s,v)$ at all times: each finite $v.d$
-counts the edges of some path (induction on ENQUEUE operations).</li>
-<li><strong>Lemma 20.3</strong> If $Q=\langle v_1,\ldots,v_r\rangle$ (head $v_1$), then
-$v_r.d\le v_1.d+1$ and $v_i.d\le v_{i+1}.d$ for $i=1,\ldots,r-1$.</li>
-<li><strong>Corollary 20.4</strong> If $v_i$ is enqueued before $v_j$, then
-$v_i.d\le v_j.d$ at the time $v_j$ is enqueued.</li>
-</ul>
-<p>These say the queue processes vertices in nondecreasing order of $d$.</p>
+<p>The other half needs to know how the queue behaves. <strong>Lemma 20.3</strong> says that if $Q=\langle v_1,\dots,v_r\rangle$ with head $v_1$, then $v_r.d\le v_1.d+1$ and $v_i.d\le v_{i+1}.d$ for $i=1,\dots,r-1$. The $d$ values never decrease along the queue and span at most two consecutive integers, and so (<strong>Corollary 20.4</strong>) vertices are enqueued in nondecreasing order of $d$.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2ddca1a6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Theorem-20.5-(Correctness-of-breadth-first-search)">Theorem 20.5 (Correctness of breadth-first search)<a class="anchor-link" href="#Theorem-20.5-(Correctness-of-breadth-first-search)">¶</a></h3><p>Let $G=(V,E)$ be a directed or undirected graph, and suppose that
-BFS is run on $G$ from a given source vertex $s\in V$. Then, during its
-execution, BFS discovers every vertex $v\in V$ that is reachable from
-the source $s$, and upon termination, $v.d=\delta(s,v)$ for all $v\in V$.
-Moreover, for any vertex $v\ne s$ that is reachable from $s$, one of the
-shortest paths from $s$ to $v$ is a shortest path from $s$ to $v.\pi$
-followed by the edge $(v.\pi,v)$.</p>
+<p><strong>Theorem 20.5 (Correctness of breadth-first search).</strong> On a directed or undirected graph, <span style="font-variant:small-caps">BFS</span> from $s$ discovers every vertex reachable from $s$ and ends with $v.d=\delta(s,v)$ for all $v\in V$. Moreover, for each reachable $v\ne s$, a shortest path to $v.\pi$ followed by the edge $(v.\pi,v)$ is a shortest path to $v$.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-036">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Here is the proof idea. Suppose some vertex ends wrong, and take such a $v$ with the smallest $\delta(s,v)$; by Lemma 20.2, $v.d&gt;\delta(s,v)$. The vertex $u$ before $v$ on a shortest path is closer to $s$, hence correct, $u.d=\delta(s,v)-1$, and so $v.d&gt;u.d+1$.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-037">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>When $u$ is dequeued, a white $v$ gets $v.d=u.d+1$ in line 15. A black $v$ was enqueued before $u$, so $v.d\le u.d$ by Corollary 20.4. A gray $v$ was discovered from some $w$ dequeued before $u$, so $v.d=w.d+1\le u.d+1$.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-038">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Each case contradicts $v.d&gt;u.d+1$. The last claim of the theorem holds because line 15 sets $v.d=v.\pi.d+1$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b9e15ab8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Breadth-first-trees">Breadth-first trees<a class="anchor-link" href="#Breadth-first-trees">¶</a></h3><p>The predecessor subgraph $G_\pi=(V_\pi,E_\pi)$:
-$$V_\pi=\{v\in V: v.\pi\ne\text{NIL}\}\cup\{s\},\qquad(20.2)$$
-$$E_\pi=\{(v.\pi,v): v\in V_\pi-\{s\}\}.\qquad(20.3)$$
-It is a breadth-first tree if $V_\pi$ is the set of vertices reachable
-from $s$ and each tree path from $s$ is a shortest path in $G$.</p>
-<p><strong>Lemma 20.6</strong> When applied to a directed or undirected graph
-$G=(V,E)$, procedure BFS constructs $\pi$ so that the predecessor
-subgraph $G_\pi=(V_\pi,E_\pi)$ is a breadth-first tree.</p>
+<h3 id="Breadth-first-trees">Breadth-first trees<a class="anchor-link" href="#Breadth-first-trees">¶</a></h3><p>The $\pi$ attributes define the <u>predecessor subgraph</u> $G_\pi=(V_\pi,E_\pi)$, as in equations (20.2) and (20.3):</p>
+<p style="text-align:center">$V_\pi=\{v\in V: v.\pi\ne\text{NIL}\}\cup\{s\},\qquad E_\pi=\{(v.\pi,v): v\in V_\pi-\{s\}\}.$</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-041">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>$G_\pi$ is a breadth-first tree if $V_\pi$ consists of the vertices reachable from $s$ and, for each of them, the unique simple path from $s$ in $G_\pi$ is a shortest path in $G$. Its edges are <u>tree edges</u>.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-042">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Lemma 20.6.</strong> <span style="font-variant:small-caps">BFS</span> sets $\pi$ so that $G_\pi$ is a breadth-first tree. It is a tree because it is connected and has $|V_\pi|-1$ edges.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a5066602">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Printing-a-shortest-path">Printing a shortest path<a class="anchor-link" href="#Printing-a-shortest-path">¶</a></h3><p>Time linear in the number of vertices on the path: each recursive call is one vertex shorter.</p>
 <div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.92em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Print-Path</span>(G, s, v)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span><b>if</b> v == s</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">2</span>    print s</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">3</span><b>elseif</b> v.π == <span style="font-variant:small-caps">nil</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">4</span>    print “no path from” s “to” v “exists”</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">5</span><b>else</b> <span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Print-Path</span>(G, s, v.π)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">6</span>    print v</div></div>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7f86f58a">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-044">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><span style="font-variant:small-caps">Print-Path</span> prints the path to $v.\pi$ recursively, then $v$; line 4 reports a missing path. Each call is one vertex closer to $s$, so the time is linear in the path length. Our <code>print_path</code> is a direct copy.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7f86f58a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9220,7 +9361,29 @@ no path from s to q exists
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e89267e4">
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-046">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The first call prints <code>s r w z</code>, the tree path we read off the <code>pi</code> row. In the second run the isolated vertex <code>q</code> is never discovered, so <code>pi["q"]</code> stays <code>None</code> and line 4 reports that no path exists. A breadth-first tree thus stores a shortest path to every reachable vertex using one pointer per vertex.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-047">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The quiz asks what can change when BFS runs twice with the adjacency lists in different orders. Think about the tree and the distances separately.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e89267e4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9470,9 +9633,9 @@ no path from s to q exists
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="73f7f8da-13a4-45da-b656-c4290d674b5a" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="dca78cb2-ef75-4708-99d5-a18ca6a08ea3" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('73f7f8da-13a4-45da-b656-c4290d674b5a');
+var element = document.getElementById('dca78cb2-ef75-4708-99d5-a18ca6a08ea3');
 var questionsYQycUltVCHVk=[{"question": "Suppose BFS(G, s) runs twice on the same unweighted graph $G$, differing only in the ordering of vertices inside each adjacency list $G.\\text{Adj}[u]$. What can change?", "type": "multiple_choice", "answers": [{"answer": "Neither $v.d$ nor $v.\\pi$ changes, because breadth-first search always produces a unique tree.", "correct": false, "feedback": "When multiple shortest paths reach $v$ from $s$, the neighbor dequeued first becomes $v.\\pi$, so the breadth-first tree is not unique."}, {"answer": "The predecessor tree ($v.\\pi$) may change, but every shortest-path distance $v.d = \\delta(s, v)$ remains identical.", "correct": true, "feedback": "By CLRS Theorem 20.5, BFS always computes the exact unweighted shortest-path distance $v.d = \\delta(s, v)$, though tie-breaking can alter $v.\\pi$."}, {"answer": "Both $v.d$ and $v.\\pi$ may change, because discovering a neighbor later can increase $v.d$.", "correct": false, "feedback": "Queue monotonicity (CLRS Lemma 20.3) guarantees vertices are discovered in nondecreasing order of distance, so $v.d$ is invariant to list order."}, {"answer": "Only on directed graphs can $v.\\pi$ change; on undirected graphs the breadth-first tree is unique.", "correct": false, "feedback": "Even in an undirected $4$-cycle, the vertex opposite $s$ has two shortest paths and gets a different parent depending on neighbor order."}]}];
 
 if (typeof Question === 'undefined') {
@@ -10559,108 +10722,133 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="20.3-Depth-First-Search">20.3 Depth-First Search<a class="anchor-link" href="#20.3-Depth-First-Search">¶</a></h2><p>Search "deeper" whenever possible: explore edges out of the most
-recently discovered vertex that still has unexplored edges, then
-backtrack. If undiscovered vertices remain, start again from one
-of them. The predecessor subgraph is a <em>depth-first forest</em>:
-$$E_\pi=\{(v.\pi,v): v\in V \text{ and } v.\pi\ne\text{NIL}\}.$$
-Its edges are tree edges.</p>
+<h2 id="20.3-Depth-First-Search">20.3 Depth-First Search<a class="anchor-link" href="#20.3-Depth-First-Search">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-048">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The knight's tour in MATH208 went as deep as possible and backed up only when stuck. <u>Depth-first search</u> (DFS) applies the same strategy to any graph. It keeps pushing forward from the newest vertex that still has an untried edge, and once all edges of a vertex $v$ are tried, it <u>backtracks</u> to $v$'s parent and continues there.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-049">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>When nothing more is reachable from the first source, DFS restarts from any undiscovered vertex, until all vertices are discovered. So its predecessor subgraph is a <u>depth-first forest</u> of <u>depth-first trees</u>, with edge set $E_\pi=\{(v.\pi,v): v\in V,\ v.\pi\ne\text{NIL}\}$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=940b9a17">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Timestamps">Timestamps<a class="anchor-link" href="#Timestamps">¶</a></h3><p>Each vertex gets two timestamps from a global clock <em>time</em>:</p>
-<ul>
-<li>$v.d$: discovery time (the vertex is grayed);</li>
-<li>$v.f$: finish time (its adjacency list is done; blackened).</li>
-</ul>
-<p>They are integers between 1 and $2|V|$, and for every vertex $u$
-$$u.d&lt;u.f.\qquad(20.4)$$
-$u$ is white before $u.d$, gray between $u.d$ and $u.f$, black after.</p>
+<p>DFS also <u>timestamps</u> every vertex using a global clock <em>time</em>. The <u>discovery time</u> $u.d$ records when $u$ is first found and grayed, and the <u>finish time</u> $u.f$ records when its adjacency list has been fully examined and $u$ is blackened. MATH208 called them the discovery and closing times.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-051">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>There is one discovery event and one finishing event per vertex, so the timestamps are the integers $1,\dots,2|V|$, each used once, and every vertex satisfies $u.d&lt;u.f$, inequality (20.4). Vertex $u$ is white before $u.d$, gray from $u.d$ to $u.f$, and black afterward.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b4b91fdd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="DFS">DFS<a class="anchor-link" href="#DFS">¶</a></h3><p>Each call DFS-VISIT(G, u) in line 7 makes u the root of a new depth-first tree.</p>
 <div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.92em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">DFS</span>(G)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span><b>for</b> each vertex u ∈ G.V</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">2</span>    u.color = <span style="font-variant:small-caps">white</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">3</span>    u.π = <span style="font-variant:small-caps">nil</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">4</span>time = 0</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">5</span><b>for</b> each vertex u ∈ G.V</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">6</span>    <b>if</b> u.color == <span style="font-variant:small-caps">white</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">7</span>        <span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">DFS-Visit</span>(G, u)</div></div>
+<div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.86em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">DFS-Visit</span>(G, u)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span>time = time + 1 <span style="color:#8a8578;font-style:italic">// white vertex u has just been discovered</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">2</span>u.d = time</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">3</span>u.color = <span style="font-variant:small-caps">gray</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">4</span><b>for</b> each vertex v in G.Adj[u] <span style="color:#8a8578;font-style:italic">// explore each edge (u, v)</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">5</span>    <b>if</b> v.color == <span style="font-variant:small-caps">white</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">6</span>        v.π = u</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">7</span>        <span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">DFS-Visit</span>(G, v)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">8</span>time = time + 1</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">9</span>u.f = time</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">10</span>u.color = <span style="font-variant:small-caps">black</span> <span style="color:#8a8578;font-style:italic">// blacken u; it is finished</span></div></div>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=da193b0c">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-052">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="DFS-VISIT">DFS-VISIT<a class="anchor-link" href="#DFS-VISIT">¶</a></h3><div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.86em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">DFS-Visit</span>(G, u)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span>time = time + 1 <span style="color:#8a8578;font-style:italic">// white vertex u has just been discovered</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">2</span>u.d = time</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">3</span>u.color = <span style="font-variant:small-caps">gray</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">4</span><b>for</b> each vertex v in G.Adj[u] <span style="color:#8a8578;font-style:italic">// explore each edge (u, v)</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">5</span>    <b>if</b> v.color == <span style="font-variant:small-caps">white</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">6</span>        v.π = u</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">7</span>        <span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">DFS-Visit</span>(G, v)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">8</span>time = time + 1</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">9</span>u.f = time</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">10</span>u.color = <span style="font-variant:small-caps">black</span> <span style="color:#8a8578;font-style:italic">// blacken u; it is finished</span></div></div>
+<p><span style="font-variant:small-caps">DFS</span> initializes (lines 1–4) and starts a tree at each white vertex (5–7). <span style="font-variant:small-caps">DFS-Visit</span> discovers $u$ (lines 1–3), explores each edge, recursing into white vertices (4–7), and finishes $u$ (8–10).</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ce37b4b5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Figure-20.4:-DFS-on-the-graph-of-Figure-20.2">Figure 20.4: DFS on the graph of Figure 20.2<a class="anchor-link" href="#Figure-20.4:-DFS-on-the-graph-of-Figure-20.2">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d06_dfs.png" width="560"/>
-<p>Vertices 1–6 are renamed u–z. Each vertex shows $d/f$;
-labels T, B, F, C mark tree, back, forward and cross edges.</p>
+<img alt="No description has been provided for this image" src="imgs/d06_dfs.png" width="560"/>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=03425810">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-054">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Pseudocode-%E2%86%94-Python">Pseudocode ↔ Python<a class="anchor-link" href="#Pseudocode-%E2%86%94-Python">¶</a></h3><table>
-<thead>
-<tr>
-<th>CLRS</th>
-<th>Python</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>global <em>time</em></td>
-<td><code>nonlocal time</code> inside a nested <code>visit</code></td>
-</tr>
-<tr>
-<td>$u.d$, $u.f$, $u.color$, $u.\pi$</td>
-<td>dicts <code>d</code>, <code>f</code>, <code>color</code>, <code>pi</code></td>
-</tr>
-<tr>
-<td>DFS-VISIT$(G,u)$</td>
-<td><code>visit(u)</code> (recursive)</td>
-</tr>
-<tr>
-<td>main loop order of $G.V$</td>
-<td>optional argument <code>order</code></td>
-</tr>
-</tbody>
-</table>
-<p>The result depends on the order of line 5 of DFS and of line 4 of
-DFS-VISIT; the figures fix both.</p>
+<p>Figure 20.4 runs DFS on the graph of Figure 20.2, with vertices 1–6 renamed $u$ to $z$. Each vertex shows $d/f$; edge labels T, B, F, C are the types defined later in this section.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=47e705c2">
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-055">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The search discovers $u$ at time 1, $v$ at 2, $y$ at 3 and $x$ at 4. The only edge out of $x$ leads to the gray $v$, so $x$ finishes at 5, then $y$ at 6 and $v$ at 7. Back at $u$, the edge to $x$ finds $x$ black, and $u$ finishes at 8.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-056">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>A second tree starts at $w$ at time 9. Its edge to $y$ finds $y$ black, $z$ is found at 10, and $z$ and $w$ finish at 11 and 12.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-057">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The next two cells replay this run, assert the twelve timestamps, and print "(u" at each discovery and "u)" at each finish.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=47e705c2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10739,7 +10927,29 @@ z 10/11 pi = w
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c970ce17">
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-059">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The timestamps agree with Figure 20.4, and the predecessors describe two trees, $u\to v\to y\to x$ and $w\to z$. The event string reads <code>(u (v (y (x x) y) v) u) (w (z z) w)</code>: the parentheses are properly nested, like a well-formed expression. This is no accident, as the parenthesis theorem below explains.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-060">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The animation replays <span style="font-variant:small-caps">DFS-Visit</span> on Figure 20.4 with the recursion stack shown, classifying each edge as it is explored. Figure 20.5(a) and random directed graphs are also available.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c970ce17">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11834,101 +12044,122 @@ z 10/11 pi = w
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Running-time">Running time<a class="anchor-link" href="#Running-time">¶</a></h3><ul>
-<li>Lines 1–3 and 5–7 of DFS take $\Theta(V)$, excluding the calls.</li>
-<li>DFS-VISIT is called exactly once per vertex: it is called only
-on white vertices and immediately paints them gray.</li>
-<li>The loop of lines 4–7 of DFS-VISIT runs $|Adj[v]|$ times, and
-$\sum_{v\in V}|Adj[v]|=\Theta(E)$.</li>
-</ul>
-<p>DFS runs in $\Theta(V+E)$ time.</p>
+<h3 id="Running-time">Running time<a class="anchor-link" href="#Running-time">¶</a></h3><p>The loops in lines 1–3 and 5–7 of <span style="font-variant:small-caps">DFS</span> take $\Theta(V)$ time, not counting the calls to <span style="font-variant:small-caps">DFS-Visit</span>. Aggregate analysis handles the calls: <span style="font-variant:small-caps">DFS-Visit</span> is called exactly once per vertex, because it is called only on a white vertex and its first action is to gray that vertex.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-061">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>During the call for $v$, the loop of lines 4–7 runs $|Adj[v]|$ times, and $\sum_{v\in V}|Adj[v]|=\Theta(E)$. Hence DFS runs in $\Theta(V+E)$ time. Unlike BFS from one source, DFS visits every vertex and scans every list, which is why the bound is $\Theta$ and not just $O$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ee7f7cb3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Parenthesis-structure">Parenthesis structure<a class="anchor-link" href="#Parenthesis-structure">¶</a></h3><p>Print "$(u$" when $u$ is discovered and "$u)$" when it finishes:
-the parentheses nest properly. For Figure 20.4:</p>
-<p>$(u\ (v\ (y\ (x\ \ x)\ y)\ v)\ u)\quad(w\ (z\ \ z)\ w)$</p>
-<p><strong>Theorem 20.7 (Parenthesis theorem)</strong> In any depth-first search of a
-(directed or undirected) graph $G=(V,E)$, for any two vertices $u$ and
-$v$, exactly one of the following three conditions holds:</p>
+<h3 id="Properties-of-depth-first-search">Properties of depth-first search<a class="anchor-link" href="#Properties-of-depth-first-search">¶</a></h3><p>The forest mirrors the recursion: $v.\pi=u$ exactly when <span style="font-variant:small-caps">DFS-Visit</span>$(G,v)$ is called while the list of $u$ is scanned, and $v$ is a descendant of $u$ exactly when $v$ is discovered while $u$ is gray. The timestamps record this as a <u>parenthesis structure</u>.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cd3650ed">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Theorem-20.7-(continued)">Theorem 20.7 (continued)<a class="anchor-link" href="#Theorem-20.7-(continued)">¶</a></h3><ul>
-<li>the intervals $[u.d,u.f]$ and $[v.d,v.f]$ are entirely disjoint, and
-neither $u$ nor $v$ is a descendant of the other in the depth-first
-forest,</li>
-<li>the interval $[u.d,u.f]$ is contained entirely within the interval
-$[v.d,v.f]$, and $u$ is a descendant of $v$ in a depth-first tree, or</li>
-<li>the interval $[v.d,v.f]$ is contained entirely within the interval
-$[u.d,u.f]$, and $v$ is a descendant of $u$ in a depth-first tree.</li>
-</ul>
+<p><strong>Theorem 20.7 (Parenthesis theorem).</strong> In any DFS of a directed or undirected graph, any two vertices $u$ and $v$ satisfy exactly one of three conditions. The intervals $[u.d,u.f]$ and $[v.d,v.f]$ are disjoint and neither vertex descends from the other; or $[u.d,u.f]$ lies inside $[v.d,v.f]$ and $u$ descends from $v$; or the same holds with $u$ and $v$ exchanged.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=386b9a06">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Figure-20.5:-intervals-of-another-DFS">Figure 20.5: intervals of another DFS<a class="anchor-link" href="#Figure-20.5:-intervals-of-another-DFS">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d06_fig205.png" width="560"/>
+<img alt="No description has been provided for this image" src="imgs/d06_fig205.png" width="560"/>
 <img alt="No description has been provided for this image" src="imgs/d06_paren.png" width="480"/>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-062">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Figure 20.5(a) is another DFS, with roots $s$ and $t$; part (b) draws each interval $[v.d,v.f]$ as a bar. Two bars either do not overlap at all or one contains the other.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6c0a6679">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Corollary-20.8-and-Theorem-20.9">Corollary 20.8 and Theorem 20.9<a class="anchor-link" href="#Corollary-20.8-and-Theorem-20.9">¶</a></h3><p><strong>Corollary 20.8 (Nesting of descendants' intervals)</strong> Vertex $v$ is
-a proper descendant of vertex $u$ in the depth-first forest for a
-(directed or undirected) graph $G$ if and only if $u.d&lt;v.d&lt;v.f&lt;u.f$.</p>
-<p><strong>Theorem 20.9 (White-path theorem)</strong> In a depth-first forest of a
-(directed or undirected) graph $G=(V,E)$, vertex $v$ is a descendant
-of vertex $u$ if and only if at the time $u.d$ that the search
-discovers $u$, there is a path from $u$ to $v$ consisting entirely of
-white vertices.</p>
+<p>Read Figure 20.5(b) from the top. The bar of $s$, from 1 to 10, contains the bar of $z$, from 2 to 9, which contains the bars of $y$, from 3 to 6, and $w$, from 7 to 8; the bar of $x$ lies inside that of $y$. The bars of $y$ and $w$ are disjoint, and indeed neither vertex is an ancestor of the other: they are siblings under $z$.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-063">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Corollary 20.8 (Nesting of descendants' intervals).</strong> Vertex $v$ is a proper descendant of $u$ if and only if $u.d&lt;v.d&lt;v.f&lt;u.f$. So the timestamps answer any ancestry question in constant time.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5a113908">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="White-path-theorem:-proof-idea">White-path theorem: proof idea<a class="anchor-link" href="#White-path-theorem:-proof-idea">¶</a></h3><p>$\Rightarrow$: every proper descendant $v$ has $u.d&lt;v.d$
-(Corollary 20.8), so the tree path from $u$ to $v$ is white at $u.d$.</p>
-<p>$\Leftarrow$: let $v$ be the vertex on the white path closest to $u$
-that does not become a descendant, and $w$ its predecessor on the path
-($w$ is a descendant). $v$ is discovered after $u$ and before $w$
-finishes: $u.d&lt;v.d&lt;w.f\le u.f$.
-By Theorem 20.7, $[v.d,v.f]\subset[u.d,u.f]$, so $v$ is a descendant
-after all.</p>
+<p><strong>Theorem 20.9 (White-path theorem).</strong> In any depth-first forest of a graph, directed or not, $v$ is a descendant of $u$ if and only if, at the time $u.d$ when $u$ is discovered, some path from $u$ to $v$ consists only of white vertices.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e84ee7cc">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-065">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Descendants are discovered after $u$, which gives one direction. Conversely, let $v$ be the vertex nearest $u$ on the white path that does not become a descendant. Its predecessor $w$ on the path does, so $v$ is discovered before $w$ finishes, inside $u$'s interval, and Corollary 20.8 makes $v$ a descendant after all.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-066">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The quiz refutes a tempting false variant of this theorem.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e84ee7cc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -12178,9 +12409,9 @@ after all.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="a4dac45b-4f9a-4d29-a3cb-36980ff46c3d" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="498db7a1-6ae8-4fad-80b3-99bd68f838e7" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('a4dac45b-4f9a-4d29-a3cb-36980ff46c3d');
+var element = document.getElementById('498db7a1-6ae8-4fad-80b3-99bd68f838e7');
 var questionsDRIBUEctybNy=[{"question": "A student claims: 'In DFS, if $u.d < v.d$ and $v$ is reachable from $u$, then $v$ is a descendant of $u$.' Which counterexample refutes this (CLRS Theorem 20.9)?", "type": "multiple_choice", "answers": [{"answer": "Edges $(x,u), (u,x), (x,v)$ starting at $x$ then $u$: $u.d < v.d$, yet $x$ on $u \\to x \\to v$ is GRAY at $u.d$.", "correct": true, "feedback": "This gives $x:[1, 6], u:[2, 3], v:[4, 5]$, so $u.d < v.d$ and $v$ is reachable from $u$, yet no all-white path exists at $u.d$ (White-path Theorem 20.9)."}, {"answer": "Edges $(u, v)$ and $(v, u)$ starting at $u$: $u.d < v.d$ and $(v, u)$ is a back edge.", "correct": false, "feedback": "Starting at $u$ discovers $v$ from $u$, giving $u:[1, 4], v:[2, 3]$, so $v$ actually is a descendant of $u$."}, {"answer": "Edge $(v, u)$ starting at $v$: $u$ becomes a descendant of $v$.", "correct": false, "feedback": "Here $v.d < u.d$ rather than $u.d < v.d$, and $v$ is not reachable from $u$, so the premise of the claim is not even met."}, {"answer": "Edges $(u, w)$ and $(w, v)$ starting at $u$: $w$ lies between $u$ and $v$.", "correct": false, "feedback": "At time $u.d$, both $w$ and $v$ are WHITE, so by Theorem 20.9 $v$ becomes a descendant of $u$."}]}];
 
 if (typeof Question === 'undefined') {
@@ -13267,38 +13498,55 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Classification-of-edges">Classification of edges<a class="anchor-link" href="#Classification-of-edges">¶</a></h3><ol>
-<li><strong>Tree edges</strong>: edges of the depth-first forest; $(u,v)$ is one if
-$v$ was first discovered by exploring $(u,v)$.</li>
-<li><strong>Back edges</strong>: $(u,v)$ connecting $u$ to an ancestor $v$
-(self-loops count as back edges).</li>
-<li><strong>Forward edges</strong>: nontree edges $(u,v)$ connecting $u$ to a proper
-descendant $v$.</li>
-<li><strong>Cross edges</strong>: all other edges, within one tree or between trees.</li>
-</ol>
+<h3 id="Classification-of-edges">Classification of edges<a class="anchor-link" href="#Classification-of-edges">¶</a></h3><p>DFS sorts the edges into four types. <u>Tree edges</u> form the depth-first forest: $(u,v)$ is one if $v$ was first discovered by exploring $(u,v)$. <u>Back edges</u> lead from $u$ to an ancestor $v$, self-loops included, and <u>forward edges</u> are nontree edges from $u$ to a proper descendant.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-068">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><u>Cross edges</u> are all other edges. They join two vertices of one tree when neither is an ancestor of the other, or vertices of two different trees. In Figure 20.5, $(x,z)$ is a back edge, $(s,w)$ is forward, $(w,x)$ is a cross edge inside the first tree, and $(v,s)$ crosses between the trees.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20447a27">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="The-colour-of-v-decides">The colour of v decides<a class="anchor-link" href="#The-colour-of-v-decides">¶</a></h3><p>When edge $(u,v)$ is first explored:</p>
-<ul>
-<li>$v$ <strong>white</strong>: tree edge;</li>
-<li>$v$ <strong>gray</strong>: back edge. The gray vertices form the chain of
-active DFS-VISIT calls, so $v$ is an ancestor of $u$;</li>
-<li>$v$ <strong>black</strong>: forward edge if $u.d&lt;v.d$, cross edge if $u.d&gt;v.d$
-(Exercise 20.3-5).</li>
-</ul>
-<p>Figure 20.5: $(x,z)$ back, $(s,w)$ forward, $(w,x)$ cross.</p>
+<p>DFS classifies an edge $(u,v)$ when it first explores it, by the color of $v$. White means a tree edge. Gray means a back edge, since the gray vertices are the active calls of <span style="font-variant:small-caps">DFS-Visit</span>, a chain of ancestors of $u$.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d951141b">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-069">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Black means a forward edge if $u.d&lt;v.d$, because $v$ was then discovered and finished during the call for $u$, and a cross edge if $u.d&gt;v.d$ (Exercise 20.3-5).</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-070">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Our <code>classify</code> reads colors off two dictionaries: white if not in <code>d</code>, gray if in <code>d</code> but not <code>f</code>, black otherwise. The second cell checks every label of Figure 20.5(a).</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d951141b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -13375,7 +13623,29 @@ C ['uv', 'vs', 'vw', 'wx']
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e2b53eaa">
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-073">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The output lists the 13 edges of Figure 20.5(a) by type: six tree edges, two back edges $(u,t)$ and $(x,z)$, one forward edge $(s,w)$ and four cross edges. Every cross edge runs from a later-discovered vertex to an earlier one, for example $(v,s)$ from time 12 to time 1, as the classification rule predicts.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-074">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The quiz gives the intervals of four vertices and asks for the type of one edge. Use the color of its endpoint when it is explored, or the interval test.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e2b53eaa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -13625,9 +13895,9 @@ C ['uv', 'vs', 'vw', 'wx']
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="ec1322f7-6c20-490f-99b5-4ade3e1f601e" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="849f766e-25a3-4c5c-b023-616f1ea318f4" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('ec1322f7-6c20-490f-99b5-4ade3e1f601e');
+var element = document.getElementById('849f766e-25a3-4c5c-b023-616f1ea318f4');
 var questionsTYHKvmIhQqqY=[{"question": "During DFS of a directed graph, vertices receive $[d, f]$ intervals $a:[1, 8]$, $b:[2, 5]$, $c:[3, 4]$, and $d:[6, 7]$. If edge $(d, b)$ exists, what type of edge is it?", "type": "multiple_choice", "answers": [{"answer": "Tree edge, because $b$ and $d$ are both descendants of $a$ in the same DFS tree.", "correct": false, "feedback": "Being in the same tree does not make $(d, b)$ a tree edge; $b$ was already discovered and finished before $d$ was discovered."}, {"answer": "Back edge, because $b.d < d.d$ means $b$ was discovered earlier than $d$.", "correct": false, "feedback": "For $(d, b)$ to be a back edge, $b$ must be an ancestor of $d$ (GRAY at $d.d$), requiring $b.d < d.d < d.f < b.f$, which fails since $b.f = 5 < 6$."}, {"answer": "Forward edge, because $b$ is already BLACK when $d$ explores $(d, b)$.", "correct": false, "feedback": "A BLACK target $b$ indicates a forward edge only when $d.d < b.d$; here $d.d = 6 > 2 = b.d$ and intervals $[2, 5], [6, 7]$ are disjoint."}, {"answer": "Cross edge, because $[2, 5]$ and $[6, 7]$ are disjoint and $b$ is BLACK with $d.d > b.d$.", "correct": true, "feedback": "By CLRS Theorem 20.7, disjoint intervals mean neither vertex is an ancestor of the other, so $(d, b)$ is a cross edge within $a$'s DFS tree."}]}];
 
 if (typeof Question === 'undefined') {
@@ -14714,51 +14984,22 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Theorem-20.10">Theorem 20.10<a class="anchor-link" href="#Theorem-20.10">¶</a></h3><p>In a depth-first search of an undirected graph $G$, every edge of $G$
-is either a tree edge or a back edge.</p>
-<p><em>Proof.</em> Let $u.d&lt;v.d$. While $u$ is gray the search discovers and
-finishes $v$, since $v\in Adj[u]$. If $(u,v)$ is first explored from
-$u$, then $v$ is still white: a tree edge. If it is first explored
-from $v$, $u$ is gray, an ancestor of $v$: a back edge.</p>
-<p>An undirected edge is classified by its <strong>first</strong> exploration.</p>
+<p><strong>Theorem 20.10.</strong> In a DFS of an undirected graph, every edge is a tree edge or a back edge. Take an edge $\{u,v\}$ with $u.d&lt;v.d$; since $v$ is in the list of $u$, $v$ is discovered and finished while $u$ is gray. Explored first from $u$, it finds $v$ white, since a discovered $v$ would already have scanned the edge, so it is a tree edge; explored first from $v$, it finds the gray ancestor $u$.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4e787443">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-076">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Theorem 20.10 on the undirected graph of Figure 20.3</span>
-<span class="n">first</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="k">for</span> <span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">),</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">classify</span><span class="p">(</span><span class="n">G3</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>     <span class="c1"># in exploration order</span>
-    <span class="n">first</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="nb">frozenset</span><span class="p">((</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)),</span> <span class="n">k</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">first</span><span class="p">),</span> <span class="s2">"edges:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">first</span><span class="o">.</span><span class="n">values</span><span class="p">())))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"tree edges:"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">first</span><span class="o">.</span><span class="n">values</span><span class="p">())</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"T"</span><span class="p">),</span>
-      <span class="s2">"= |V| - 1 ="</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">G3</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
-</pre></div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Next, a deliberate error: the cell below runs our recursive <code>dfs</code> on a path of 9000 vertices, three times Python's recursion limit here, and the recursion fails.</p>
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>13 edges: ['B', 'T']
-tree edges: 8 = |V| - 1 = 8
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_raises-exception" id="cell-id=c0b3e325">
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_raises-exception" id="cell-id=c0b3e325">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -14800,68 +15041,6 @@ tree edges: 8 = |V| - 1 = 8
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=920297fd">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">dfs_iter</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>     <span class="c1"># explicit stack of iterators</span>
-    <span class="n">d</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">pi</span><span class="p">,</span> <span class="n">time</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">{},</span> <span class="p">{},</span> <span class="mi">0</span>
-    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">order</span> <span class="ow">or</span> <span class="n">adj</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">d</span><span class="p">:</span>
-            <span class="k">continue</span>
-        <span class="n">time</span> <span class="o">+=</span> <span class="mi">1</span>
-        <span class="n">d</span><span class="p">[</span><span class="n">s</span><span class="p">],</span> <span class="n">pi</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="p">,</span> <span class="kc">None</span>
-        <span class="n">stack</span> <span class="o">=</span> <span class="p">[(</span><span class="n">s</span><span class="p">,</span> <span class="nb">iter</span><span class="p">(</span><span class="n">adj</span><span class="p">[</span><span class="n">s</span><span class="p">]))]</span>
-        <span class="k">while</span> <span class="n">stack</span><span class="p">:</span>
-            <span class="n">u</span><span class="p">,</span> <span class="n">it</span> <span class="o">=</span> <span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-            <span class="n">v</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>            <span class="c1"># Adj[u] exhausted: finish u</span>
-                <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
-                <span class="n">time</span> <span class="o">+=</span> <span class="mi">1</span>
-                <span class="n">f</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span>
-            <span class="k">elif</span> <span class="n">v</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">d</span><span class="p">:</span>         <span class="c1"># white: discover v, go deeper</span>
-                <span class="n">time</span> <span class="o">+=</span> <span class="mi">1</span>
-                <span class="n">d</span><span class="p">[</span><span class="n">v</span><span class="p">],</span> <span class="n">pi</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="p">,</span> <span class="n">u</span>
-                <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">v</span><span class="p">,</span> <span class="nb">iter</span><span class="p">(</span><span class="n">adj</span><span class="p">[</span><span class="n">v</span><span class="p">])))</span>
-    <span class="k">return</span> <span class="n">d</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">pi</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=14dc347a">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">assert</span> <span class="n">dfs_iter</span><span class="p">(</span><span class="n">G4</span><span class="p">)</span> <span class="o">==</span> <span class="n">dfs</span><span class="p">(</span><span class="n">G4</span><span class="p">)</span>          <span class="c1"># same timestamps as before</span>
-<span class="n">d</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">dfs_iter</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="s2">"vertices; root finishes at"</span><span class="p">,</span> <span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"= 2|V|"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>9000 vertices; root finishes at 18000 = 2|V|
-</pre>
-</div>
-</div>
-</div>
-</div>
 </div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ce99a79e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -14869,79 +15048,112 @@ tree edges: 8 = |V| - 1 = 8
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="20.4-Topological-Sort">20.4 Topological Sort<a class="anchor-link" href="#20.4-Topological-Sort">¶</a></h2><p>A <strong>dag</strong> is a directed acyclic graph. A <em>topological sort</em> of a dag
-$G=(V,E)$ is a linear ordering of all its vertices such that if $G$
-contains an edge $(u,v)$, then $u$ appears before $v$.</p>
-<p>Place the vertices on a line so that every edge goes left to right.
-No such order exists if the graph has a cycle.</p>
+<h2 id="20.4-Topological-Sort">20.4 Topological Sort<a class="anchor-link" href="#20.4-Topological-Sort">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-080">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>A <u>directed acyclic graph</u>, or <u>dag</u>, is a directed graph without cycles. Dags model precedence: an edge $(u,v)$ says that $u$ must happen before $v$. A <u>topological sort</u> lists all vertices so that $u$ comes before $v$ for every edge $(u,v)$; laid out on a line, every edge points right.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-081">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>A graph with a cycle has no such order, since each vertex on the cycle would have to precede the next one all the way around. MATH208 covered topological sorting only as an optional topic; here we prove that a single DFS produces one.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1b006a80">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Figure-20.7(a):-getting-dressed">Figure 20.7(a): getting dressed<a class="anchor-link" href="#Figure-20.7(a):-getting-dressed">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d06_dressing.png" width="640"/>
-<p>Edge $(u,v)$: garment $u$ must be put on before garment $v$.
-Each vertex shows $d/f$ from a depth-first search.</p>
+<img alt="No description has been provided for this image" src="imgs/d06_dressing.png" width="640"/>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-082">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Figure 20.7(a) is Professor Bumstead's dag for getting dressed: socks before shoes, undershorts before pants, and so on, while socks and pants may come in either order. Each vertex shows $d/f$ from one DFS.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4cfff618">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="TOPOLOGICAL-SORT">TOPOLOGICAL-SORT<a class="anchor-link" href="#TOPOLOGICAL-SORT">¶</a></h3><p>Θ(V + E): each of the |V| insertions at the front of a linked list takes O(1).</p>
 <div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.80em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Topological-Sort</span>(G)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span>call <span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">DFS</span>(G) to compute finish times v.f for each vertex v</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">2</span>as each vertex is finished, insert it onto the front of a linked list</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">3</span><b>return</b> the linked list of vertices</div></div>
 <img alt="No description has been provided for this image" src="imgs/d06_dressing_sorted.png" width="880"/>
 <p>Figure 20.7(b): decreasing finish times; every edge points to the right.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-083">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Line 1 runs DFS, and line 2 inserts each vertex at the front of a list when it finishes, giving decreasing finish times in $\Theta(V+E)$ time.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4d8359e3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Lemma-20.11-and-Theorem-20.12">Lemma 20.11 and Theorem 20.12<a class="anchor-link" href="#Lemma-20.11-and-Theorem-20.12">¶</a></h3><p><strong>Lemma 20.11</strong> A directed graph $G$ is acyclic if and only if a
-depth-first search of $G$ yields no back edges.</p>
-<p><em>Proof.</em> $\Rightarrow$ (contrapositive): a back edge $(u,v)$ plus the
-tree path $v\leadsto u$ is a cycle. $\Leftarrow$: if cycle $c$ exists, let
-$v$ be its first discovered vertex and $(u,v)$ the preceding edge on $c$.
-At $v.d$ the rest of $c$ is a white path $v\leadsto u$, so $u$ becomes a
-descendant of $v$ (white-path theorem): $(u,v)$ is a back edge.</p>
-<p><strong>Theorem 20.12</strong> TOPOLOGICAL-SORT produces a topological sort of the
-directed acyclic graph provided as its input.</p>
+<h3 id="Correctness">Correctness<a class="anchor-link" href="#Correctness">¶</a></h3><p><strong>Lemma 20.11.</strong> A directed graph is acyclic exactly when its DFS yields no back edges. A back edge $(u,v)$ closes a cycle with the tree path from $v$ to $u$. Conversely, every vertex of a cycle descends from the first one discovered, $v$, by the white-path theorem, so the cycle edge into $v$ is a back edge.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b5d1b980">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Proof-of-Theorem-20.12">Proof of Theorem 20.12<a class="anchor-link" href="#Proof-of-Theorem-20.12">¶</a></h3><p>It suffices to show: for every edge $(u,v)$, $v.f&lt;u.f$.</p>
-<p>When DFS explores $(u,v)$, $v$ is not gray: that would make $(u,v)$
-a back edge, contradicting Lemma 20.11.</p>
-<ul>
-<li>$v$ white: $v$ becomes a descendant of $u$, so $v.f&lt;u.f$.</li>
-<li>$v$ black: $v.f$ is already set, while $u$ is still being explored.</li>
-</ul>
-<p>Sorting by decreasing $f$ therefore puts $u$ before $v$.</p>
+<p><strong>Theorem 20.12.</strong> On a dag, <span style="font-variant:small-caps">Topological-Sort</span> is correct. It needs $v.f&lt;u.f$ for each edge $(u,v)$, and by Lemma 20.11 $v$ is not gray when the edge is explored: a white $v$ finishes within $u$'s call, a black one already has.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7bb55f1e">
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-085">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The second cell below runs it on Figure 20.7.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7bb55f1e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -15009,7 +15221,29 @@ a back edge, contradicting Lemma 20.11.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fe915272">
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-088">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The output is socks, undershorts, pants, shoes, watch, shirt, belt, tie, jacket. Their finish times 18, 16, 15, 14, 10, 8, 7, 5, 4 decrease, exactly as in Figure 20.7(b), and <code>is_topological</code> confirms that every edge points forward. Is the finish time essential here, or would another DFS timestamp also work?</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-089">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The next cell tries two tempting mistakes, listing the vertices by increasing finish time and by increasing discovery time, and counts the edges that end up pointing backward.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fe915272">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -15045,126 +15279,29 @@ increasing d: valid = False, 3 backward edges, e.g. ('belt', 'jacket')
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=28ab1bdf">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Lemma 20.11: a cycle shows up as a back edge.</span>
-<span class="n">cyc</span> <span class="o">=</span> <span class="p">{</span><span class="n">u</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">vs</span><span class="p">)</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">vs</span> <span class="ow">in</span> <span class="n">G7</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
-<span class="n">cyc</span><span class="p">[</span><span class="s2">"jacket"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"shirt"</span><span class="p">)</span>            <span class="c1"># shirt -&gt; tie -&gt; jacket</span>
-<span class="nb">print</span><span class="p">([</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">classify</span><span class="p">(</span><span class="n">cyc</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="s2">"B"</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">is_topological</span><span class="p">(</span><span class="n">cyc</span><span class="p">,</span> <span class="n">topological_sort</span><span class="p">(</span><span class="n">cyc</span><span class="p">)))</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[('jacket', 'shirt')]
-False
-</pre>
-</div>
-</div>
-</div>
-</div>
 </div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d8ace3a2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-090">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Another-way:-remove-sources-(Exercise-20.4-5)">Another way: remove sources (Exercise 20.4-5)<a class="anchor-link" href="#Another-way:-remove-sources-(Exercise-20.4-5)">¶</a></h3><p>Not in CLRS's main text; it is Kahn's algorithm (1962).</p>
-<p>Repeatedly output a vertex of in-degree 0 and delete its
-outgoing edges. Keep the in-degrees in a dict and the current
-sources in a queue: every vertex and edge is handled once,
-so the time is $O(V+E)$.</p>
-<p>If $G$ has a cycle, the vertices on it never reach in-degree 0:
-fewer than $|V|$ vertices are output.</p>
+<p>Increasing finish time is simply the correct order reversed, so all 9 edges point backward. Increasing discovery time fails more subtly, with 3 backward edges. For example, belt is discovered at time 6, after jacket at time 3, because jacket was first reached through tie; discovery order respects tree edges but not edges into a branch explored earlier.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7f6fcce9">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-091">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [30]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">kahn</span><span class="p">(</span><span class="n">adj</span><span class="p">):</span>
-    <span class="n">indeg</span> <span class="o">=</span> <span class="p">{</span><span class="n">u</span><span class="p">:</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">}</span>
-    <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">:</span>
-        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">[</span><span class="n">u</span><span class="p">]:</span>
-            <span class="n">indeg</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
-    <span class="n">Q</span> <span class="o">=</span> <span class="n">deque</span><span class="p">(</span><span class="n">u</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">adj</span> <span class="k">if</span> <span class="n">indeg</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
-    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">while</span> <span class="n">Q</span><span class="p">:</span>
-        <span class="n">u</span> <span class="o">=</span> <span class="n">Q</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
-        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">[</span><span class="n">u</span><span class="p">]:</span>              <span class="c1"># delete u's outgoing edges</span>
-            <span class="n">indeg</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">1</span>
-            <span class="k">if</span> <span class="n">indeg</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="n">Q</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">out</span>                        <span class="c1"># shorter than |V| iff a cycle</span>
-</pre></div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>A second linear-time method, Exercise 20.4-5 and known as Kahn's algorithm, repeatedly removes a vertex with no incoming edges; the notebook implements it. The quiz then runs <span style="font-variant:small-caps">Topological-Sort</span> on a four-vertex dag.</p>
 </div>
 </div>
 </div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4c9b40f3">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">kahn</span><span class="p">(</span><span class="n">G7</span><span class="p">)))</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">kahn</span><span class="p">(</span><span class="n">cyc</span><span class="p">)),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cyc</span><span class="p">),</span> <span class="s2">"vertices output: a cycle"</span><span class="p">)</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
-<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">204</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">300</span><span class="p">):</span>
-    <span class="n">n</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span>
-    <span class="n">rank</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">n</span><span class="p">)</span>       <span class="c1"># hidden order: a dag</span>
-    <span class="n">D</span> <span class="o">=</span> <span class="p">{</span><span class="n">u</span><span class="p">:</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-             <span class="k">if</span> <span class="n">rank</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">rank</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="ow">and</span> <span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.3</span><span class="p">]</span>
-         <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)}</span>
-    <span class="k">assert</span> <span class="n">is_topological</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">topological_sort</span><span class="p">(</span><span class="n">D</span><span class="p">))</span>
-    <span class="k">assert</span> <span class="n">is_topological</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">kahn</span><span class="p">(</span><span class="n">D</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"both orders valid on 300 random dags"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>shirt watch undershorts socks tie pants shoes belt jacket
-5 of 9 vertices output: a cycle
-both orders valid on 300 random dags
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=decca701">
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=decca701">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -15414,9 +15551,9 @@ both orders valid on 300 random dags
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="a87433f0-deae-44c3-a0b4-dae5926ccde3" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="4a6c147a-7a60-4acd-8c54-f9505538e4da" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('a87433f0-deae-44c3-a0b4-dae5926ccde3');
+var element = document.getElementById('4a6c147a-7a60-4acd-8c54-f9505538e4da');
 var questionsgZLsAYSxQnFs=[{"question": "On the dag with edges $(a, b), (a, c), (b, d), (c, d)$, DFS starts at $a$ and explores $b$ before $c$. What vertex order does TOPOLOGICAL-SORT return?", "type": "multiple_choice", "answers": [{"answer": "$a, b, d, c$ (increasing discovery times $1, 2, 3, 6$).", "correct": false, "feedback": "Placing $d$ before $c$ violates edge $(c, d)$; TOPOLOGICAL-SORT orders by decreasing finish times, not increasing discovery times."}, {"answer": "$d, b, c, a$ (increasing finish times $4, 5, 7, 8$).", "correct": false, "feedback": "Increasing finish times reverses every edge; TOPOLOGICAL-SORT inserts each finished vertex onto the front of the list, giving decreasing finish times."}, {"answer": "$a, c, b, d$ (decreasing finish times $8, 7, 5, 4$).", "correct": true, "feedback": "DFS assigns $a:[1, 8], b:[2, 5], d:[3, 4], c:[6, 7]$; prepending on finish produces $a, c, b, d$, so every edge goes left to right."}, {"answer": "$a, b, c, d$ (alphabetical order).", "correct": false, "feedback": "While $a, b, c, d$ is also a valid topological sort of this dag, visiting $b$ before $c$ gives $b.f = 5 < 7 = c.f$, so TOPOLOGICAL-SORT outputs $c$ before $b$."}]}];
 
 if (typeof Question === 'undefined') {
@@ -16503,24 +16640,7 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="20.5-Strongly-Connected-Components">20.5 Strongly Connected Components<a class="anchor-link" href="#20.5-Strongly-Connected-Components">¶</a></h2><p>A <strong>strongly connected component</strong> of a directed graph $G=(V,E)$ is a
-maximal set of vertices $C\subseteq V$ such that for every pair
-$u,v\in C$, both $u\leadsto v$ and $v\leadsto u$.</p>
-<p>Many algorithms on directed graphs first decompose the graph into
-its components, solve each one, then combine along the connections.</p>
-</div>
-</div>
-</div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dedece78">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Figure-20.9(a)">Figure 20.9(a)<a class="anchor-link" href="#Figure-20.9(a)">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d06_scc.png" width="600"/>
-<p>Shaded regions are the components $\{a,b,e\}$, $\{c,d\}$, $\{f,g\}$,
-$\{h\}$. Labels are $d/f$ from a DFS; tree edges are blue.</p>
+<h2 id="20.5-Strongly-Connected-Components">20.5 Strongly Connected Components<a class="anchor-link" href="#20.5-Strongly-Connected-Components">¶</a></h2>
 </div>
 </div>
 </div>
@@ -16531,94 +16651,155 @@ $\{h\}$. Labels are $d/f$ from a DFS; tree edges are blue.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="The-transpose-and-the-component-graph">The transpose and the component graph<a class="anchor-link" href="#The-transpose-and-the-component-graph">¶</a></h3><p>$G^{\mathrm T}=(V,E^{\mathrm T})$ with
-$E^{\mathrm T}=\{(u,v):(v,u)\in E\}$: all edges reversed, built in
-$\Theta(V+E)$ time from adjacency lists.
-$G$ and $G^{\mathrm T}$ have exactly the same components.</p>
-<p>The <strong>component graph</strong> $G^{\mathrm{SCC}}=(V^{\mathrm{SCC}},E^{\mathrm{SCC}})$
-has one vertex $v_i$ per component $C_i$, and an edge $(v_i,v_j)$ if
-$G$ has an edge $(x,y)$ with $x\in C_i$ and $y\in C_j$.</p>
-<img alt="No description has been provided for this image" src="imgs/d06_scc_dag.png" width="330"/>
+<p>A <u>strongly connected component</u> of a directed graph is a maximal set $C\subseteq V$ such that every two vertices $u,v\in C$ are mutually reachable: paths $u\leadsto v$ and $v\leadsto u$ both exist. Many algorithms on directed graphs solve each component separately and then combine the answers.</p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=50de7064">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-095">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Lemma-20.13">Lemma 20.13<a class="anchor-link" href="#Lemma-20.13">¶</a></h3><p>Let $C$ and $C'$ be distinct strongly connected components in
-directed graph $G=(V,E)$, let $u,v\in C$, let $u',v'\in C'$, and
-suppose that $G$ contains a path $u\leadsto u'$. Then $G$ cannot also
-contain a path $v'\leadsto v$.</p>
-<p><em>Proof.</em> Otherwise $u\leadsto u'\leadsto v'$ and $v'\leadsto v\leadsto u$,
-so $u$ and $v'$ are mutually reachable and $C=C'$.</p>
-<p><strong>Consequence:</strong> $G^{\mathrm{SCC}}$ has no cycle; it is a dag.</p>
+<p>The algorithm uses the <u>transpose</u> $G^{\mathrm T}$, which reverses every edge and takes $\Theta(V+E)$ time to build. Reversal preserves mutual reachability, so $G$ and $G^{\mathrm T}$ have the same components.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-096">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Contracting each component to one vertex gives the <u>component graph</u> $G^{\mathrm{SCC}}$, with an edge from $C_i$ to $C_j$, $i\ne j$, when some edge of $G$ leads from $C_i$ into $C_j$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dedece78">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<img alt="No description has been provided for this image" src="imgs/d06_scc.png" width="600"/>
+<img alt="No description has been provided for this image" src="imgs/d06_scc_dag.png" width="330"/>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-098">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Figure 20.9(a) has four components, $\{a,b,e\}$, $\{c,d\}$, $\{f,g\}$ and $\{h\}$, labeled with $d/f$ from a first DFS. Part (c), below, is the component graph; it has no cycle.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=176edd1a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Two-depth-first-searches">Two depth-first searches<a class="anchor-link" href="#Two-depth-first-searches">¶</a></h3><p>Θ(V + E): two DFS runs and building Gᵀ.</p>
 <div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.80em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Strongly-Connected-Components</span>(G)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span>call <span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">DFS</span>(G) to compute finish times u.f for each vertex u</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">2</span>create Gᵀ</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">3</span>call <span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">DFS</span>(Gᵀ), but in the main loop of DFS, consider the vertices</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em"></span>    in order of decreasing u.f (as computed in line 1)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">4</span>output the vertices of each tree in the depth-first forest formed</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em"></span>    in line 3 as a separate strongly connected component</div></div>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-099">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Line 1 computes finish times in $G$ and line 2 builds $G^{\mathrm T}$. Line 3 runs <span style="font-variant:small-caps">DFS</span> on $G^{\mathrm T}$, taking roots by decreasing $u.f$, and line 4 outputs each tree as a component.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0211bd84">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Figure-20.9(b):-the-second-DFS,-on-$G%5E%7B%5Cmathrm-T%7D$">Figure 20.9(b): the second DFS, on $G^{\mathrm T}$<a class="anchor-link" href="#Figure-20.9(b):-the-second-DFS,-on-$G%5E%7B%5Cmathrm-T%7D$">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d06_scc_transpose.png" width="600"/>
-<p>Decreasing $f$: b (16), e, a, c (10), d, g (7), h (6), f.
-Roots b, c, g, h (orange); each depth-first tree is one component.</p>
+<img alt="No description has been provided for this image" src="imgs/d06_scc_transpose.png" width="600"/>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-101">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Figure 20.9(b) is $G^{\mathrm T}$. The second search picks roots $b$ (finish time 16), $c$ (10), $g$ (7) and $h$ (6), each time the largest remaining $u.f$. Its four trees, rooted at the orange vertices, are exactly the components.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=50de7064">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Correctness">Correctness<a class="anchor-link" href="#Correctness">¶</a></h3><p><strong>Lemma 20.13</strong> says that $G^{\mathrm{SCC}}$ is a dag. If paths led from a component $C$ to $C'$ and back from $C'$ to $C$, their vertices would be mutually reachable, so $C$ and $C'$ would be one component. From now on, $d(U)$ and $f(U)$ denote the earliest discovery and latest finish time in a set $U$, always from the first search.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=908ee577">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Finishing-times-of-components">Finishing times of components<a class="anchor-link" href="#Finishing-times-of-components">¶</a></h3><p>Times below are from the <strong>first</strong> DFS. For $U\subseteq V$:
-$d(U)=\min_{u\in U}u.d$ and $f(U)=\max_{u\in U}u.f$.</p>
-<p><strong>Lemma 20.14</strong> Let $C$ and $C'$ be distinct strongly connected
-components in directed graph $G=(V,E)$. Suppose that there is an
-edge $(u,v)\in E$, where $u\in C$ and $v\in C'$. Then $f(C)&gt;f(C')$.</p>
-<p>Figure 20.9: $f(\{a,b,e\})=16&gt;f(\{c,d\})=10&gt;f(\{f,g\})=7&gt;f(\{h\})=6$.</p>
+<p><strong>Lemma 20.14.</strong> If an edge $(u,v)$ leads from a component $C$ to a different component $C'$, then $f(C)&gt;f(C')$. In Figure 20.9 the finish times $f(\{a,b,e\})=16$, $f(\{c,d\})=10$, $f(\{f,g\})=7$ and $f(\{h\})=6$ decrease along every edge of the component graph.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=035b0f45">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Corollary-20.15-and-the-intuition">Corollary 20.15 and the intuition<a class="anchor-link" href="#Corollary-20.15-and-the-intuition">¶</a></h3><p><strong>Corollary 20.15</strong> Let $C$ and $C'$ be distinct strongly connected
-components in directed graph $G=(V,E)$, and suppose that
-$f(C)&gt;f(C')$. Then $E^{\mathrm T}$ contains no edge $(v,u)$ such that
-$u\in C'$ and $v\in C$.</p>
-<p>The second DFS starts in the component $C$ with maximum $f(C)$.
-In $G^{\mathrm T}$ no edge leaves $C$ for an unvisited component, so the
-tree is exactly $C$. Each later tree can only reach components that
-are already finished (<strong>Theorem 20.16</strong>: the algorithm is correct).</p>
+<p><strong>Corollary 20.15</strong> restates this for $G^{\mathrm T}$: if $f(C)&gt;f(C')$, then $G^{\mathrm T}$ has no edge from $C$ into $C'$. The second search's first root has the largest finish time, so no edge of $G^{\mathrm T}$ leaves its component: the first tree is that component.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e7392844">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-104">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Each later root lies in the unvisited component of largest $f$, whose edges in $G^{\mathrm T}$ lead only to visited components. So each tree is one component (<strong>Theorem 20.16</strong>). Listing vertices as they finish in line 1 keeps the time $\Theta(V+E)$.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-105">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>For brevity our <code>scc</code> sorts by <code>f</code>, an $O(V\lg V)$ step; the second cell tests it on Figure 20.9.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e7392844">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -16691,7 +16872,29 @@ are already finished (<strong>Theorem 20.16</strong>: the algorithm is correct).
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=057d9d90">
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-109">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>With the first search starting at $c$ and then $b$, as in the figure, the timestamps match Figure 20.9(a) and the components come out as $\{b,a,e\}$, $\{c,d\}$, $\{g,f\}$ and $\{h\}$. With an alphabetical first pass the finish times differ, yet the same four components appear: the answer does not depend on the search order.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-110">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The next cell defines <code>brute_scc</code>, which finds the components straight from mutual reachability, and checks <code>scc</code> on 300 random digraphs. The cell after it asks what happens if the second pass takes the vertices in increasing order of $u.f$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=057d9d90">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -16770,7 +16973,29 @@ are already finished (<strong>Theorem 20.16</strong>: the algorithm is correct).
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2620e589">
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-112">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Only two trees appear, $\{a,b,c,d,e,f,g\}$ and $\{h\}$, so three components were merged. The first root is $f$, with the smallest finish time 4. Only the largest finish time is guaranteed to lie in a source component of $G^{\mathrm{SCC}}$, one with no entering edges; the component $\{f,g\}$ of $f$ has edges entering it from $\{a,b,e\}$ and $\{c,d\}$, and in $G^{\mathrm T}$ those edges lead into components that are still unvisited.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-113">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The animation runs both passes on Figure 20.9 and on random graphs, listing the vertices by decreasing $u.f$ as they finish. The quiz then asks exactly what breaks with the increasing order.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2620e589">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -18108,9 +18333,9 @@ are already finished (<strong>Theorem 20.16</strong>: the algorithm is correct).
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="6f3665fa-2751-4e51-ba34-ba8561ec4eeb" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="2e67efa9-1318-4a2f-a9a5-24dc90f0c87c" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('6f3665fa-2751-4e51-ba34-ba8561ec4eeb');
+var element = document.getElementById('2e67efa9-1318-4a2f-a9a5-24dc90f0c87c');
 var questionsQFpHHfcFSwuy=[{"question": "In STRONGLY-CONNECTED-COMPONENTS(G), suppose the second DFS runs on $G^T$ in increasing (instead of decreasing) order of first-pass finish times $u.f$. What breaks?", "type": "multiple_choice", "answers": [{"answer": "The second DFS fails to visit all vertices of $G^T$, leaving some SCCs undiscovered.", "correct": false, "feedback": "The outer loop of DFS iterates over all vertices in $V$, so every vertex is still visited."}, {"answer": "A DFS tree in $G^T$ can follow reversed inter-component edges into unvisited SCCs, merging distinct SCCs.", "correct": true, "feedback": "On $E = \\{(a, b)\\}$, $f(\\{a\\}) > f(\\{b\\})$ and $(b, a) \\in E^T$; starting at $b$ first traverses $(b, a)$ and merges $\\{a\\}$ and $\\{b\\}$ into one tree."}, {"answer": "Each SCC is split into multiple single-vertex trees because intra-component edges are reversed.", "correct": false, "feedback": "$G$ and $G^T$ have identical SCCs, so starting at any vertex of an unvisited SCC still reaches every vertex inside that SCC."}, {"answer": "Nothing breaks: it simply outputs the exact same SCCs in reverse topological order.", "correct": false, "feedback": "By Corollary 20.15, inter-component edges in $G^T$ point toward higher $f(C)$; visiting lower $f(C)$ first lets the search escape into unvisited higher-$f$ components."}]}];
 
 if (typeof Question === 'undefined') {
@@ -19197,7 +19422,18 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><table>
+<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-115">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<table>
 <thead>
 <tr>
 <th>Algorithm</th>
@@ -19223,7 +19459,7 @@ function try_show() {
 <td>Edge classes</td>
 <td>T, B, F, C</td>
 <td>during DFS</td>
-<td>colour of $v$; undirected: T, B</td>
+<td>color of $v$; undirected: T, B</td>
 </tr>
 <tr>
 <td>TOPOLOGICAL-SORT</td>
@@ -19242,7 +19478,29 @@ function try_show() {
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=df224d1c">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-116">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Each algorithm runs in linear time on adjacency lists. BFS measures distance in edges from one source, while DFS produces the finish times behind topological sorting and strongly connected components.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d06r-117">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Lecture 8 builds on both: one algorithm relaxes edges in topological order (see 22.2 DAG shortest paths in Lecture 8), and Dijkstra's algorithm extends BFS to weighted edges (see 22.3 Dijkstra's algorithm in Lecture 8). The flashcards review the terms of this lecture.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=df224d1c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -19629,9 +19887,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="f355ae5b-c34d-4b41-8c9f-cfc50e799d1e" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="dbaac86f-8dec-46b4-ab93-daa166ed5c42" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('f355ae5b-c34d-4b41-8c9f-cfc50e799d1e');
+var element = document.getElementById('dbaac86f-8dec-46b4-ab93-daa166ed5c42');
 /*!
  * swiped-events.js - v1.1.4
  * Pure JavaScript swipe events
