@@ -7541,24 +7541,43 @@ main {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="15.1-An-Activity-Selection-Problem">15.1 An Activity-Selection Problem<a class="anchor-link" href="#15.1-An-Activity-Selection-Problem">¶</a></h2><p>Choose a maximum-size compatible subset of activities.
-Activity $a_i$ occupies $[s_i,f_i)$ with $0\le s_i&lt;f_i$.
-Two activities are compatible if $s_i\ge f_j$ or $s_j\ge f_i$.
-A resource can host at most one activity at a time.</p>
+<h2 id="15.1-An-Activity-Selection-Problem">15.1 An Activity-Selection Problem<a class="anchor-link" href="#15.1-An-Activity-Selection-Problem">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Imagine that you manage one conference room and receive a set $S=\{a_1,\dots,a_n\}$ of $n$ requests to book it. Request $a_i$ needs the room from its <u>start time</u> $s_i$ until its <u>finish time</u> $f_i$, where $0\le s_i&lt; f_i&lt; \infty$, so it occupies the half-open interval $[s_i,f_i)$. Only one activity can use the room at a time, and you want to approve as many requests as possible.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-002">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Activities $a_i$ and $a_j$ are <u>compatible</u> if their intervals do not overlap, that is, if $s_i\ge f_j$ or $s_j\ge f_i$. Since the intervals are half-open, one activity may begin exactly when another ends. The <u>activity-selection problem</u> asks for a largest subset of mutually compatible activities.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b47a3414">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Figure-15.1:-activities">Figure 15.1: activities<a class="anchor-link" href="#Figure-15.1:-activities">¶</a></h3><table>
+<table>
 <thead>
 <tr>
-<th>i</th>
+<th>$i$</th>
 <th>1</th>
 <th>2</th>
 <th>3</th>
@@ -7574,7 +7593,7 @@ A resource can host at most one activity at a time.</p>
 </thead>
 <tbody>
 <tr>
-<td>Start</td>
+<td>$s_i$</td>
 <td>1</td>
 <td>3</td>
 <td>0</td>
@@ -7588,7 +7607,7 @@ A resource can host at most one activity at a time.</p>
 <td>12</td>
 </tr>
 <tr>
-<td>Finish</td>
+<td>$f_i$</td>
 <td>4</td>
 <td>5</td>
 <td>6</td>
@@ -7603,50 +7622,51 @@ A resource can host at most one activity at a time.</p>
 </tr>
 </tbody>
 </table>
-<p>Activities are sorted by nondecreasing finish time (15.1).</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-003">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Figure 15.1 lists eleven activities, numbered so that the finish times never decrease, $f_1\le f_2\le\cdots\le f_n$. This is assumption (15.1), and we will soon see why it is so convenient.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=06fa3696">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Compatible-subsets">Compatible subsets<a class="anchor-link" href="#Compatible-subsets">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d05_activity.png" width="700"/>
-<p>Greedy selects $\{a_1,a_4,a_8,a_{11}\}$, a largest subset.
-$\{a_2,a_4,a_9,a_{11}\}$ is another; $\{a_3,a_9,a_{11}\}$ is
-compatible but not maximum.</p>
+<img alt="No description has been provided for this image" src="imgs/d05_activity.png" width="700"/>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-004">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The blue bars, $\{a_1,a_4,a_8,a_{11}\}$, form a largest compatible set, and $\{a_2,a_4,a_9,a_{11}\}$ is another one. The set $\{a_3,a_9,a_{11}\}$ is also compatible, but it is one activity short.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2f572abd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Optimal-substructure">Optimal substructure<a class="anchor-link" href="#Optimal-substructure">¶</a></h3><p>Let $S_{ij}$ contain activities starting at or after $f_i$
-and finishing at or before $s_j$.
-Choosing $a_k\in S_{ij}$ splits the problem into $S_{ik}$ and
-$S_{kj}$. Each side must itself be optimal by cut and paste.</p>
-</div>
-</div>
-</div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e59b1855">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="DP-recurrence-(15.2)">DP recurrence (15.2)<a class="anchor-link" href="#DP-recurrence-(15.2)">¶</a></h3><p>$$c[i,j]=\begin{cases}0&amp;S_{ij}=\varnothing,\\
-\max_{a_k\in S_{ij}}\{c[i,k]+c[k,j]+1\}&amp;\text{otherwise}.
-\end{cases}$$
-DP examines all possible choices of the splitting activity.
-Can one choice suffice?</p>
+<p>How can we find such a set without trying all $2^n$ subsets? CLRS starts with dynamic programming. Let $S_{ij}$ be the set of activities that start after $a_i$ finishes and finish before $a_j$ starts. If a largest compatible set $A_{ij}\subseteq S_{ij}$ contains $a_k$, then $a_k$ splits it into a part in $S_{ik}$ and a part in $S_{kj}$, and a cut-and-paste argument shows that both parts are largest too. With $c[i,j]$ the size of an optimal solution for $S_{ij}$, this gives recurrence (15.2):</p>
+<p>$$c[i,j]=\begin{cases}0 &amp; \text{if } S_{ij}=\emptyset,\\ \max\{c[i,k]+c[k,j]+1: a_k\in S_{ij}\} &amp; \text{if } S_{ij}\ne\emptyset.\end{cases}$$</p>
 </div>
 </div>
 </div>
@@ -7657,46 +7677,66 @@ Can one choice suffice?</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="The-earliest-finish">The earliest finish<a class="anchor-link" href="#The-earliest-finish">¶</a></h3><p>Choose the activity $a_m$ that finishes first.
-No compatible activity can precede it because $s_m&lt;f_m$
-and every finish time is at least $f_m$.</p>
-<p>Only the subproblem $S_m=\{a_i:s_i\ge f_m\}$ remains.</p>
+<h3 id="Making-the-greedy-choice">Making the greedy choice<a class="anchor-link" href="#Making-the-greedy-choice">¶</a></h3><p>Recurrence (15.2) tries every activity $a_k$ as the split. Could we instead pick one activity that surely belongs to some optimal solution, before solving any subproblem? Intuition says to take the activity that frees the room soonest, since it leaves the most time for the others. Under (15.1) that is $a_1$; if several activities share the earliest finish time, any of them will do.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-006">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Then only one subproblem remains. No activity can end by the time $a_1$ starts, because $s_1&lt; f_1$ and every finish time is at least $f_1$. So we continue in $S_1$, where $S_k=\{a_i\in S: s_i\ge f_k\}$ denotes the activities that start after $a_k$ finishes.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2d43374d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Theorem-15.1">Theorem 15.1<a class="anchor-link" href="#Theorem-15.1">¶</a></h3><p>Consider any nonempty subproblem $S_k$, and let $a_m$ be an
-activity in $S_k$ with the earliest finish time. Then $a_m$ is
-included in some maximum-size subset of mutually compatible
-activities of $S_k$.</p>
+<p>Is this intuition right? <strong>Theorem 15.1.</strong> Let $S_k$ be any nonempty subproblem, and let $a_m$ be an activity of $S_k$ with the earliest finish time. Then some maximum-size set of mutually compatible activities of $S_k$ contains $a_m$.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1cc2ee9f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Exchange-proof">Exchange proof<a class="anchor-link" href="#Exchange-proof">¶</a></h3><p>Let $A_k$ be optimal and let $a_j$ finish first in $A_k$.
-If $a_j=a_m$, the claim holds.
-Otherwise replace $a_j$ by $a_m$:
-$$A'_k=(A_k-\{a_j\})\cup\{a_m\}.$$
-Every subsequent activity starts at or after $f_j\ge f_m$.
-Thus $A'_k$ is compatible and has the same size.</p>
-<p>So: repeatedly choose the activity that finishes first among
-those compatible with the ones already chosen.</p>
+<p>The proof is an exchange. Take any largest compatible set $A_k\subseteq S_k$ and its earliest-finishing member $a_j$. If $a_j\ne a_m$, swap $a_j$ out and $a_m$ in. Every other member of $A_k$ starts at or after $f_j\ge f_m$, so the new set is still compatible, and it has the same size.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-008">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="A-recursive-greedy-algorithm">A recursive greedy algorithm<a class="anchor-link" href="#A-recursive-greedy-algorithm">¶</a></h3><p>Theorem 15.1 lets us skip the dynamic program: take the earliest-finishing activity, discard the activities that overlap it, and repeat. Most greedy algorithms work this way, top-down: they make a choice and then solve the single subproblem that is left, instead of solving subproblems before choosing.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-009">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><span style="font-variant:small-caps">Recursive-Activity-Selector</span> receives the arrays $s$ and $f$, an index $k$ that names the subproblem $S_k$, and $n$. To start, we add a fictitious activity $a_0$ with $f_0=0$, so that $S_0$ is the whole input, and call <span style="font-variant:small-caps">Recursive-Activity-Selector</span>$(s,f,0,n)$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=162bd9a0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7707,20 +7747,62 @@ those compatible with the ones already chosen.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-010">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Lines 1–3 scan $a_{k+1},a_{k+2},\dots$ for the first $a_m$ with $s[m]\ge f[k]$, the earliest to finish in $S_k$. If one exists, line 5 adds $a_m$ and recurses on $S_m$; otherwise line 6 returns $\emptyset$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-011">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The scan may start at $a_{k+1}$ because no $a_i$ with $i\le k$ lies in $S_k$: by (15.1), $s_i&lt; f_i\le f_k$. Let us run it on Figure 15.1, as CLRS Figure 15.2 does. The call with $k=0$ takes $a_1$ at once, since $s_1=1\ge f_0=0$. The call with $k=1$ rejects $a_2$ and $a_3$, which start at 3 and 0, before $f_1=4$, and takes $a_4$, which starts at 5.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-012">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Continuing, the call with $k=4$ takes $a_8$ and the call with $k=8$ takes $a_{11}$. The call with $k=11$ finds no activity left, so the result is $\{a_1,a_4,a_8,a_{11}\}$, the blue set of the figure.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=543fca14">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Over all the recursive calls, each activity is tested exactly once in line 2: $a_i$ is looked at only in the last call whose $k$ is smaller than $i$. So for sorted input the initial call runs in $\Theta(n)$ time, and sorting first costs $O(n\lg n)$.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c0682836">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Recursive-index-translation">Recursive index translation<a class="anchor-link" href="#Recursive-index-translation">¶</a></h3><p>CLRS adds fictitious activity a0 finishing at 0.
-Python starts scanning at index 0, carrying the last finish time.
-Append selected indices to a shared list to avoid repeated copying.</p>
+<p>In Python, activity $a_i$ is the pair <code>activities[i-1]</code> $=(s_i,f_i)$. The inner function <code>visit(m, finish)</code> receives the 0-based index $k$ of $a_{k+1}$, where the scan starts, and the finish time $f[k]$ itself, so the fictitious $a_0$ becomes the call <code>visit(0, 0)</code>. Lines 2–3 become its <code>while</code> loop, and the union of line 5 becomes <code>chosen.append(m)</code> before the recursive call.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6ba015b6">
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6ba015b6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7746,6 +7828,29 @@ Append selected indices to a shared list to avoid repeated copying.</p>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-015">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="An-iterative-greedy-algorithm">An iterative greedy algorithm<a class="anchor-link" href="#An-iterative-greedy-algorithm">¶</a></h3><p>The recursive procedure ends with a recursive call followed by a union, so it is almost <u>tail recursive</u> (Problem 7-5), and such procedures turn easily into loops. <span style="font-variant:small-caps">Greedy-Activity-Selector</span> keeps the index $k$ of the activity added to $A$ most recently. Since activities arrive by finish time, $f_k$ is the largest finish time in $A$:</p>
+<p>$$f_k=\max\{f_i: a_i\in A\}.\qquad(15.3)$$</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-016">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>So the single comparison $s[m]\ge f[k]$ in line 4 decides whether $a_m$ is compatible with every activity chosen so far.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=154a0b11">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7756,20 +7861,40 @@ Append selected indices to a shared list to avoid repeated copying.</p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=793ffa02">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-017">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Iterative-index-translation">Iterative index translation<a class="anchor-link" href="#Iterative-index-translation">¶</a></h3><p>CLRS uses indices 1 through n and records the last chosen index.
-Python uses indices 0 through n-1 and stores its finish time.
-Starting with an empty list also handles empty input.</p>
+<p>Lines 1–2 choose $a_1$ and point $k$ at it. The loop of lines 3–6 looks at $a_2,\dots,a_n$ once each and adds $a_m$ when it starts no earlier than $f[k]$. The result equals the recursive one, in $\Theta(n)$ time.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1b336653">
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-018">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The next cell defines <code>greedy_selector</code>, builds the eleven activities of Figure 15.1 as <code>(start, finish)</code> pairs, and asserts that the iterative and recursive versions both return the 0-based indices <code>[0, 3, 7, 10]</code>. It prints the chosen activities with the book's 1-based names.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-019">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The animation after it replays <span style="font-variant:small-caps">Greedy-Activity-Selector</span> step by step, on Figure 15.1 or on random activities, highlighting the comparison of line 4.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1b336653">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8554,21 +8679,28 @@ Starting with an empty list also handles empty input.</p>
 </div>
 </div>
 </div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=543fca14">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-020">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Running-time">Running time<a class="anchor-link" href="#Running-time">¶</a></h3><p>Each activity is examined once across recursive calls,
-or once in the iterative loop.
-Time $\Theta(n)$ after sorting; sorting costs $O(n\lg n)$.
-The recursive stack takes $O(n)$ space; iterative selection
-uses constant auxiliary space apart from the output.</p>
+<p>The output <code>['a1', 'a4', 'a8', 'a11']</code> agrees with our trace, and Theorem 15.1 guarantees that four is the best possible. As an independent check, <code>brute_activity</code> in the next cell tries every subset with <code>combinations</code> and returns the size of the largest compatible one. That takes exponential time, but it is a reliable referee for small inputs, and the next section uses it again.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=431cea4d">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-021">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The quiz after it asks you to apply the earliest-finish rule to four new activities.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=431cea4d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8588,43 +8720,6 @@ uses constant auxiliary space apart from the output.</p>
                <span class="k">for</span> <span class="n">subset</span> <span class="ow">in</span> <span class="n">combinations</span><span class="p">(</span><span class="n">intervals</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
                <span class="k">if</span> <span class="n">compatible</span><span class="p">(</span><span class="n">subset</span><span class="p">))</span>
 </pre></div>
-</div>
-</div>
-</div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b0fcc34b">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
-<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">215</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">200</span><span class="p">):</span>
-    <span class="n">intervals</span> <span class="o">=</span> <span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">15</span><span class="p">),</span> <span class="mi">2</span><span class="p">)))</span>
-                 <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">10</span><span class="p">))]</span>
-    <span class="n">intervals</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-    <span class="k">for</span> <span class="n">selector</span> <span class="ow">in</span> <span class="p">(</span><span class="n">greedy_selector</span><span class="p">,</span> <span class="n">recursive_selector</span><span class="p">):</span>
-        <span class="n">selected</span> <span class="o">=</span> <span class="p">[</span><span class="n">intervals</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">selector</span><span class="p">(</span><span class="n">intervals</span><span class="p">)]</span>
-        <span class="k">assert</span> <span class="n">compatible</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span>
-        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span> <span class="o">==</span> <span class="n">brute_activity</span><span class="p">(</span><span class="n">intervals</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"200 instances, 400 brute-force comparisons passed"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>200 instances, 400 brute-force comparisons passed
-</pre>
 </div>
 </div>
 </div>
@@ -8879,9 +8974,9 @@ uses constant auxiliary space apart from the output.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="38e5580a-421c-4b8f-9878-5735401ec57a" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="7f4cefde-abcb-4f10-8432-23e6582719a7" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('38e5580a-421c-4b8f-9878-5735401ec57a');
+var element = document.getElementById('7f4cefde-abcb-4f10-8432-23e6582719a7');
 var questionsCylzihtRAqXB=[{"question": "On activities $a_1=[1,4)$, $a_2=[3,5)$, $a_3=[4,7)$, $a_4=[0,8)$, which greedy rule guarantees a maximum-size compatible subset, and what does it select?", "type": "multiple_choice", "answers": [{"answer": "Earliest start time, selecting $\\{a_4\\}$.", "correct": false, "feedback": "Selecting $a_4 = [0, 8)$ overlaps every other activity, giving size $1$ instead of the optimal size $2$."}, {"answer": "Earliest finish time (GREEDY-ACTIVITY-SELECTOR), selecting $\\{a_1, a_3\\}$.", "correct": true, "feedback": "Sorted by finish time, the algorithm picks $a_1 = [1, 4)$, skips $a_2$ ($s_2 = 3 < 4$), picks $a_3 = [4, 7)$, and skips $a_4$."}, {"answer": "Shortest duration, selecting $\\{a_2\\}$.", "correct": false, "feedback": "Although $a_2 = [3, 5)$ is shortest (duration $2$), it overlaps both $a_1$ and $a_3$, yielding only $1$ activity."}, {"answer": "Earliest finish time (GREEDY-ACTIVITY-SELECTOR), selecting $\\{a_1, a_2, a_3\\}$.", "correct": false, "feedback": "Activity $a_2$ starts at $3 < f_1 = 4$, so $a_2$ is incompatible with $a_1$ and is skipped."}]}];
 
 if (typeof Question === 'undefined') {
@@ -9968,26 +10063,140 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Proof-Patterns-(KT-4.1%E2%80%934.2)">Proof Patterns (KT 4.1–4.2)<a class="anchor-link" href="#Proof-Patterns-(KT-4.1%E2%80%934.2)">¶</a></h2><p>KT gives complementary proof techniques for greedy algorithms.</p>
-<ul>
-<li>Greedy stays ahead: compare progress after each step.</li>
-<li>Exchange: transform an optimal solution into a greedy one.</li>
-<li>Lower bound: show the greedy solution attains a necessary bound.</li>
-</ul>
+<h2 id="Proof-Patterns-(KT-4.1%E2%80%934.2)">Proof Patterns (KT 4.1–4.2)<a class="anchor-link" href="#Proof-Patterns-(KT-4.1%E2%80%934.2)">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-025">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Theorem 15.1 was an exchange: we turned an optimal solution into one that makes the greedy choice. Kleinberg and Tardos (KT) describe three ways to prove a greedy algorithm optimal. In a <u>greedy-stays-ahead</u> argument, the greedy partial solution is at least as good as any other after every step. In an <u>exchange argument</u>, an optimal solution is transformed step by step into the greedy one without getting worse.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-026">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>A <u>structural bound</u> shows that every solution costs at least some amount and that greedy attains it. We use one problem for each: interval scheduling, which is activity selection, minimizing lateness, and interval partitioning.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=32a899f6">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>First, why do we need proofs at all? Because natural greedy rules can fail. Each rule below sorts the intervals by some key and accepts an interval when it is compatible with those already accepted. Ordering by earliest start fails on $[0,10),[1,3),[3,5),[5,7)$: the long interval comes first and blocks three short ones.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-027">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Ordering by shortest duration fails on $[0,4),[4,8),[3,5)$, because the short interval $[3,5)$ overlaps both of the others, which are compatible with each other. The cell compares each rule with <code>brute_activity</code>, as CLRS Exercise 15.1-3 suggests.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0e923b87">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">by_rule</span><span class="p">(</span><span class="n">intervals</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+    <span class="n">chosen</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">intervals</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">or</span> <span class="n">b</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">chosen</span><span class="p">):</span>
+            <span class="n">chosen</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">chosen</span>
+
+<span class="c1"># Deliberate error: order by start time or by duration.</span>
+<span class="n">start</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">)]</span>
+<span class="n">short</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"rule     greedy optimum"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">I</span><span class="p">,</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"start"</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+                     <span class="p">(</span><span class="s2">"duration"</span><span class="p">,</span> <span class="n">short</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+                     <span class="p">(</span><span class="s2">"finish"</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">])]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">by_rule</span><span class="p">(</span><span class="n">I</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">))</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">brute_activity</span><span class="p">(</span><span class="n">I</span><span class="p">)</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>rule     greedy optimum
+start         1       3
+duration      1       2
+finish        3       3
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-029">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The table confirms both failures: earliest start keeps one interval where three fit, shortest duration keeps one where two fit, and earliest finish finds all three. A subtler rule picks the interval with the fewest conflicts, the fewest overlaps with other intervals. It repairs the duration example, where $[3,5)$ has two conflicts and the others one each, and a counterexample takes more work.</p>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=19f02e2f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<img alt="No description has been provided for this image" src="imgs/d05_conflicts.png" width="720"/>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-030">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>After KT Figure 4.1(c): $X$ overlaps only $B$ and $C$, and every other interval has at least three conflicts. Taking $X$ first leaves room for one interval on each side, three in all; $A,B,C,D$ give four.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4cca5f2d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="KT-4.1:-greedy-stays-ahead">KT 4.1: greedy stays ahead<a class="anchor-link" href="#KT-4.1:-greedy-stays-ahead">¶</a></h3><p>Let greedy choose $i_1,\ldots,i_k$, and an optimum choose
-$j_1,\ldots,j_m$, both in chronological order.
-Claim for $1\le r\le\min(k,m)$:
-$$f(i_r)\le f(j_r).$$</p>
+<h3 id="Greedy-stays-ahead">Greedy stays ahead<a class="anchor-link" href="#Greedy-stays-ahead">¶</a></h3><p>Now we prove that the earliest-finish rule is optimal, in KT's notation. Let $i_1,\dots,i_k$ be the intervals greedy accepts, in order, and $j_1,\dots,j_m$ those of an optimal solution, sorted from left to right. Greedy's intervals are compatible (KT 4.1), so $k\le m$. Its first interval finishes no later than any interval at all, and KT's statement (4.2) says that it stays ahead at every step: for $1\le r\le k$,</p>
+<p>$$f(i_r)\le f(j_r).$$</p>
 </div>
 </div>
 </div>
@@ -9998,22 +10207,29 @@ $$f(i_r)\le f(j_r).$$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="KT-4.1:-induction">KT 4.1: induction<a class="anchor-link" href="#KT-4.1:-induction">¶</a></h3><p>Base case: greedy chooses minimum finish time.
-If $f(i_{r-1})\le f(j_{r-1})$, then
-$$s(j_r)\ge f(j_{r-1})\ge f(i_{r-1}).$$
-Thus $j_r$ is eligible at greedy step $r$.
-Greedy chooses an eligible interval finishing no later.</p>
-<p><strong>Optimality.</strong> If $m&gt;k$, then $j_{k+1}$ starts at or after
-$f(j_k)\ge f(i_k)$, so greedy would not have stopped. Hence $k=m$.</p>
+<p>We induct on $r$; the case $r=1$ is the greedy rule itself. If $f(i_{r-1})\le f(j_{r-1})$, then, because the optimal intervals are compatible,</p>
+<p>$$s(j_r)\ge f(j_{r-1})\ge f(i_{r-1}).$$</p>
+<p>So $j_r$ was still available when greedy chose $i_r$, and greedy took an available interval that finishes first.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=353da1f3">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-032">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>That gives $f(i_r)\le f(j_r)$. Optimality (4.3) follows: if $m&gt;k$, then $j_{k+1}$ starts at or after $f(i_k)$, so greedy could not have stopped. The quiz asks for this invariant.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=353da1f3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"greedy.json"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
@@ -10258,9 +10474,9 @@ $f(j_k)\ge f(i_k)$, so greedy would not have stopped. Hence $k=m$.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="98f1ad6d-3258-4944-9e14-0557d38b77e9" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="65b12303-dc8c-4570-b63f-9546597bbbd1" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('98f1ad6d-3258-4944-9e14-0557d38b77e9');
+var element = document.getElementById('65b12303-dc8c-4570-b63f-9546597bbbd1');
 var questionsPnTbQPJIxHNA=[{"question": "In KT's greedy-stays-ahead proof for interval scheduling, let $i_1, \\dots, i_k$ be greedy's intervals and $j_1, \\dots, j_m$ be an optimal schedule. What invariant is proved by induction on $r$?", "type": "multiple_choice", "answers": [{"answer": "$f(i_r) \\le f(j_r)$ for all $1 \\le r \\le k$: greedy finishes its $r$-th interval no later than optimal.", "correct": true, "feedback": "Finishing at least as early at every step ensures that if $m > k$, interval $j_{k+1}$ would be compatible with $i_k$, contradicting greedy stopping."}, {"answer": "$s(i_r) \\le s(j_r)$ for all $1 \\le r \\le k$: greedy starts every interval no later than optimal.", "correct": false, "feedback": "Greedy chooses by earliest finish time, so its $r$-th interval can start later than $j_r$ while still finishing earlier."}, {"answer": "$i_r = j_r$ for all $1 \\le r \\le k$: greedy matches the optimal schedule interval by interval.", "correct": false, "feedback": "Optimal schedules are generally not unique; greedy need only achieve the same maximum cardinality $k = m$."}, {"answer": "$f(i_r) - s(i_r) \\le f(j_r) - s(j_r)$ for all $1 \\le r \\le k$: greedy always picks shorter intervals.", "correct": false, "feedback": "Greedy compares finish times, not durations; a longer interval that finishes earlier is preferred over a shorter one finishing later."}]}];
 
 if (typeof Question === 'undefined') {
@@ -11341,153 +11557,50 @@ function try_show() {
 </div>
 </div>
 </div></div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=32a899f6">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Wrong-rules-(KT-4.1;-Exercise-15.1-3)">Wrong rules (KT 4.1; Exercise 15.1-3)<a class="anchor-link" href="#Wrong-rules-(KT-4.1;-Exercise-15.1-3)">¶</a></h3><p>Accept intervals in some order if compatible with those chosen.</p>
-<ul>
-<li>Earliest start: [0,10), [1,3), [3,5), [5,7).
-The long interval blocks three short ones.</li>
-<li>Shortest duration: [0,4), [4,8), [3,5).
-The short interval [3,5) blocks two compatible ones.</li>
-</ul>
-</div>
-</div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0e923b87">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">by_rule</span><span class="p">(</span><span class="n">intervals</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
-    <span class="n">chosen</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">intervals</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">):</span>
-        <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">or</span> <span class="n">b</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">chosen</span><span class="p">):</span>
-            <span class="n">chosen</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">chosen</span>
-
-<span class="c1"># Deliberate error: order by start time or by duration.</span>
-<span class="n">start</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">)]</span>
-<span class="n">short</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"rule     greedy optimum"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">I</span><span class="p">,</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"start"</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
-                     <span class="p">(</span><span class="s2">"duration"</span><span class="p">,</span> <span class="n">short</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
-                     <span class="p">(</span><span class="s2">"finish"</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">])]:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">by_rule</span><span class="p">(</span><span class="n">I</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">))</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">brute_activity</span><span class="p">(</span><span class="n">I</span><span class="p">)</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>rule     greedy optimum
-start         1       3
-duration      1       2
-finish        3       3
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=19f02e2f">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Wrong-rule:-fewest-conflicts-(KT-4.1)">Wrong rule: fewest conflicts (KT 4.1)<a class="anchor-link" href="#Wrong-rule:-fewest-conflicts-(KT-4.1)">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d05_conflicts.png" width="720"/>
-<p>X overlaps only B and C. Every other interval has at least
-three conflicts. Choosing X first leaves at most two more choices.
-A, B, C, D form a compatible set of size four.</p>
-</div>
-</div>
-</div>
-</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=57acd53f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="KT-4.2:-minimizing-lateness">KT 4.2: minimizing lateness<a class="anchor-link" href="#KT-4.2:-minimizing-lateness">¶</a></h3><p>All jobs are available at time 0. Job $i$ takes $t_i&gt;0$
-time units and has deadline $d_i$.
-For completion time $f_i$, its lateness is
-$\ell_i=\max(0,f_i-d_i)$.
-Minimize the maximum lateness $L=\max_i\ell_i$.</p>
+<h3 id="An-exchange-argument:-minimizing-lateness">An exchange argument: minimizing lateness<a class="anchor-link" href="#An-exchange-argument:-minimizing-lateness">¶</a></h3><p>Now one machine must process $n$ jobs, all available at time 0. Job $i$ needs $t_i&gt;0$ consecutive time units and has a <u>deadline</u> $d_i$. If it finishes at time $f_i$, its <u>lateness</u> is $\ell_i=\max(0,f_i-d_i)$. Every job must run, and the goal is to minimize the maximum lateness $L=\max_i\ell_i$.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-035">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Two natural rules fail. Shortest job first, on the jobs $(t,d)=(1,100)$ and $(10,10)$, gives $L=1$, while running the long job first gives $L=0$. Smallest slack $d_i-t_i$, on $(1,2)$ and $(10,10)$, runs the long job first and gets $L=9$; the other order gives $L=1$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6c414de5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Earliest-deadline-first-(after-KT-4.2)">Earliest deadline first (after KT 4.2)<a class="anchor-link" href="#Earliest-deadline-first-(after-KT-4.2)">¶</a></h3><p>Deadlines fix the order; durations fix the times. Python: job i-1 is the pair jobs[i-1].</p>
 <div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.92em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Minimize-Lateness</span>(t, d, n)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span>sort the jobs so that d[1] ≤ d[2] ≤ ⋯ ≤ d[n]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">2</span>time = 0 <span style="color:#8a8578;font-style:italic">// the jobs run back to back</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">3</span><b>for</b> i = 1 <b>to</b> n</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">4</span>    s[i] = time</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">5</span>    f[i] = time + t[i]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">6</span>    time = f[i]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">7</span><b>return</b> s and f</div></div>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f05040ba">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-036">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="KT-4.2:-idle-time-and-inversions">KT 4.2: idle time and inversions<a class="anchor-link" href="#KT-4.2:-idle-time-and-inversions">¶</a></h3><p>There is an optimal schedule with no idle time: shift jobs left;
-no completion time or lateness increases.</p>
-<p>An inversion is a pair of jobs scheduled in order $i,j$
-with $d_i&gt;d_j$. If any inversion exists, an adjacent
-inverted pair exists. Swap such a pair in an idle-free schedule.</p>
+<p>KT's rule is <u>earliest deadline first</u>: line 1 sorts by deadline, and lines 2–6 run the jobs back to back from time 0. The next cell runs it on six <code>(duration, deadline)</code> pairs.</p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fc17e1ec">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="KT-4.2:-exchange">KT 4.2: exchange<a class="anchor-link" href="#KT-4.2:-exchange">¶</a></h3><p>The pair starts at time $u$: $i$ finishes at $u+t_i$, $j$ at
-$v=u+t_i+t_j$. After swapping, $j$ finishes earlier.
-Job $i$ now finishes at $v$, and
-$$\max(0,v-d_i)\le\max(0,v-d_j).$$
-All other completion times stay the same.</p>
-</div>
-</div>
-</div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=39481b34">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="KT-4.2:-eliminate-inversions">KT 4.2: eliminate inversions<a class="anchor-link" href="#KT-4.2:-eliminate-inversions">¶</a></h3><p>Each adjacent inverted swap reduces the inversion count by one
-without increasing maximum lateness.
-Starting from an idle-free optimal schedule, eliminate all
-inversions. Equal deadlines may be reordered at no cost.
-The resulting earliest-deadline schedule is optimal.</p>
-</div>
-</div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6cbe96eb">
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6cbe96eb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11525,98 +11638,145 @@ The resulting earliest-deadline schedule is optimal.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d67aaf93">
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f05040ba">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">permutations</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">max_lateness</span><span class="p">(</span><span class="n">jobs</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
-    <span class="n">end</span><span class="p">,</span> <span class="n">L</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
-    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">order</span><span class="p">:</span>
-        <span class="n">end</span> <span class="o">+=</span> <span class="n">jobs</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
-        <span class="n">L</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">end</span> <span class="o">-</span> <span class="n">jobs</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>
-    <span class="k">return</span> <span class="n">L</span>
-
-<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
-    <span class="n">jobs</span> <span class="o">=</span> <span class="p">[(</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">15</span><span class="p">))</span>
-            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">))]</span>
-    <span class="n">best</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">max_lateness</span><span class="p">(</span><span class="n">jobs</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
-               <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">permutations</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">jobs</span><span class="p">))))</span>
-    <span class="k">assert</span> <span class="n">minimize_lateness</span><span class="p">(</span><span class="n">jobs</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">best</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"EDF equals the brute-force optimum on 100 instances"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>EDF equals the brute-force optimum on 100 instances
-</pre>
-</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Sorting in line 1 takes $O(n\lg n)$ time and lines 3–6 take $\Theta(n)$, so the algorithm runs in $O(n\lg n)$ time. The output <code>([0, 1, 2, 3, 4, 5], 1)</code> is easy to check. The jobs are already listed by deadline, so the order is unchanged, and they finish at times 3, 5, 6, 10, 13 and 15. Only the fourth job, with deadline 9, is late, by one unit, so $L=1$.</p>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-038">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Can any order do better? The rule ignores every $t_i$, which looks suspicious. The proof starts with a simple fact (KT 4.7): some optimal schedule has no <u>idle time</u>, no gap while jobs are waiting, since sliding jobs earlier never makes one finish later.</p>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-039">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Call a pair of jobs an <u>inversion</u> if the job with the later deadline runs first. Our schedule has none. All schedules without inversions or idle time have the same maximum lateness (4.8): they differ only in the order of jobs with equal deadlines, and the last of those always finishes at the same time.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-040">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>So it suffices to find an optimal schedule without inversions. If a schedule has an inversion, it has one between neighbors: walking from the first job of the pair to the second, the deadline must drop at some step.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fc17e1ec">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Swap two such neighbors $i$ and $j$, with $d_i&gt;d_j$, in an optimal schedule without idle time. The other jobs keep their finish times, and $j$ now finishes earlier. Job $i$ now finishes at time $v$, where $j$ used to finish, so its new lateness is at most the old lateness of $j$:</p>
+<p>$$\max(0,v-d_i)\le\max(0,v-d_j).$$</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=39481b34">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Each swap removes one inversion and never raises $L$. After at most $\binom n2$ swaps we reach an optimal schedule with no inversions (4.9), so by (4.8) earliest deadline first is optimal (4.10).</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8160c5af">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Interval-partitioning-(KT-4.1)">Interval partitioning (KT 4.1)<a class="anchor-link" href="#Interval-partitioning-(KT-4.1)">¶</a></h3><p>Schedule every interval using as few rooms as possible
-(CLRS Exercise 15.1-4 calls them lecture halls).
-The depth is the maximum number of intervals containing
-any single time. Each such interval needs a different room.
-Hence depth is a lower bound on the room count.</p>
+<h3 id="A-structural-bound:-interval-partitioning">A structural bound: interval partitioning<a class="anchor-link" href="#A-structural-bound:-interval-partitioning">¶</a></h3><p>Suppose now that every interval must be scheduled, using as few rooms as possible; CLRS Exercise 15.1-4 calls the rooms lecture halls. The <u>depth</u> of a set of intervals is the largest number of them that contain one common point in time. Intervals that share a point need different rooms, so <strong>every schedule uses at least as many rooms as the depth</strong> (KT 4.4).</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-047">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Is the depth always enough? A greedy algorithm adapted from KT 4.1 says yes. It scans the intervals by start time and gives each one a room that is free at its start, opening a new room only when none is free.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=23debe6d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Room-allocation-(after-KT-4.1)">Room allocation (after KT 4.1)<a class="anchor-link" href="#Room-allocation-(after-KT-4.1)">¶</a></h3><p>Python: a heapq list of (finish, room) pairs is Q; intervals are indexed from 0.</p>
 <div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.77em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Interval-Partition</span>(I)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span>sort I by nondecreasing start time</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">2</span>Q = ∅ <span style="color:#8a8578;font-style:italic">// rooms, keyed by the finish time of their last interval</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">3</span><b>for</b> <b>each</b> interval i <b>in</b> I</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">4</span>    <b>if</b> Q is nonempty <b>and</b> minimum finish in Q ≤ sᵢ</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">5</span>        r = <span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Extract-Min</span>(Q) <span style="color:#8a8578;font-style:italic">// reuse the room that frees first</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">6</span>    <b>else</b> allocate a new room r</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">7</span>    assign i to r</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">8</span>    r.finish = fᵢ</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">9</span>    <span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Insert</span>(Q, r)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">10</span><b>return</b> the room assignments</div></div>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-048">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>After KT 4.1, a min-priority queue $Q$ holds the rooms keyed by the finish time of their last interval. Line 4 asks whether the room that frees first is free in time; if not, line 6 opens one.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9b8b2ab0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Greedy-attains-the-depth-(KT-4.1)">Greedy attains the depth (KT 4.1)<a class="anchor-link" href="#Greedy-attains-the-depth-(KT-4.1)">¶</a></h3><p>When greedy opens room d at start time s, each of the d-1
-other rooms holds an interval finishing after s.
-Those intervals started no later than s, so all d intervals
-contain time s: the depth is at least d.
-Greedy therefore uses exactly depth rooms.</p>
+<p>Why does greedy reach the depth? Suppose it opens a $d$th room for an interval that starts at time $s$. Then each of the other $d-1$ rooms holds an interval that finishes after $s$, and since intervals are scanned by start time, each of them started at or before $s$. Together with the new interval, $d$ intervals contain time $s$, so the depth is at least $d$.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1ae02340">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-050">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Greedy therefore never uses more rooms than the depth, and by the bound no schedule uses fewer: <strong>greedy is optimal</strong> (KT 4.6). The cell runs it on $[0,3),[1,4),[3,5)$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1ae02340">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">heapq</span>
@@ -11654,56 +11814,36 @@ Greedy therefore uses exactly depth rooms.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6cd551d0">
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-053">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">depth</span><span class="p">(</span><span class="n">intervals</span><span class="p">):</span>
-    <span class="n">events</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">([(</span><span class="n">s</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">intervals</span><span class="p">]</span>
-                    <span class="o">+</span> <span class="p">[(</span><span class="n">f</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">intervals</span><span class="p">])</span>
-    <span class="n">best</span> <span class="o">=</span> <span class="n">cur</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">delta</span> <span class="ow">in</span> <span class="n">events</span><span class="p">:</span>     <span class="c1"># a finish at t sorts before a start</span>
-        <span class="n">cur</span> <span class="o">+=</span> <span class="n">delta</span>
-        <span class="n">best</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">best</span><span class="p">,</span> <span class="n">cur</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">best</span>
-
-<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">300</span><span class="p">):</span>
-    <span class="n">I</span> <span class="o">=</span> <span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="mi">2</span><span class="p">)))</span>
-         <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">))]</span>
-    <span class="k">assert</span> <span class="n">partition</span><span class="p">(</span><span class="n">I</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">depth</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"rooms used = depth on 300 random instances"</span><span class="p">)</span>
-</pre></div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The output <code>([0, 1, 0], 2)</code> means that $[0,3)$ and $[3,5)$ share room 0 while $[1,4)$ gets room 1. When $[3,5)$ arrives, room 0 frees first, at time 3, and half-open intervals allow the reuse. Two rooms match the depth, since time 1 lies in two intervals.</p>
 </div>
 </div>
 </div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-054">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>rooms used = depth on 300 random instances
-</pre>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Sorting costs $O(n\lg n)$, and each interval adds one heap push and at most one pop, so the whole algorithm runs in $O(n\lg n)$ time.</p>
 </div>
 </div>
 </div>
-</div>
-</div></section></section><section><section>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e9e8d4ce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="15.2-Elements-of-the-Greedy-Strategy">15.2 Elements of the Greedy Strategy<a class="anchor-link" href="#15.2-Elements-of-the-Greedy-Strategy">¶</a></h2><p>CLRS develops a greedy algorithm by reducing a DP formulation
-to a sequence of safe choices and a single remaining subproblem.</p>
+<h2 id="15.2-Elements-of-the-Greedy-Strategy">15.2 Elements of the Greedy Strategy<a class="anchor-link" href="#15.2-Elements-of-the-Greedy-Strategy">¶</a></h2>
 </div>
 </div>
 </div>
@@ -11714,64 +11854,112 @@ to a sequence of safe choices and a single remaining subproblem.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Six-steps-in-Section-15.1">Six steps in Section 15.1<a class="anchor-link" href="#Six-steps-in-Section-15.1">¶</a></h3><ol>
-<li>Determine the optimal substructure of the problem.</li>
-<li>Develop a recursive solution.</li>
-<li>Show that if you make the greedy choice, only one
-subproblem remains.</li>
-<li>Prove that it is always safe to make the greedy choice.</li>
-<li>Develop a recursive algorithm for the greedy strategy.</li>
-<li>Convert the recursive algorithm to an iterative one.</li>
-</ol>
+<p>A greedy algorithm builds a solution by a sequence of choices, each the one that looks best at the moment. That does not always yield an optimum, but for activity selection it did. Looking back, Section 15.1 took six steps: find the optimal substructure, write a recursive solution, show that the greedy choice leaves one subproblem, prove the choice safe, write a recursive greedy algorithm, and turn it into a loop.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1d47b71e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Three-step-design">Three-step design<a class="anchor-link" href="#Three-step-design">¶</a></h3><ol>
-<li>Formulate the problem so one choice leaves one subproblem.</li>
-<li>Prove that some optimum makes the greedy choice.</li>
-<li>Show that the greedy choice plus an optimal remainder
-yields an optimum of the original problem.</li>
-</ol>
+<p>The usual route is shorter. Cast the problem so that one choice leaves one subproblem; prove that some optimal solution makes the greedy choice; and show that this choice plus an optimal solution of the rest is optimal.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b6d05c48">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Two-key-ingredients">Two key ingredients<a class="anchor-link" href="#Two-key-ingredients">¶</a></h3><p><strong>Greedy-choice property:</strong> you can assemble a globally optimal
-solution by making locally optimal (greedy) choices.</p>
-<p><strong>Optimal substructure:</strong> an optimal solution contains optimal
-solutions to subproblems.</p>
-<p>DP solves subproblems before choosing; greedy makes its first
-choice before solving any subproblem.</p>
+<h3 id="Greedy-choice-property">Greedy-choice property<a class="anchor-link" href="#Greedy-choice-property">¶</a></h3><p>The first sign that greedy will work is the <u>greedy-choice property</u>: locally best choices assemble a globally optimal solution. A choice may depend on earlier choices, but never on later ones or on solutions of subproblems.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-057">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>This is the difference from dynamic programming, which solves subproblems before it chooses and so usually works bottom-up. A greedy algorithm chooses first and then solves the one subproblem left, top-down. The proof usually resembles Theorem 15.1: exchange a choice of an optimal solution for the greedy one.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-058">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Greedy choices are also cheap: sorting the input first, or keeping candidates in a priority queue, makes each one fast.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-059">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Optimal-substructure">Optimal substructure<a class="anchor-link" href="#Optimal-substructure">¶</a></h3><p>The second sign is <u>optimal substructure</u>, met in dynamic programming (see 14.3 Elements of Dynamic Programming in Lecture 4): an optimal solution contains optimal solutions to subproblems. For greedy algorithms the argument is simpler, because we may assume that we reached the subproblem by making the greedy choice.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-060">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>We only show that the greedy choice, combined with an optimal solution of the remaining subproblem, is optimal for the whole problem. Applying this at every step is an induction on the subproblems, which proves the entire sequence of greedy choices optimal.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-061">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Greedy-versus-dynamic-programming">Greedy versus dynamic programming<a class="anchor-link" href="#Greedy-versus-dynamic-programming">¶</a></h3><p>Both strategies rely on optimal substructure, so it is easy to pick the wrong one. Two knapsack problems show the difference. A thief can carry at most $W$ pounds and chooses among $n$ items; item $i$ is worth $v_i$ dollars and weighs $w_i$ pounds. In the <u>0-1 knapsack problem</u> each item is taken whole or left behind, like a gold bar.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-062">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In the <u>fractional knapsack problem</u> the thief may take any fraction of an item, like gold dust. Both have optimal substructure: after removing one item, or the part of it in an optimal load, the rest of the load must be optimal for the remaining capacity.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=62b81f71">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Figure-15.3:-knapsack">Figure 15.3: knapsack<a class="anchor-link" href="#Figure-15.3:-knapsack">¶</a></h3><table>
+<table>
 <thead>
 <tr>
 <th>Item</th>
 <th style="text-align:right">Weight</th>
 <th style="text-align:right">Value</th>
-<th style="text-align:right">Value / weight</th>
+<th style="text-align:right">Value per pound</th>
 </tr>
 </thead>
 <tbody>
@@ -11795,46 +11983,70 @@ choice before solving any subproblem.</p>
 </tr>
 </tbody>
 </table>
-<p>Capacity W = 50. In 0/1 knapsack each item is indivisible.
-Fractional knapsack allows any fraction of an item.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-063">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Figure 15.3 uses $W=50$ and these three items. Item 1 has the highest value per pound, 6 dollars, followed by item 2 with 5 and item 3 with 4.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e8a12cff">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Fractional-optimum">Fractional optimum<a class="anchor-link" href="#Fractional-optimum">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d05_knapsack.png" width="780"/>
-<p>Take items 1 and 2, then 2/3 of item 3.
-Value = 60 + 100 + 80 = 240.</p>
+<img alt="No description has been provided for this image" src="imgs/d05_knapsack.png" width="780"/>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-064">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>For the fractional problem, greedy by value per pound takes items 1 and 2 whole, 30 pounds for 160 dollars, then 20 of item 3's 30 pounds, worth 80. The load is worth 240, the top bar.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=90f0c586">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Why-density-greedy-works-(Exercise-15.2-1)">Why density greedy works (Exercise 15.2-1)<a class="anchor-link" href="#Why-density-greedy-works-(Exercise-15.2-1)">¶</a></h3><p>Suppose an optimal solution leaves some higher-density item
-unused while taking a positive weight of a lower-density item.
-Exchange an equal weight $\delta$ of the two items.
-The gain is $\delta(\rho_{high}-\rho_{low})\ge0$.
-Repeat to obtain an optimum taking items in density order.
-Sorting by value per pound takes $O(n\lg n)$ time.</p>
+<p>Why is the value-per-pound rule optimal? Suppose an optimal load leaves part of a denser item behind while it carries some weight of a less dense item. Trading $\delta$ pounds of the less dense item for $\delta$ pounds of the denser one changes the value by $\delta(\rho_{\text{high}}-\rho_{\text{low}})\ge0$, where $\rho$ is value per pound. Repeating such trades gives an optimal load that follows the greedy order (Exercise 15.2-1).</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f66b3cc1">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-065">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Sorting by value per pound dominates the work, so the algorithm runs in $O(n\lg n)$ time. The cell checks it on Figure 15.3.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f66b3cc1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fractional_knapsack</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">W</span><span class="p">):</span>
@@ -11873,20 +12085,27 @@ Sorting by value per pound takes $O(n\lg n)$ time.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="0/1-knapsack:-greedy-fails">0/1 knapsack: greedy fails<a class="anchor-link" href="#0/1-knapsack:-greedy-fails">¶</a></h3><p>Density greedy takes item 1 first. The solutions with item 1
-give 160 (items 1, 2) or 180 (items 1, 3).
-The optimum takes items 2 and 3 for 220.
-Empty space lowers the value per pound of the load, so
-compare taking and skipping each item: the DP of week 5.</p>
+<p>The output is <code>240.0</code>, a float because of the division. For the 0-1 problem the same rule fails. It takes item 1 first, and the only loads that contain item 1 are items 1 and 2, worth 160, and items 1 and 3, worth 180. The optimum leaves item 1 behind and takes items 2 and 3 for 220, the bottom bar.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5c196e41">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-068">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Item 1 leaves capacity unused, and empty space lowers the value per pound of the whole load. Each item needs a comparison of the best load with it and without it, which leads to dynamic programming (see 0/1 Knapsack (KT 6.4) in Lecture 4). The cell runs both.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5c196e41">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Deliberate error: density greedy for indivisible items.</span>
@@ -11922,12 +12141,23 @@ compare taking and skipping each item: the DP of week 5.</p>
 </div>
 </div>
 </div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-069">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Greedy collects 160 and the table finds 220, as the assertion confirms. With integer weights and capacity, as CLRS assumes, the table <code>d</code> is the $O(nW)$ dynamic program of Exercise 15.2-2: <code>d[i][c]</code> is the best value from the first <code>i</code> items with capacity <code>c</code>, the larger of skipping item <code>i</code> and taking it. The two quizzes ask for both knapsack optima and review the main facts of 15.1 and 15.2.</p>
+</div>
+</div>
+</div>
 </div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3336b40d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"greedy.json"</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
@@ -12172,9 +12402,9 @@ compare taking and skipping each item: the DP of week 5.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="4b9b2331-c783-42d3-9d9a-572838e517e0" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="c8f757db-4826-4be7-935c-7ab51a98def6" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('4b9b2331-c783-42d3-9d9a-572838e517e0');
+var element = document.getElementById('c8f757db-4826-4be7-935c-7ab51a98def6');
 var questionspgagdFYYSKnS=[{"question": "With capacity $W = 50$ and items $(w, v) = (10, 60), (20, 100), (30, 120)$, what optimal values do fractional and 0/1 knapsack achieve (CLRS Fig. 15.3)?", "type": "multiple_choice", "answers": [{"answer": "Both achieve $240$, because greedy by value per pound solves both knapsack variants.", "correct": false, "feedback": "0/1 knapsack forbids taking $2/3$ of item 3, so $240$ is unattainable and greedy by $v_i/w_i$ fails on 0/1 knapsack."}, {"answer": "Fractional achieves $220$ and 0/1 achieves $160$, because item 1 must always be chosen first.", "correct": false, "feedback": "Fractional reaches $240$ by adding $20$ pounds of item 3, and 0/1 reaches $220$ by skipping item 1 and taking items 2 and 3."}, {"answer": "Fractional achieves $240$ (greedy by $v_i/w_i$); 0/1 achieves $220$ (items 2 and 3, beating greedy's $160$).", "correct": true, "feedback": "Fractional takes items 1, 2, and $2/3$ of 3 ($60 + 100 + 80 = 240$), while 0/1 takes items 2 and 3 ($100 + 120 = 220$)."}, {"answer": "Fractional achieves $240$ and 0/1 achieves $180$ (items 1 and 3), since item 1 has the best ratio.", "correct": false, "feedback": "Taking items 1 and 3 leaves $10$ pounds unused for value $180$, which is beaten by items 2 and 3 filling $50$ pounds for $220$."}]}];
 
 if (typeof Question === 'undefined') {
@@ -13259,7 +13489,7 @@ function try_show() {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"greedy.json"</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
@@ -13504,9 +13734,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="b0015632-8054-47fa-b5dd-02b2d2b62957" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="ff8a0d1a-dfd3-4f74-8a96-e0cd5b2e7afe" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('b0015632-8054-47fa-b5dd-02b2d2b62957');
+var element = document.getElementById('ff8a0d1a-dfd3-4f74-8a96-e0cd5b2e7afe');
 var questionsVofWkjqbBzNH=[{"question": "Which statements about greedy algorithms (CLRS 15.1\u201315.2; KT 4.1\u20134.2) are TRUE? Select all that apply.", "type": "many_choice", "answers": [{"answer": "Both greedy algorithms and dynamic programming rely on optimal substructure, while greedy also needs the greedy-choice property.", "correct": true, "feedback": "CLRS 15.2 highlights optimal substructure as shared by both paradigms, with the greedy-choice property distinguishing greedy problems."}, {"answer": "In KT's minimizing-lateness exchange argument, swapping an adjacent inverted pair (earlier deadline after later deadline) never increases maximum lateness.", "correct": true, "feedback": "Swapping adjacent jobs $(i, j)$ with $d_i > d_j$ only moves $i$ to $j$'s old finish time, so $i$'s new lateness cannot exceed $j$'s old lateness."}, {"answer": "If an optimization problem has optimal substructure, then a greedy algorithm is guaranteed to find an optimal solution.", "correct": false, "feedback": "0/1 knapsack and matrix-chain multiplication have optimal substructure but lack a greedy-choice property."}, {"answer": "If $n$ input activities are unsorted, sorting by finish time first yields an $O(n \\lg n)$ total time for activity selection.", "correct": true, "feedback": "Sorting takes $O(n \\lg n)$ time and GREEDY-ACTIVITY-SELECTOR then scans the sorted list in $\\Theta(n)$ time."}]}];
 
 if (typeof Question === 'undefined') {
@@ -14593,20 +14823,40 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="15.3-Huffman-Codes">15.3 Huffman Codes<a class="anchor-link" href="#15.3-Huffman-Codes">¶</a></h2><p>Encode characters by binary codewords to minimize the number
-of bits needed for a file with known character frequencies.
-Huffman constructs an optimal prefix-free code.</p>
+<h2 id="15.3-Huffman-Codes">15.3 Huffman Codes<a class="anchor-link" href="#15.3-Huffman-Codes">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-070">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Our last greedy algorithm compresses data, and CLRS reports typical savings of 20% to 90%. Suppose a file of 100,000 characters uses only the six characters a to f, with the frequencies of Figure 15.4: a occurs 45,000 times, b 13,000 times, and so on. We want a <u>binary character code</u>, which represents each character by its own bit string, called its <u>codeword</u>, that makes the file as short as possible.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-071">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>A <u>fixed-length code</u> needs $\lceil\lg n\rceil$ bits for $n\ge2$ characters, 3 bits for our six, so the file takes $100{,}000\cdot3=300{,}000$ bits. Can we do better?</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bc988aa7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Figure-15.4:-character-frequencies">Figure 15.4: character frequencies<a class="anchor-link" href="#Figure-15.4:-character-frequencies">¶</a></h3><table>
+<table>
 <thead>
 <tr>
 <th>Character</th>
@@ -14651,68 +14901,121 @@ Huffman constructs an optimal prefix-free code.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-072">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>A <u>variable-length code</u> gives frequent characters short codewords and rare characters long ones. The last row is such a code: a gets the single bit 0, while f gets 1100.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=be9e6535">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Compare-the-bit-counts">Compare the bit counts<a class="anchor-link" href="#Compare-the-bit-counts">¶</a></h3><p>A 100,000-character file over a–f.</p>
-<p>Fixed length (3 bits each): $100{,}000\cdot3=300{,}000$ bits.</p>
-<p>Variable length:
-$$(45\cdot1+13\cdot3+12\cdot3+16\cdot3+9\cdot4+5\cdot4)
-\cdot1{,}000=224{,}000\text{ bits},$$
-a saving of approximately 25%. This code is optimal.</p>
+<p>Counting bits character by character, the variable-length code needs</p>
+<p>$$(45\cdot1+13\cdot3+12\cdot3+16\cdot3+9\cdot4+5\cdot4)\cdot1{,}000=224{,}000$$</p>
+<p>bits, about 25% fewer than 300,000. We will prove that no prefix-free code does better for this file, and the next slide explains why prefix-free codes suffice.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-073">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>But the codewords have different lengths. How does a reader of the bit string know where one codeword ends and the next begins? The answer is a property of this particular code.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f525e867">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Prefix-free-codes">Prefix-free codes<a class="anchor-link" href="#Prefix-free-codes">¶</a></h3><p>No codeword is a prefix of another codeword.
-Concatenation encodes a sequence; each next codeword is
-uniquely identified during decoding.</p>
-<ul>
-<li>Encode: face → 1100 · 0 · 100 · 1101 = 110001001101</li>
-<li>Decode: 100011001101 → 100 · 0 · 1100 · 1101 → cafe</li>
-</ul>
+<h3 id="Prefix-free-codes">Prefix-free codes<a class="anchor-link" href="#Prefix-free-codes">¶</a></h3><p>In a <u>prefix-free code</u>, no codeword is a prefix of another. Restricting attention to such codes costs nothing: CLRS notes, without proof, that a prefix-free code can always compress as well as any character code. Encoding just concatenates codewords, so the file face, with codewords <code>1100</code>, <code>0</code>, <code>100</code> and <code>1101</code>, becomes <code>110001001101</code>.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-074">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Decoding is easy because the first codeword of the bit string is unambiguous. Read bits until they form a codeword, output its character, and repeat on the rest: <code>100011001101</code> splits only as <code>100</code>, <code>0</code>, <code>1100</code>, <code>1101</code>, which spells cafe.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8e1a7830">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Figure-15.5(b):-code-tree">Figure 15.5(b): code tree<a class="anchor-link" href="#Figure-15.5(b):-code-tree">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d05_huffman.png" width="750"/>
-<p>Left edges represent 0, right edges represent 1.
-Characters occur at leaves.</p>
+<img alt="No description has been provided for this image" src="imgs/d05_huffman.png" width="750"/>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-075">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Figure 15.5(b) stores the code as a binary tree. A codeword is the path from the root to a leaf, 0 for left and 1 for right, and each internal node shows the total frequency below it.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c27849dc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Code-trees-and-their-cost-(15.4)">Code trees and their cost (15.4)<a class="anchor-link" href="#Code-trees-and-their-cost-(15.4)">¶</a></h3><p>An optimal code is a full binary tree: every nonleaf has two
-children (Exercise 15.3-2), so it has |C| leaves and |C| - 1
-internal nodes. The fixed-length tree is not full.
-$$B(T)=\sum_{c\in C} c.\mathit{freq}\cdot d_T(c).$$
-The depth $d_T(c)$ of a leaf is the length of its codeword.</p>
+<p>When all frequencies are positive and $|C|\ge2$, an optimal code is always a <u>full binary tree</u>, in which every internal node has two children (Exercise 15.3-2). The fixed-length tree is not full: some codewords start with 10 but none with 11. A full tree for an alphabet $C$ has $|C|$ leaves and $|C|-1$ internal nodes. With $c.\mathit{freq}$ the frequency of $c$ and $d_T(c)$ the depth of its leaf, which is its codeword length, the file takes</p>
+<p>$$B(T)=\sum_{c\in C}c.\mathit{freq}\cdot d_T(c)\qquad(15.4)$$</p>
+<p>bits, the <u>cost</u> of the tree $T$.</p>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-077">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Constructing-a-Huffman-code">Constructing a Huffman code<a class="anchor-link" href="#Constructing-a-Huffman-code">¶</a></h3><p>Huffman's greedy algorithm builds an optimal tree bottom-up; the code it produces is called a <u>Huffman code</u>. It starts with one leaf per character and performs $|C|-1$ merges. Each merge removes the two least frequent objects from a min-priority queue $Q$ keyed on $\mathit{freq}$ and inserts a new node whose frequency is their sum.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-078">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>This time we look at the pseudocode before the proof, because seeing the algorithm first makes its greedy choice clear.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09068feb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -14723,14 +15026,25 @@ The depth $d_T(c)$ of a leaf is the length of its codeword.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-079">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Line 2 fills $Q$ with the leaves. Each of the $n-1$ iterations of lines 3–10 extracts the two lightest nodes $x$ and $y$ and inserts their new parent $z$. Line 11 returns the last node, the root.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d67d6c30">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Figure-15.6:-merge-sequence">Figure 15.6: merge sequence<a class="anchor-link" href="#Figure-15.6:-merge-sequence">¶</a></h3><table>
+<table>
 <thead>
 <tr>
 <th>Step</th>
@@ -14774,12 +15088,45 @@ The depth $d_T(c)$ of a leaf is the length of its codeword.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=80a8c3de">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-081">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Figure 15.6 runs <span style="font-variant:small-caps">Huffman</span> on Figure 15.4, in thousands. The two smallest frequencies, 5 for f and 9 for e, merge first into 14; then c and b, 12 and 13, merge into 25.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-082">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Next the two smallest are 14 and 16, so the subtree of f and e joins d in a node of 30. Then 25 and 30 merge into 55, and finally a, with 45, joins 55 at the root 100. The tree is exactly Figure 15.5(b), so its edge labels give the variable-length code of Figure 15.4.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-083">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The animation replays the five merges and accepts your own frequencies. The two cells after it start our Python version: a <code>Node</code> class for the tree, and a deliberate error that shows why a heap entry cannot be a bare <code>(freq, node)</code> pair. Predict what goes wrong when two frequencies are equal.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=80a8c3de">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">load_anim</span><span class="p">(</span><span class="s2">"d05-huffman"</span><span class="p">,</span> <span class="mi">505</span><span class="p">)</span>
@@ -15518,26 +15865,274 @@ The depth $d_T(c)$ of a leaf is the length of its codeword.</p>
 </div>
 </div>
 </div>
+</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=028f595a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">count</span>
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Node</span><span class="p">:</span>
+    <span class="n">char</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">left</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">right</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="kc">None</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_raises-exception" id="cell-id=f22d2dce">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Deliberate error: bare (freq, node) tuples. With equal</span>
+<span class="c1"># frequencies, heapq compares the Node objects themselves.</span>
+<span class="n">Q</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">5</span><span class="p">,</span> <span class="n">Node</span><span class="p">(</span><span class="s2">"e"</span><span class="p">)),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">Node</span><span class="p">(</span><span class="s2">"f"</span><span class="p">))]</span>
+<span class="n">heapq</span><span class="o">.</span><span class="n">heapify</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
+<pre>
+<span class="ansi-red-fg">---------------------------------------------------------------------------</span>
+<span class="ansi-red-fg">TypeError</span>                                 Traceback (most recent call last)
+    ... (truncated; run the cell to see the full traceback)
+<span class="ansi-green-fg">      3</span> Q = [(<span class="ansi-green-fg">5</span>, Node(<span class="ansi-yellow-fg">"e"</span>)), (<span class="ansi-green-fg">5</span>, Node(<span class="ansi-yellow-fg">"f"</span>))]
+<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">4</span> heapq.heapify(Q)
+
+<span class="ansi-red-fg">TypeError</span>: '&lt;' not supported between instances of 'Node' and 'Node'</pre>
+</div>
+</div>
+</div>
+</div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3c88aa97">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Python compares tuples entry by entry. Both entries have frequency 5, so <code>heapify</code> compares the <code>Node</code> objects next, and a dataclass defines no <code>&lt;</code>: hence the <code>TypeError</code>. CLRS keys $Q$ on $\mathit{freq}$ alone. We get the same effect with entries <code>(frequency, serial, node)</code>, where the serial number from <code>itertools.count</code> never repeats, so ties are settled before any node is compared.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-084">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The next three cells define <code>huffman</code>, which merges until one node remains, and <code>codewords</code>, which walks the tree adding 0 to the left and 1 to the right, then run both on Figure 15.4 with frequencies in units.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4e6e0098">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">huffman</span><span class="p">(</span><span class="n">freq</span><span class="p">):</span>
+    <span class="n">serial</span> <span class="o">=</span> <span class="n">count</span><span class="p">()</span>
+    <span class="n">Q</span> <span class="o">=</span> <span class="p">[(</span><span class="n">f</span><span class="p">,</span> <span class="nb">next</span><span class="p">(</span><span class="n">serial</span><span class="p">),</span> <span class="n">Node</span><span class="p">(</span><span class="n">c</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">freq</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
+    <span class="n">heapq</span><span class="o">.</span><span class="n">heapify</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span>
+    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">fx</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">heapq</span><span class="o">.</span><span class="n">heappop</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span>
+        <span class="n">fy</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">heapq</span><span class="o">.</span><span class="n">heappop</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="n">y</span><span class="p">)</span>
+        <span class="n">heapq</span><span class="o">.</span><span class="n">heappush</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="p">(</span><span class="n">fx</span><span class="o">+</span><span class="n">fy</span><span class="p">,</span> <span class="nb">next</span><span class="p">(</span><span class="n">serial</span><span class="p">),</span> <span class="n">z</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">Q</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c8ec2b2d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">codewords</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">char</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">node</span><span class="o">.</span><span class="n">char</span><span class="p">:</span> <span class="n">prefix</span><span class="p">}</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">codewords</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">prefix</span><span class="o">+</span><span class="s2">"0"</span><span class="p">)</span>
+            <span class="o">|</span> <span class="n">codewords</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">prefix</span><span class="o">+</span><span class="s2">"1"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6cd0836f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">freq</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="s2">"abcdef"</span><span class="p">,</span> <span class="p">[</span><span class="mi">45000</span><span class="p">,</span> <span class="mi">13000</span><span class="p">,</span> <span class="mi">12000</span><span class="p">,</span>
+                          <span class="mi">16000</span><span class="p">,</span> <span class="mi">9000</span><span class="p">,</span> <span class="mi">5000</span><span class="p">]))</span>
+<span class="n">tree</span> <span class="o">=</span> <span class="n">huffman</span><span class="p">(</span><span class="n">freq</span><span class="p">)</span>
+<span class="n">words</span> <span class="o">=</span> <span class="n">codewords</span><span class="p">(</span><span class="n">tree</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">words</span> <span class="o">==</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="s2">"abcdef"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"0"</span><span class="p">,</span> <span class="s2">"101"</span><span class="p">,</span> <span class="s2">"100"</span><span class="p">,</span> <span class="s2">"111"</span><span class="p">,</span>
+                                    <span class="s2">"1101"</span><span class="p">,</span> <span class="s2">"1100"</span><span class="p">]))</span>
+<span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">freq</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">words</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">[</span><span class="n">c</span><span class="p">]))</span>
+<span class="n">cost</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">freq</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">[</span><span class="n">c</span><span class="p">])</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">freq</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">cost</span> <span class="o">==</span> <span class="mi">224000</span> <span class="ow">and</span> <span class="nb">sum</span><span class="p">(</span><span class="n">freq</span><span class="o">.</span><span class="n">values</span><span class="p">())</span><span class="o">*</span><span class="mi">3</span> <span class="o">==</span> <span class="mi">300000</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cost</span><span class="p">,</span> <span class="s2">"bits"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>a 0 1
+b 101 3
+c 100 3
+d 111 3
+e 1101 4
+f 1100 4
+224000 bits
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-085">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The codewords and their lengths agree with Figure 15.4, and the cost is 224,000 bits against 300,000 for the fixed-length code, as the assertions check. As in lines 7–8, the node extracted first becomes the left child, which reproduces the tree of Figure 15.6.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-087">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The tree also decodes. The next cell's <code>encode</code> concatenates codewords, and <code>decode</code> walks down from the root, left on 0 and right on 1, outputs a character at each leaf and restarts at the root. It checks the file face from the prefix-free slide.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ac9078e4">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">words</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">text</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">root</span><span class="p">):</span>
+    <span class="n">node</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">root</span><span class="p">,</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">bit</span> <span class="ow">in</span> <span class="n">bits</span><span class="p">:</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">left</span> <span class="k">if</span> <span class="n">bit</span> <span class="o">==</span> <span class="s2">"0"</span> <span class="k">else</span> <span class="n">node</span><span class="o">.</span><span class="n">right</span>
+        <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">char</span><span class="p">:</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">char</span><span class="p">)</span>
+            <span class="n">node</span> <span class="o">=</span> <span class="n">root</span>
+    <span class="k">if</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">root</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"incomplete codeword"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+
+<span class="n">bits</span> <span class="o">=</span> <span class="n">encode</span><span class="p">(</span><span class="s2">"face"</span><span class="p">,</span> <span class="n">words</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">bits</span> <span class="o">==</span> <span class="s2">"110001001101"</span>
+<span class="k">assert</span> <span class="n">decode</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">tree</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"face"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">decode</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">tree</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>110001001101 face
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-088">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>It prints <code>110001001101 face</code>, the bits we built by hand and the word recovered from them. Restarting at the root after each leaf works only because no codeword is a prefix of another, and <code>decode</code> raises <code>ValueError</code> if the bits stop inside a codeword.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4d140b29">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Heap-complexity">Heap complexity<a class="anchor-link" href="#Heap-complexity">¶</a></h3><p>Build a binary min-heap in $O(n)$ time.
-Each of $n-1$ merges performs two extractions and one insertion,
-each costing $O(\lg n)$.
-Total time $O(n\lg n)$ and space $O(n)$.</p>
+<p>With a binary min-heap, <span style="font-variant:small-caps">Build-Min-Heap</span> fills $Q$ in $O(n)$ time (see 6.3 Building a Heap in Lecture 3). The loop runs $n-1$ times with three heap operations of $O(\lg n)$ time each, so <span style="font-variant:small-caps">Huffman</span> takes $O(n\lg n)$ time, and our <code>heapq</code> version makes the same calls.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5c2570de">
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-090">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The quiz asks you to trace <span style="font-variant:small-caps">Huffman</span> on five frequencies and compute $B(T)$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5c2570de">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"huffman.json"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
@@ -15782,9 +16377,9 @@ Total time $O(n\lg n)$ and space $O(n)$.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="6be0e47f-624c-49d3-b0cb-71100cb88b5e" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="3b99d436-4f35-4a2e-8f52-5be66312bb25" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('6be0e47f-624c-49d3-b0cb-71100cb88b5e');
+var element = document.getElementById('3b99d436-4f35-4a2e-8f52-5be66312bb25');
 var questionshsKhfQLnopMX=[{"question": "Trace HUFFMAN on frequencies $a:3, b:4, c:5, d:6, e:10$. What is the optimal tree cost $B(T) = \\sum c.\\text{freq} \\cdot d_T(c)$?", "type": "multiple_choice", "answers": [{"answer": "$63$", "correct": true, "feedback": "Merges are $3+4=7$, $5+6=11$, $7+10=17$, and $11+17=28$; depths are $c,d,e:2$ and $a,b:3$, giving $B(T) = 7+11+17+28 = 63$."}, {"answer": "$65$", "correct": false, "feedback": "$65$ comes from chaining $3+4=7$, $7+5=12$, $12+6=18$, $18+10=28$; after step 1 the two minimum queue elements are $5$ and $6$, not $5$ and $7$."}, {"answer": "$84$", "correct": false, "feedback": "$84 = 28 \\times 3$ is the cost of a fixed-length 3-bit code, not the optimal variable-length Huffman code."}, {"answer": "$28$", "correct": false, "feedback": "$28$ is only the total frequency at the root; $B(T)$ weights each character's frequency by its leaf depth $d_T(c)$."}]}];
 
 if (typeof Question === 'undefined') {
@@ -16871,63 +17466,73 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Lemma-15.2-(greedy-choice-property)">Lemma 15.2 (greedy-choice property)<a class="anchor-link" href="#Lemma-15.2-(greedy-choice-property)">¶</a></h3><p>Let C be an alphabet in which each character c ∈ C has
-frequency c.freq. Let x and y be two characters in C having
-the lowest frequencies. Then there exists an optimal
-prefix-free code for C in which the codewords for x and y
-have the same length and differ only in the last bit.</p>
+<h3 id="Correctness-of-Huffman's-algorithm">Correctness of Huffman's algorithm<a class="anchor-link" href="#Correctness-of-Huffman's-algorithm">¶</a></h3><p>The proof follows Section 15.2: a greedy-choice lemma and an optimal-substructure lemma. <strong>Lemma 15.2.</strong> Let $x$ and $y$ be two characters of lowest frequency in an alphabet $C$. Then some optimal prefix-free code for $C$ gives $x$ and $y$ codewords of the same length that differ only in their last bit.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-091">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In tree terms, $x$ and $y$ can be sibling leaves of maximum depth, which is exactly what the first merge of <span style="font-variant:small-caps">Huffman</span> creates.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=feaa9561">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Figure-15.7:-idea-of-the-proof">Figure 15.7: idea of the proof<a class="anchor-link" href="#Figure-15.7:-idea-of-the-proof">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d05_lemma152.png" width="720"/>
-<p>a, b: sibling leaves of maximum depth in an optimal tree T.
-Swap a and x, then b and y. Each swap does not increase cost:
-$$B(T)-B(T')=(a.\mathit{freq}-x.\mathit{freq})\,(d_T(a)-d_T(x))\ge0.$$</p>
+<img alt="No description has been provided for this image" src="imgs/d05_lemma152.png" width="720"/>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e49a0dc3">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-092">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Lemma-15.3-(optimal-substructure)">Lemma 15.3 (optimal substructure)<a class="anchor-link" href="#Lemma-15.3-(optimal-substructure)">¶</a></h3><p>Let x, y be characters of minimum frequency, and let
-$C'=(C-\{x,y\})\cup\{z\}$ with $z.\mathit{freq}=x.\mathit{freq}+y.\mathit{freq}$.
-Let T′ be any tree for an optimal prefix-free code for C′.
-Replacing leaf z in T′ by an internal node with children
-x and y gives a tree T for an optimal code for C.</p>
+<p>Figure 15.7: take sibling leaves $a$ and $b$ of maximum depth in an optimal tree $T$. Swapping $a$ with $x$ gives $T'$; swapping $b$ with $y$ then gives $T''$, where $x$ and $y$ are deepest siblings.</p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b0055109">
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-093">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Theorem-15.4">Theorem 15.4<a class="anchor-link" href="#Theorem-15.4">¶</a></h3><p>HUFFMAN produces an optimal prefix-free code.
-Lemma 15.2 permits the first merge in an optimum.
-Lemma 15.3 reduces the problem to the smaller alphabet.
-Induction on alphabet size proves the theorem.</p>
+<p>Each swap moves a less frequent character down and a more frequent one up. By (15.4) the first swap changes only the terms of $a$ and $x$:</p>
+<p>$$B(T)-B(T')=(a.\mathit{freq}-x.\mathit{freq})\,(d_T(a)-d_T(x))\ge0.$$</p>
+<p>The second swap is similar, so $T''$ costs no more than the optimal $T$.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b847caa9">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-094">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>So $T''$ is optimal too. The quiz asks why both factors above are nonnegative.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b847caa9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"huffman.json"</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
@@ -17172,9 +17777,9 @@ Induction on alphabet size proves the theorem.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="7711dbf6-98f4-4bba-a3bc-7602633b942e" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="08a35e4d-12a8-428a-a032-67cc5fb022c5" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('7711dbf6-98f4-4bba-a3bc-7602633b942e');
+var element = document.getElementById('08a35e4d-12a8-428a-a032-67cc5fb022c5');
 var questionsYGTdpeMvgcnN=[{"question": "In CLRS Lemma 15.2, swapping minimum-frequency leaf $x$ with a deepest leaf $a$ gives $B(T) - B(T') = (a.\\text{freq} - x.\\text{freq})(d_T(a) - d_T(x))$. Why is this $\\ge 0$?", "type": "multiple_choice", "answers": [{"answer": "Both factors are strictly negative, making their product positive.", "correct": false, "feedback": "Neither factor can be negative: $x$ cannot exceed $a$'s frequency, and $x$ cannot sit deeper than a maximum-depth leaf $a$."}, {"answer": "Both factors are nonnegative: $x$ has minimum frequency ($a.\\text{freq} \\ge x.\\text{freq}$) and $a$ has maximum depth ($d_T(a) \\ge d_T(x)$).", "correct": true, "feedback": "Multiplying two nonnegative differences guarantees $B(T') \\le B(T)$, so moving $x$ (and then $y$) to deepest siblings preserves optimality."}, {"answer": "Swapping $a$ and $x$ always decreases the number of internal nodes in $T$ by $1$.", "correct": false, "feedback": "Exchanging two leaves keeps the tree shape and internal-node count identical; only leaf depths of $a$ and $x$ swap."}, {"answer": "Every optimal Huffman tree is unique, so $a$ and $x$ must already have equal depth.", "correct": false, "feedback": "Optimal trees are not unique, and $x$ may initially sit strictly higher than $a$ ($d_T(x) < d_T(a)$) when frequencies tie."}]}];
 
 if (typeof Question === 'undefined') {
@@ -18255,271 +18860,118 @@ function try_show() {
 </div>
 </div>
 </div></div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3c88aa97">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e49a0dc3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Python-translation">Python translation<a class="anchor-link" href="#Python-translation">¶</a></h3><p>CLRS keys Q on the attribute z.freq. A Python heap entry is
-(frequency, counter, node); the unique counter breaks ties
-between equal frequencies, so nodes are never compared.
-The for loop of lines 3–10 (n - 1 merges) becomes a while
-loop that runs until one node is left.</p>
+<p><strong>Lemma 15.3.</strong> Let $x$ and $y$ have minimum frequency in $C$, and let $C'=(C-\{x,y\})\cup\{z\}$ with $z.\mathit{freq}=x.\mathit{freq}+y.\mathit{freq}$. If $T'$ is the tree of an optimal prefix-free code for $C'$, then replacing its leaf $z$ by an internal node with children $x$ and $y$ yields the tree $T$ of an optimal code for $C$.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=028f595a">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-098">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">count</span>
-
-<span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Node</span><span class="p">:</span>
-    <span class="n">char</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
-    <span class="n">left</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">right</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="kc">None</span>
-</pre></div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The key identity is $B(T)=B(T')+x.\mathit{freq}+y.\mathit{freq}$, since $x$ and $y$ sit one level below the old leaf $z$.</p>
 </div>
 </div>
 </div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_raises-exception" id="cell-id=f22d2dce">
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b0055109">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Deliberate error: bare (freq, node) tuples. With equal</span>
-<span class="c1"># frequencies, heapq compares the Node objects themselves.</span>
-<span class="n">Q</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">5</span><span class="p">,</span> <span class="n">Node</span><span class="p">(</span><span class="s2">"e"</span><span class="p">)),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">Node</span><span class="p">(</span><span class="s2">"f"</span><span class="p">))]</span>
-<span class="n">heapq</span><span class="o">.</span><span class="n">heapify</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span>
-</pre></div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Theorem 15.4.</strong> <span style="font-variant:small-caps">Huffman</span> produces an optimal prefix-free code. Lemma 15.2 makes its first merge safe, and Lemma 15.3 reduces the rest to the smaller alphabet $C'$, so induction on $|C|$ proves it.</p>
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>
-<span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">TypeError</span>                                 Traceback (most recent call last)
-    ... (truncated; run the cell to see the full traceback)
-<span class="ansi-green-fg">      3</span> Q = [(<span class="ansi-green-fg">5</span>, Node(<span class="ansi-yellow-fg">"e"</span>)), (<span class="ansi-green-fg">5</span>, Node(<span class="ansi-yellow-fg">"f"</span>))]
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">4</span> heapq.heapify(Q)
-
-<span class="ansi-red-fg">TypeError</span>: '&lt;' not supported between instances of 'Node' and 'Node'</pre>
-</div>
-</div>
-</div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4e6e0098">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">huffman</span><span class="p">(</span><span class="n">freq</span><span class="p">):</span>
-    <span class="n">serial</span> <span class="o">=</span> <span class="n">count</span><span class="p">()</span>
-    <span class="n">Q</span> <span class="o">=</span> <span class="p">[(</span><span class="n">f</span><span class="p">,</span> <span class="nb">next</span><span class="p">(</span><span class="n">serial</span><span class="p">),</span> <span class="n">Node</span><span class="p">(</span><span class="n">c</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">freq</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
-    <span class="n">heapq</span><span class="o">.</span><span class="n">heapify</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span>
-    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="n">fx</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">heapq</span><span class="o">.</span><span class="n">heappop</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span>
-        <span class="n">fy</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">heapq</span><span class="o">.</span><span class="n">heappop</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span>
-        <span class="n">z</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="n">y</span><span class="p">)</span>
-        <span class="n">heapq</span><span class="o">.</span><span class="n">heappush</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="p">(</span><span class="n">fx</span><span class="o">+</span><span class="n">fy</span><span class="p">,</span> <span class="nb">next</span><span class="p">(</span><span class="n">serial</span><span class="p">),</span> <span class="n">z</span><span class="p">))</span>
-    <span class="k">return</span> <span class="n">Q</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c8ec2b2d">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">codewords</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">char</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">{</span><span class="n">node</span><span class="o">.</span><span class="n">char</span><span class="p">:</span> <span class="n">prefix</span><span class="p">}</span>
-    <span class="k">return</span> <span class="p">(</span><span class="n">codewords</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">prefix</span><span class="o">+</span><span class="s2">"0"</span><span class="p">)</span>
-            <span class="o">|</span> <span class="n">codewords</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">prefix</span><span class="o">+</span><span class="s2">"1"</span><span class="p">))</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6cd0836f">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">freq</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="s2">"abcdef"</span><span class="p">,</span> <span class="p">[</span><span class="mi">45000</span><span class="p">,</span> <span class="mi">13000</span><span class="p">,</span> <span class="mi">12000</span><span class="p">,</span>
-                          <span class="mi">16000</span><span class="p">,</span> <span class="mi">9000</span><span class="p">,</span> <span class="mi">5000</span><span class="p">]))</span>
-<span class="n">tree</span> <span class="o">=</span> <span class="n">huffman</span><span class="p">(</span><span class="n">freq</span><span class="p">)</span>
-<span class="n">words</span> <span class="o">=</span> <span class="n">codewords</span><span class="p">(</span><span class="n">tree</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">words</span> <span class="o">==</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="s2">"abcdef"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"0"</span><span class="p">,</span> <span class="s2">"101"</span><span class="p">,</span> <span class="s2">"100"</span><span class="p">,</span> <span class="s2">"111"</span><span class="p">,</span>
-                                    <span class="s2">"1101"</span><span class="p">,</span> <span class="s2">"1100"</span><span class="p">]))</span>
-<span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">freq</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">words</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">[</span><span class="n">c</span><span class="p">]))</span>
-<span class="n">cost</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">freq</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">[</span><span class="n">c</span><span class="p">])</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">freq</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">cost</span> <span class="o">==</span> <span class="mi">224000</span> <span class="ow">and</span> <span class="nb">sum</span><span class="p">(</span><span class="n">freq</span><span class="o">.</span><span class="n">values</span><span class="p">())</span><span class="o">*</span><span class="mi">3</span> <span class="o">==</span> <span class="mi">300000</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">cost</span><span class="p">,</span> <span class="s2">"bits"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>a 0 1
-b 101 3
-c 100 3
-d 111 3
-e 1101 4
-f 1100 4
-224000 bits
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ac9078e4">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">words</span><span class="p">):</span>
-    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">text</span><span class="p">)</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">root</span><span class="p">):</span>
-    <span class="n">node</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">root</span><span class="p">,</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">bit</span> <span class="ow">in</span> <span class="n">bits</span><span class="p">:</span>
-        <span class="n">node</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">left</span> <span class="k">if</span> <span class="n">bit</span> <span class="o">==</span> <span class="s2">"0"</span> <span class="k">else</span> <span class="n">node</span><span class="o">.</span><span class="n">right</span>
-        <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">char</span><span class="p">:</span>
-            <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">char</span><span class="p">)</span>
-            <span class="n">node</span> <span class="o">=</span> <span class="n">root</span>
-    <span class="k">if</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">root</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"incomplete codeword"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
-
-<span class="n">bits</span> <span class="o">=</span> <span class="n">encode</span><span class="p">(</span><span class="s2">"face"</span><span class="p">,</span> <span class="n">words</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">bits</span> <span class="o">==</span> <span class="s2">"110001001101"</span>
-<span class="k">assert</span> <span class="n">decode</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">tree</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"face"</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">decode</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">tree</span><span class="p">))</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>110001001101 face
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div></section></section><section><section>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=73a5a7e0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><table>
+<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05r-100">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<table>
 <thead>
 <tr>
 <th>Problem</th>
 <th>Greedy choice</th>
 <th>Proof</th>
+<th>Time</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Activity selection</td>
 <td>Earliest finish</td>
-<td>Exchange / stays ahead</td>
+<td>Exchange (Thm 15.1), stays ahead</td>
+<td>$\Theta(n)$ after sorting</td>
 </tr>
 <tr>
-<td>Lateness (KT)</td>
+<td>Lateness (KT 4.2)</td>
 <td>Earliest deadline</td>
-<td>Exchange</td>
+<td>Exchange of inversions</td>
+<td>$O(n\lg n)$</td>
 </tr>
 <tr>
-<td>Partitioning (KT)</td>
-<td>Earliest start, reuse a free room</td>
+<td>Partitioning (KT 4.1)</td>
+<td>Earliest start, room that frees first</td>
 <td>Depth bound</td>
+<td>$O(n\lg n)$</td>
 </tr>
 <tr>
 <td>Fractional knapsack</td>
-<td>Highest density</td>
-<td>Exchange</td>
+<td>Highest value per pound</td>
+<td>Exchange (Ex. 15.2-1)</td>
+<td>$O(n\lg n)$</td>
 </tr>
 <tr>
-<td>Huffman</td>
-<td>Merge two minima</td>
-<td>Choice + substructure</td>
+<td>Huffman codes</td>
+<td>Merge the two least frequent</td>
+<td>Lemmas 15.2 and 15.3</td>
+<td>$O(n\lg n)$</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d90ee543">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="When-to-use-greedy">When to use greedy<a class="anchor-link" href="#When-to-use-greedy">¶</a></h3><p>Identify the objective and feasible choices.
-Prove the candidate greedy choice is safe or find a counterexample.
-Prove optimal substructure and termination.
-Analyze the implementation, including sorting or queue operations.</p>
+<p>Each algorithm makes a cheap local choice and never revisits it; the work lies in proving the choice safe, or in finding a counterexample, as for the 0-1 knapsack. Greedy returns in 21.2 Prim's algorithm (Lecture 7) and 22.3 Dijkstra's algorithm (Lecture 8). The flashcards review this lecture's terms.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5f56680c">
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5f56680c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [30]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">jupytercards</span><span class="w"> </span><span class="kn">import</span> <span class="n">display_flashcards</span>
@@ -18901,9 +19353,9 @@ Analyze the implementation, including sorting or queue operations.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="bdbc15a7-73da-4ecc-ab91-c2714c3e1959" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="952475c7-549b-4fdb-bba5-593b97d4422a" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('bdbc15a7-73da-4ecc-ab91-c2714c3e1959');
+var element = document.getElementById('952475c7-549b-4fdb-bba5-593b97d4422a');
 /*!
  * swiped-events.js - v1.1.4
  * Pure JavaScript swipe events
