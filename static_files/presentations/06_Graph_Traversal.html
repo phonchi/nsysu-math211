@@ -10465,9 +10465,9 @@ no path from s to q exists
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="18aeff98-5ca7-499d-82c5-5e4919dcabfc" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="7d5f8c2d-fc6c-40c7-a9a0-3055c582e343" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('18aeff98-5ca7-499d-82c5-5e4919dcabfc');
+var element = document.getElementById('7d5f8c2d-fc6c-40c7-a9a0-3055c582e343');
 var questionsYQycUltVCHVk=[{"question": "Suppose BFS(G, s) runs twice on the same unweighted graph $G$, differing only in the ordering of vertices inside each adjacency list $G.\\text{Adj}[u]$. What can change?", "type": "multiple_choice", "answers": [{"answer": "Neither $v.d$ nor $v.\\pi$ changes, because breadth-first search always produces a unique tree.", "correct": false, "feedback": "When multiple shortest paths reach $v$ from $s$, the neighbor dequeued first becomes $v.\\pi$, so the breadth-first tree is not unique."}, {"answer": "The predecessor tree ($v.\\pi$) may change, but every shortest-path distance $v.d = \\delta(s, v)$ remains identical.", "correct": true, "feedback": "By CLRS Theorem 20.5, BFS always computes the exact unweighted shortest-path distance $v.d = \\delta(s, v)$, though tie-breaking can alter $v.\\pi$."}, {"answer": "Both $v.d$ and $v.\\pi$ may change, because discovering a neighbor later can increase $v.d$.", "correct": false, "feedback": "Queue monotonicity (CLRS Lemma 20.3) guarantees vertices are discovered in nondecreasing order of distance, so $v.d$ is invariant to list order."}, {"answer": "Only on directed graphs can $v.\\pi$ change; on undirected graphs the breadth-first tree is unique.", "correct": false, "feedback": "Even in an undirected $4$-cycle, the vertex opposite $s$ has two shortest paths and gets a different parent depending on neighbor order."}]}];
 
 if (typeof Question === 'undefined') {
@@ -13337,9 +13337,9 @@ z 10/11 pi = w
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="08a048db-c249-4b17-9c81-e8b34c91c57b" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="889479e9-f6fe-4825-8d1c-d96c80bf3a30" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('08a048db-c249-4b17-9c81-e8b34c91c57b');
+var element = document.getElementById('889479e9-f6fe-4825-8d1c-d96c80bf3a30');
 var questionsDRIBUEctybNy=[{"question": "A student claims: 'In DFS, if $u.d < v.d$ and $v$ is reachable from $u$, then $v$ is a descendant of $u$.' Which counterexample refutes this (CLRS Theorem 20.9)?", "type": "multiple_choice", "answers": [{"answer": "Edges $(x,u), (u,x), (x,v)$ starting at $x$ then $u$: $u.d < v.d$, yet $x$ on $u \\to x \\to v$ is GRAY at $u.d$.", "correct": true, "feedback": "This gives $x:[1, 6], u:[2, 3], v:[4, 5]$, so $u.d < v.d$ and $v$ is reachable from $u$, yet no all-white path exists at $u.d$ (White-path Theorem 20.9)."}, {"answer": "Edges $(u, v)$ and $(v, u)$ starting at $u$: $u.d < v.d$ and $(v, u)$ is a back edge.", "correct": false, "feedback": "Starting at $u$ discovers $v$ from $u$, giving $u:[1, 4], v:[2, 3]$, so $v$ actually is a descendant of $u$."}, {"answer": "Edge $(v, u)$ starting at $v$: $u$ becomes a descendant of $v$.", "correct": false, "feedback": "Here $v.d < u.d$ rather than $u.d < v.d$, and $v$ is not reachable from $u$, so the premise of the claim is not even met."}, {"answer": "Edges $(u, w)$ and $(w, v)$ starting at $u$: $w$ lies between $u$ and $v$.", "correct": false, "feedback": "At time $u.d$, both $w$ and $v$ are WHITE, so by Theorem 20.9 $v$ becomes a descendant of $u$."}]}];
 
 if (typeof Question === 'undefined') {
@@ -14845,9 +14845,9 @@ C ['uv', 'vs', 'vw', 'wx']
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="3ed1bce4-2195-4460-a30d-bd369a5e190d" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="cc5c300c-b7d8-415f-ba89-64e2b89ebfb9" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('3ed1bce4-2195-4460-a30d-bd369a5e190d');
+var element = document.getElementById('cc5c300c-b7d8-415f-ba89-64e2b89ebfb9');
 var questionsTYHKvmIhQqqY=[{"question": "During DFS of a directed graph, vertices receive $[d, f]$ intervals $a:[1, 8]$, $b:[2, 5]$, $c:[3, 4]$, and $d:[6, 7]$. If edge $(d, b)$ exists, what type of edge is it?", "type": "multiple_choice", "answers": [{"answer": "Tree edge, because $b$ and $d$ are both descendants of $a$ in the same DFS tree.", "correct": false, "feedback": "Being in the same tree does not make $(d, b)$ a tree edge; $b$ was already discovered and finished before $d$ was discovered."}, {"answer": "Back edge, because $b.d < d.d$ means $b$ was discovered earlier than $d$.", "correct": false, "feedback": "For $(d, b)$ to be a back edge, $b$ must be an ancestor of $d$ (GRAY at $d.d$), requiring $b.d < d.d < d.f < b.f$, which fails since $b.f = 5 < 6$."}, {"answer": "Forward edge, because $b$ is already BLACK when $d$ explores $(d, b)$.", "correct": false, "feedback": "A BLACK target $b$ indicates a forward edge only when $d.d < b.d$; here $d.d = 6 > 2 = b.d$ and intervals $[2, 5], [6, 7]$ are disjoint."}, {"answer": "Cross edge, because $[2, 5]$ and $[6, 7]$ are disjoint and $b$ is BLACK with $d.d > b.d$.", "correct": true, "feedback": "By CLRS Theorem 20.7, disjoint intervals mean neither vertex is an ancestor of the other, so $(d, b)$ is a cross edge within $a$'s DFS tree."}]}];
 
 if (typeof Question === 'undefined') {
@@ -16820,9 +16820,9 @@ both orders valid on 300 random dags
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="982098d0-e639-483f-b3c3-e19d65366bf7" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="438d56b9-fb15-4016-930b-675918b8cb2c" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('982098d0-e639-483f-b3c3-e19d65366bf7');
+var element = document.getElementById('438d56b9-fb15-4016-930b-675918b8cb2c');
 var questionsgZLsAYSxQnFs=[{"question": "On the dag with edges $(a, b), (a, c), (b, d), (c, d)$, DFS starts at $a$ and explores $b$ before $c$. What vertex order does TOPOLOGICAL-SORT return?", "type": "multiple_choice", "answers": [{"answer": "$a, b, d, c$ (increasing discovery times $1, 2, 3, 6$).", "correct": false, "feedback": "Placing $d$ before $c$ violates edge $(c, d)$; TOPOLOGICAL-SORT orders by decreasing finish times, not increasing discovery times."}, {"answer": "$d, b, c, a$ (increasing finish times $4, 5, 7, 8$).", "correct": false, "feedback": "Increasing finish times reverses every edge; TOPOLOGICAL-SORT inserts each finished vertex onto the front of the list, giving decreasing finish times."}, {"answer": "$a, c, b, d$ (decreasing finish times $8, 7, 5, 4$).", "correct": true, "feedback": "DFS assigns $a:[1, 8], b:[2, 5], d:[3, 4], c:[6, 7]$; prepending on finish produces $a, c, b, d$, so every edge goes left to right."}, {"answer": "$a, b, c, d$ (alphabetical order).", "correct": false, "feedback": "While $a, b, c, d$ is also a valid topological sort of this dag, visiting $b$ before $c$ gives $b.f = 5 < 7 = c.f$, so TOPOLOGICAL-SORT outputs $c$ before $b$."}]}];
 
 if (typeof Question === 'undefined') {
@@ -19723,9 +19723,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="fb098e49-f361-48af-8388-b239e55c151b" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="259e5643-2090-47d4-bf39-8dec4587aa85" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('fb098e49-f361-48af-8388-b239e55c151b');
+var element = document.getElementById('259e5643-2090-47d4-bf39-8dec4587aa85');
 var questionsQFpHHfcFSwuy=[{"question": "In STRONGLY-CONNECTED-COMPONENTS(G), suppose the second DFS runs on $G^T$ in increasing (instead of decreasing) order of first-pass finish times $u.f$. What breaks?", "type": "multiple_choice", "answers": [{"answer": "The second DFS fails to visit all vertices of $G^T$, leaving some SCCs undiscovered.", "correct": false, "feedback": "The outer loop of DFS iterates over all vertices in $V$, so every vertex is still visited."}, {"answer": "A DFS tree in $G^T$ can follow reversed inter-component edges into unvisited SCCs, merging distinct SCCs.", "correct": true, "feedback": "On $E = \\{(a, b)\\}$, $f(\\{a\\}) > f(\\{b\\})$ and $(b, a) \\in E^T$; starting at $b$ first traverses $(b, a)$ and merges $\\{a\\}$ and $\\{b\\}$ into one tree."}, {"answer": "Each SCC is split into multiple single-vertex trees because intra-component edges are reversed.", "correct": false, "feedback": "$G$ and $G^T$ have identical SCCs, so starting at any vertex of an unvisited SCC still reaches every vertex inside that SCC."}, {"answer": "Nothing breaks: it simply outputs the exact same SCCs in reverse topological order.", "correct": false, "feedback": "By Corollary 20.15, inter-component edges in $G^T$ point toward higher $f(C)$; visiting lower $f(C)$ first lets the search escape into unvisited higher-$f$ components."}]}];
 
 if (typeof Question === 'undefined') {
@@ -21277,9 +21277,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="51b9726a-5662-447e-b121-52da5354b914" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="2945dc71-a189-4dc7-be97-83be030b35d4" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('51b9726a-5662-447e-b121-52da5354b914');
+var element = document.getElementById('2945dc71-a189-4dc7-be97-83be030b35d4');
 /*!
  * swiped-events.js - v1.1.4
  * Pure JavaScript swipe events

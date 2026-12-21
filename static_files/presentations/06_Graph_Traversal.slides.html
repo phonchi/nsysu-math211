@@ -9265,7 +9265,53 @@ pi s - r s s r w u w
 </div>
 </div>
 </div>
-</div></div></section><section>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=02b7fca0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bellman_distances</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>    <span class="c1"># brute force: relax |V| times</span>
+    <span class="n">dist</span> <span class="o">=</span> <span class="p">{</span><span class="n">u</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">}</span>
+    <span class="n">dist</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">[</span><span class="n">u</span><span class="p">]:</span>
+                <span class="n">dist</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">dist</span><span class="p">[</span><span class="n">v</span><span class="p">],</span> <span class="n">dist</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">dist</span>
+
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">206</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">300</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="p">{</span><span class="n">u</span><span class="p">:</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.25</span><span class="p">]</span>
+         <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)}</span>
+    <span class="n">d</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">bfs</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">d</span> <span class="o">==</span> <span class="n">bellman_distances</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">d</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">R</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">R</span><span class="p">[</span><span class="n">u</span><span class="p">])</span>  <span class="c1"># 20.1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"BFS distances = brute force on 300 random digraphs"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>BFS distances = brute force on 300 random digraphs
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b9e15ab8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -9633,9 +9679,9 @@ no path from s to q exists
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="dca78cb2-ef75-4708-99d5-a18ca6a08ea3" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="72886035-2cfc-44f9-af77-602a9e05a8fc" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('dca78cb2-ef75-4708-99d5-a18ca6a08ea3');
+var element = document.getElementById('72886035-2cfc-44f9-af77-602a9e05a8fc');
 var questionsYQycUltVCHVk=[{"question": "Suppose BFS(G, s) runs twice on the same unweighted graph $G$, differing only in the ordering of vertices inside each adjacency list $G.\\text{Adj}[u]$. What can change?", "type": "multiple_choice", "answers": [{"answer": "Neither $v.d$ nor $v.\\pi$ changes, because breadth-first search always produces a unique tree.", "correct": false, "feedback": "When multiple shortest paths reach $v$ from $s$, the neighbor dequeued first becomes $v.\\pi$, so the breadth-first tree is not unique."}, {"answer": "The predecessor tree ($v.\\pi$) may change, but every shortest-path distance $v.d = \\delta(s, v)$ remains identical.", "correct": true, "feedback": "By CLRS Theorem 20.5, BFS always computes the exact unweighted shortest-path distance $v.d = \\delta(s, v)$, though tie-breaking can alter $v.\\pi$."}, {"answer": "Both $v.d$ and $v.\\pi$ may change, because discovering a neighbor later can increase $v.d$.", "correct": false, "feedback": "Queue monotonicity (CLRS Lemma 20.3) guarantees vertices are discovered in nondecreasing order of distance, so $v.d$ is invariant to list order."}, {"answer": "Only on directed graphs can $v.\\pi$ change; on undirected graphs the breadth-first tree is unique.", "correct": false, "feedback": "Even in an undirected $4$-cycle, the vertex opposite $s$ has two shortest paths and gets a different parent depending on neighbor order."}]}];
 
 if (typeof Question === 'undefined') {
@@ -12409,9 +12455,9 @@ z 10/11 pi = w
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="498db7a1-6ae8-4fad-80b3-99bd68f838e7" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="891aa4a8-cb6d-4988-809e-3c0591f38de6" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('498db7a1-6ae8-4fad-80b3-99bd68f838e7');
+var element = document.getElementById('891aa4a8-cb6d-4988-809e-3c0591f38de6');
 var questionsDRIBUEctybNy=[{"question": "A student claims: 'In DFS, if $u.d < v.d$ and $v$ is reachable from $u$, then $v$ is a descendant of $u$.' Which counterexample refutes this (CLRS Theorem 20.9)?", "type": "multiple_choice", "answers": [{"answer": "Edges $(x,u), (u,x), (x,v)$ starting at $x$ then $u$: $u.d < v.d$, yet $x$ on $u \\to x \\to v$ is GRAY at $u.d$.", "correct": true, "feedback": "This gives $x:[1, 6], u:[2, 3], v:[4, 5]$, so $u.d < v.d$ and $v$ is reachable from $u$, yet no all-white path exists at $u.d$ (White-path Theorem 20.9)."}, {"answer": "Edges $(u, v)$ and $(v, u)$ starting at $u$: $u.d < v.d$ and $(v, u)$ is a back edge.", "correct": false, "feedback": "Starting at $u$ discovers $v$ from $u$, giving $u:[1, 4], v:[2, 3]$, so $v$ actually is a descendant of $u$."}, {"answer": "Edge $(v, u)$ starting at $v$: $u$ becomes a descendant of $v$.", "correct": false, "feedback": "Here $v.d < u.d$ rather than $u.d < v.d$, and $v$ is not reachable from $u$, so the premise of the claim is not even met."}, {"answer": "Edges $(u, w)$ and $(w, v)$ starting at $u$: $w$ lies between $u$ and $v$.", "correct": false, "feedback": "At time $u.d$, both $w$ and $v$ are WHITE, so by Theorem 20.9 $v$ becomes a descendant of $u$."}]}];
 
 if (typeof Question === 'undefined') {
@@ -13895,9 +13941,9 @@ C ['uv', 'vs', 'vw', 'wx']
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="849f766e-25a3-4c5c-b023-616f1ea318f4" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="96e0b03f-f957-4319-8663-55e4176de937" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('849f766e-25a3-4c5c-b023-616f1ea318f4');
+var element = document.getElementById('96e0b03f-f957-4319-8663-55e4176de937');
 var questionsTYHKvmIhQqqY=[{"question": "During DFS of a directed graph, vertices receive $[d, f]$ intervals $a:[1, 8]$, $b:[2, 5]$, $c:[3, 4]$, and $d:[6, 7]$. If edge $(d, b)$ exists, what type of edge is it?", "type": "multiple_choice", "answers": [{"answer": "Tree edge, because $b$ and $d$ are both descendants of $a$ in the same DFS tree.", "correct": false, "feedback": "Being in the same tree does not make $(d, b)$ a tree edge; $b$ was already discovered and finished before $d$ was discovered."}, {"answer": "Back edge, because $b.d < d.d$ means $b$ was discovered earlier than $d$.", "correct": false, "feedback": "For $(d, b)$ to be a back edge, $b$ must be an ancestor of $d$ (GRAY at $d.d$), requiring $b.d < d.d < d.f < b.f$, which fails since $b.f = 5 < 6$."}, {"answer": "Forward edge, because $b$ is already BLACK when $d$ explores $(d, b)$.", "correct": false, "feedback": "A BLACK target $b$ indicates a forward edge only when $d.d < b.d$; here $d.d = 6 > 2 = b.d$ and intervals $[2, 5], [6, 7]$ are disjoint."}, {"answer": "Cross edge, because $[2, 5]$ and $[6, 7]$ are disjoint and $b$ is BLACK with $d.d > b.d$.", "correct": true, "feedback": "By CLRS Theorem 20.7, disjoint intervals mean neither vertex is an ancestor of the other, so $(d, b)$ is a cross edge within $a$'s DFS tree."}]}];
 
 if (typeof Question === 'undefined') {
@@ -15551,9 +15597,9 @@ increasing d: valid = False, 3 backward edges, e.g. ('belt', 'jacket')
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="4a6c147a-7a60-4acd-8c54-f9505538e4da" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="f1cee569-200f-4773-a8b8-17c25df68b78" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('4a6c147a-7a60-4acd-8c54-f9505538e4da');
+var element = document.getElementById('f1cee569-200f-4773-a8b8-17c25df68b78');
 var questionsgZLsAYSxQnFs=[{"question": "On the dag with edges $(a, b), (a, c), (b, d), (c, d)$, DFS starts at $a$ and explores $b$ before $c$. What vertex order does TOPOLOGICAL-SORT return?", "type": "multiple_choice", "answers": [{"answer": "$a, b, d, c$ (increasing discovery times $1, 2, 3, 6$).", "correct": false, "feedback": "Placing $d$ before $c$ violates edge $(c, d)$; TOPOLOGICAL-SORT orders by decreasing finish times, not increasing discovery times."}, {"answer": "$d, b, c, a$ (increasing finish times $4, 5, 7, 8$).", "correct": false, "feedback": "Increasing finish times reverses every edge; TOPOLOGICAL-SORT inserts each finished vertex onto the front of the list, giving decreasing finish times."}, {"answer": "$a, c, b, d$ (decreasing finish times $8, 7, 5, 4$).", "correct": true, "feedback": "DFS assigns $a:[1, 8], b:[2, 5], d:[3, 4], c:[6, 7]$; prepending on finish produces $a, c, b, d$, so every edge goes left to right."}, {"answer": "$a, b, c, d$ (alphabetical order).", "correct": false, "feedback": "While $a, b, c, d$ is also a valid topological sort of this dag, visiting $b$ before $c$ gives $b.f = 5 < 7 = c.f$, so TOPOLOGICAL-SORT outputs $c$ before $b$."}]}];
 
 if (typeof Question === 'undefined') {
@@ -18333,9 +18379,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="2e67efa9-1318-4a2f-a9a5-24dc90f0c87c" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="35b285d1-3e6d-4a3c-a382-bd6a44b19a9a" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('2e67efa9-1318-4a2f-a9a5-24dc90f0c87c');
+var element = document.getElementById('35b285d1-3e6d-4a3c-a382-bd6a44b19a9a');
 var questionsQFpHHfcFSwuy=[{"question": "In STRONGLY-CONNECTED-COMPONENTS(G), suppose the second DFS runs on $G^T$ in increasing (instead of decreasing) order of first-pass finish times $u.f$. What breaks?", "type": "multiple_choice", "answers": [{"answer": "The second DFS fails to visit all vertices of $G^T$, leaving some SCCs undiscovered.", "correct": false, "feedback": "The outer loop of DFS iterates over all vertices in $V$, so every vertex is still visited."}, {"answer": "A DFS tree in $G^T$ can follow reversed inter-component edges into unvisited SCCs, merging distinct SCCs.", "correct": true, "feedback": "On $E = \\{(a, b)\\}$, $f(\\{a\\}) > f(\\{b\\})$ and $(b, a) \\in E^T$; starting at $b$ first traverses $(b, a)$ and merges $\\{a\\}$ and $\\{b\\}$ into one tree."}, {"answer": "Each SCC is split into multiple single-vertex trees because intra-component edges are reversed.", "correct": false, "feedback": "$G$ and $G^T$ have identical SCCs, so starting at any vertex of an unvisited SCC still reaches every vertex inside that SCC."}, {"answer": "Nothing breaks: it simply outputs the exact same SCCs in reverse topological order.", "correct": false, "feedback": "By Corollary 20.15, inter-component edges in $G^T$ point toward higher $f(C)$; visiting lower $f(C)$ first lets the search escape into unvisited higher-$f$ components."}]}];
 
 if (typeof Question === 'undefined') {
@@ -19887,9 +19933,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="dbaac86f-8dec-46b4-ab93-daa166ed5c42" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="bc4a1a4e-ff26-423e-8da6-c43356d1e78a" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('dbaac86f-8dec-46b4-ab93-daa166ed5c42');
+var element = document.getElementById('bc4a1a4e-ff26-423e-8da6-c43356d1e78a');
 /*!
  * swiped-events.js - v1.1.4
  * Pure JavaScript swipe events
