@@ -7542,67 +7542,77 @@ main {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="A-sequence-of-operations">A sequence of operations<a class="anchor-link" href="#A-sequence-of-operations">¶</a></h3><p>An individual operation may be expensive.
-How expensive can a whole sequence of $n$ operations be?</p>
-<p>Amortized analysis bounds the average cost per operation
-over a worst-case sequence. No probability is involved.
-Python list.append is a familiar example of this guarantee.</p>
-<p>Average-case analysis instead takes an expectation
-over a distribution of inputs.</p>
+<p>Suppose we append 16 items to an empty table that starts with one slot and doubles its capacity whenever it is full. Most appends cost one unit, but an append that finds the table full first copies every item: the 9th copies 8. Is such a table slow?</p>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In total, the 16 appends cost $16+(1+2+4+8)=31$ units, fewer than two per append. <u>Amortized analysis</u> makes this precise: it bounds the total cost of a worst-case sequence of operations and averages it over the sequence. Python's <code>list.append</code> is analyzed this way.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-002">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Unlike average-case analysis, it involves <strong>no probability</strong>. We try three methods on a stack and a counter, then analyze dynamic tables.</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=669972ed">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="16.1-Aggregate-analysis">16.1 Aggregate analysis<a class="anchor-link" href="#16.1-Aggregate-analysis">¶</a></h2><p>Find an upper bound $T(n)$ on the total actual cost of
-any valid sequence of $n$ operations.</p>
-<p>The amortized cost per operation is $T(n)/n$.
-Every operation receives the same amortized cost.</p>
+<h2 id="16.1-Aggregate-analysis">16.1 Aggregate analysis<a class="anchor-link" href="#16.1-Aggregate-analysis">¶</a></h2>
 </div>
 </div>
 </div>
-</div>
+</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0ea5f305">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Stack-operations">Stack operations<a class="anchor-link" href="#Stack-operations">¶</a></h3><p>Start with an empty stack. Count each elementary push
-or pop as one unit of work.</p>
-<p>MULTIPOP(S, k) removes up to k objects from the top.
-A single call can remove every object in the stack.</p>
+<p>In <u>aggregate analysis</u> we show that, for every $n$, any sequence of $n$ operations costs at most $T(n)$ in the worst case. The <u>amortized cost</u> of each operation is then $T(n)/n$, the same for every kind of operation.</p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b1bdf3c9">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-005">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.92em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Push</span>(S, x)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span><b>if</b> S.top == S.size</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">2</span>    <b>error</b> “overflow”</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">3</span><b>else</b> S.top = S.top + 1</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">4</span>    S[S.top] = x</div></div>
+<p>Our first example is a stack. <span style="font-variant:small-caps">Push</span>$(S,x)$ and <span style="font-variant:small-caps">Pop</span>$(S)$ each take $O(1)$ time, so each costs one unit, and $n$ pushes and pops cost exactly $n$.</p>
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=044714dd">
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-006">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.92em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Pop</span>(S)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span><b>if</b> <span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Stack-Empty</span>(S)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">2</span>    <b>error</b> “underflow”</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">3</span><b>else</b> S.top = S.top - 1</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">4</span>    <b>return</b> S[S.top + 1]</div></div>
+<p>Now add <span style="font-variant:small-caps">Multipop</span>$(S,k)$, which pops the top $k$ objects, or empties the stack if it holds fewer than $k$. One call can be expensive: on a stack of $s$ objects it pops $\min\{s,k\}$ of them.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0a7a43da">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7613,50 +7623,62 @@ A single call can remove every object in the stack.</p>
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ccd1c054">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-008">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Python-translation">Python translation<a class="anchor-link" href="#Python-translation">¶</a></h3><p>CLRS uses a 1-indexed fixed-capacity array and S.top.
-Python uses a 0-indexed list with its last item at the top.
-Use append(), pop(), and the list's truth value.</p>
-<p>We count logical pushes and pops, abstracting away
-the resizing of the Python list.</p>
+<p>Each iteration of the <strong>while</strong> loop in lines 1–3 calls <span style="font-variant:small-caps">Pop</span> once and decrements $k$. On a stack of $s$ objects the loop runs $\min\{s,k\}$ times, so the call costs $\min\{s,k\}$ units.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=933b9bf2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Figure-16.1:-MULTIPOP">Figure 16.1: MULTIPOP<a class="anchor-link" href="#Figure-16.1:-MULTIPOP">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d09_stack.png" width="790"/>
-<p>The second MULTIPOP requests seven objects but removes two.</p>
+<img alt="No description has been provided for this image" src="imgs/d09_stack.png" width="790"/>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-010">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In Figure 16.1, <span style="font-variant:small-caps">Multipop</span>$(S,4)$ pops 23, 17, 6 and 39 from a stack of six objects, at cost 4. <span style="font-variant:small-caps">Multipop</span>$(S,7)$ then finds only 10 and 47, so it costs 2 and empties the stack.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3888677d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="A-tighter-bound">A tighter bound<a class="anchor-link" href="#A-tighter-bound">¶</a></h3><p>A MULTIPOP may cost $O(n)$.
-Bounding each operation separately gives $O(n^2)$.</p>
-<p>Each object must be pushed before it can be popped.
-There can be at most as many pops as pushes.</p>
-<p>Thus the whole sequence costs at most $2n$ units.
-All three operations have amortized cost $O(1)$.</p>
+<p>What can $n$ operations on an empty stack cost? One <span style="font-variant:small-caps">Multipop</span> may cost $O(n)$, so a per-operation bound gives $O(n^2)$. But <strong>an object can be popped at most once, and only after it was pushed</strong>, so the pops number at most the pushes. So $n$ operations cost at most $2n$: amortized cost at most 2 each.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=df0e4a5c">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ccd1c054">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In Python, <code>Stack</code> keeps the objects in a list <code>items</code> whose last element is the top. Its loop <code>while self.items and k &gt; 0</code> is line 1 of <span style="font-variant:small-caps">Multipop</span>, since an empty list is false, and <code>cost</code> counts pushes and pops. Runs of the class are in the supplementary cells.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=df0e4a5c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7687,49 +7709,6 @@ All three operations have amortized cost $O(1)$.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cf2c0b8a">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">s</span> <span class="o">=</span> <span class="n">Stack</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">" n  total |  n  total"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">17</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">4</span><span class="p">:</span>
-        <span class="n">s</span><span class="o">.</span><span class="n">push</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">s</span><span class="o">.</span><span class="n">multipop</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">cost</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">" | "</span><span class="p">)</span>
-    <span class="k">assert</span> <span class="n">s</span><span class="o">.</span><span class="n">cost</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="o">*</span><span class="n">n</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre> n  total |  n  total
- 1      1 |  2      2
- 3      3 |  4      6
- 5      7 |  6      8
- 7      9 |  8     12
- 9     13 | 10     14
-11     15 | 12     18
-13     19 | 14     20
-15     21 | 16     24
-</pre>
-</div>
-</div>
-</div>
-</div>
 </div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ae224c52">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7737,14 +7716,23 @@ All three operations have amortized cost $O(1)$.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Incrementing-a-binary-counter">Incrementing a binary counter<a class="anchor-link" href="#Incrementing-a-binary-counter">¶</a></h3><p>A k-bit counter A stores its least significant bit at A[0].</p>
-<p>$$x=\sum_{i=0}^{k-1} A[i]2^i.$$</p>
-<p>Increment adds one modulo $2^k$.
-Count each bit flip as one unit.</p>
+<p>Our second example is a $k$-bit binary counter that counts up from 0. The array $A[0:k-1]$ holds the bits, lowest-order bit in $A[0]$, so the counter stores the number
+$$x=\sum_{i=0}^{k-1}A[i]\cdot 2^i.$$</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-016">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><span style="font-variant:small-caps">Increment</span> adds 1 modulo $2^k$. As with a carry in school addition, the trailing 1s become 0s and the first 0 becomes 1, so going from 7 to 8 flips four bits. We count each bit flip as one unit.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5512ee51">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7755,48 +7743,63 @@ Count each bit flip as one unit.</p>
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e22ca00f">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-017">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Python-translation">Python translation<a class="anchor-link" href="#Python-translation">¶</a></h3><p>The CLRS counter already uses zero-based indexing.
-Pass a list of bits and obtain k with len(A).
-Return the number of flips for measurement.</p>
+<p>Lines 2–4 move the carry left past the 1-bits, resetting each of them. Unless the carry ran off the end ($i=k$), line 6 sets the first 0-bit. The cost is the number of bits flipped.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5363e087">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Figure-16.2:-16-increments">Figure 16.2: 16 increments<a class="anchor-link" href="#Figure-16.2:-16-increments">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d09_counter.png" width="540"/>
-<p>Blue cells are bits that flip to reach the next value.</p>
+<img alt="No description has been provided for this image" src="imgs/d09_counter.png" width="540"/>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-018">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Figure 16.2 shows 16 increments of an 8-bit counter, shading the bits that the next increment flips. Going from 15 to 16 flips five bits, yet the running total at the right, 31 after 16 calls, stays below $2\cdot16$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=70d2dd28">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Count-flips-by-position">Count flips by position<a class="anchor-link" href="#Count-flips-by-position">¶</a></h3><p>Bit A[0] flips every increment.
-Bit A[1] flips every second increment.
-Bit A[i] flips $\lfloor n/2^i\rfloor$ times.</p>
-<p>$$\sum_{i=0}^{k-1}\left\lfloor\frac{n}{2^i}\right\rfloor
-&lt; n\sum_{i=0}^{\infty}\frac1{2^i}=2n.$$</p>
-<p>Hence each increment costs $O(1)$ amortized.</p>
+<p>One call can flip all $k$ bits, so $n$ calls cost $O(nk)$. Counting by position is sharper: $A[0]$ flips on every call, $A[1]$ on every second call, and $A[i]$ flips $\lfloor n/2^i\rfloor$ times, so in total
+$$\sum_{i=0}^{k-1}\left\lfloor\frac{n}{2^i}\right\rfloor&lt; n\sum_{i=0}^{\infty}\frac{1}{2^i}=2n.$$</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d88f0eb3">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-019">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>So <span style="font-variant:small-caps">Increment</span> has amortized cost $O(1)$. The first cell below asserts that the totals equal $2n$ minus the number of 1-bits of $n$; the second prints them for 16 calls, and a plot compares them with $2n$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d88f0eb3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7880,749 +7883,27 @@ Bit A[i] flips $\lfloor n/2^i\rfloor$ times.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Cumulative-cost">Cumulative cost<a class="anchor-link" href="#Cumulative-cost">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d09_cost.png" width="820"/>
-<p>Even the expensive carry at 16 stays below the bound.</p>
+<img alt="No description has been provided for this image" src="imgs/d09_cost.png" width="820"/>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=65ea5e1f">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-021">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The printed totals, 1, 3, 4, 7, …, 31, are those of Figure 16.2, and they stay below $2n$, closest, a gap of 1, at $n=1,2,4,8,16$. The quiz asks how this differs from an average-case bound.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=da864324">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">load_anim</span><span class="p">(</span><span class="s2">"d09-counter"</span><span class="p">,</span> <span class="mi">505</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<iframe class="a211-frame" loading="lazy" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset='utf-8'&gt;&lt;style&gt;html,body{margin:0;padding:0;background:transparent;}&lt;/style&gt;&lt;style&gt;/* MATH211 shared animation styles. Every panel root has class .a211-anim.
-   Palette follows the MATH208 (2025) ds08 animations for visual continuity. */
-.a211-anim{
-  --ink:#1a1a2e;--paper:#f7f3eb;--accent:#c0392b;--accent2:#2c3e7a;--accent3:#1a6b4a;
-  --muted:#8a8578;--card:#fffdf7;--card-border:#e8e2d6;--highlight:#fff3cd;
-  --code-bg:#2d2d3f;--code-fg:#e8e6df;--warn:#f39c12;--ok:#16a085;--purple:#8e44ad;
-  font-family:system-ui,-apple-system,&quot;Segoe UI&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;
-  color:var(--ink);line-height:1.45;font-size:16px;background:var(--paper);
-  padding:.8rem 1rem;border-radius:10px;margin:.3rem 0;
-}
-.a211-anim *{box-sizing:border-box;}
-.a211-anim h3{font-size:1.05em;margin:0 0 .5rem;color:var(--accent2);}
-.a211-anim .mono,.a211-anim code{font-family:&quot;JetBrains Mono&quot;,ui-monospace,Menlo,Consolas,monospace;}
-.a211-anim .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:.9rem;align-items:start;}
-.a211-anim .layout.single{grid-template-columns:1fr;}
-.a211-anim .layout.wide-code{grid-template-columns:minmax(0,1fr) 450px;}
-.a211-anim .layout&gt;*{min-width:0;}
-.a211-anim .panel{background:linear-gradient(160deg,#fffdf7 0%,#f4efe3 100%);border:1px solid var(--card-border);
-  border-radius:10px;padding:.7rem;box-shadow:0 3px 12px rgba(0,0,0,.06);}
-.a211-anim .side{display:flex;flex-direction:column;gap:.6rem;}
-.a211-anim .card{background:var(--card);border:1px solid var(--card-border);border-radius:8px;padding:.5rem .6rem;font-size:.85em;}
-.a211-anim .card .title{font-weight:700;color:var(--accent2);margin-bottom:.25rem;font-size:.9em;}
-
-/* status + controls */
-.a211-anim .status{margin-top:.55rem;padding:.5rem .8rem;background:var(--code-bg);color:#fff;border-radius:8px;
-  font-family:&quot;JetBrains Mono&quot;,ui-monospace,monospace;font-size:.8em;min-height:2.4em;display:flex;align-items:center;gap:.5rem;}
-.a211-anim .status:before{content:&quot;›&quot;;color:#2ecc71;font-weight:700;}
-.a211-anim .controls{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-top:.55rem;}
-.a211-anim .btn{font-family:&quot;JetBrains Mono&quot;,ui-monospace,monospace;font-size:.78em;font-weight:600;padding:.35rem .75rem;
-  border-radius:6px;border:none;cursor:pointer;color:#fff;background:var(--accent2);}
-.a211-anim .btn.play{background:var(--accent3);} .a211-anim .btn.play.on{background:var(--accent);}
-.a211-anim .btn.reset{background:var(--card-border);color:var(--ink);}
-.a211-anim .btn:disabled{background:#ccc;cursor:not-allowed;}
-.a211-anim .counter{font-family:&quot;JetBrains Mono&quot;,monospace;font-size:.78em;color:var(--muted);margin-left:.2rem;}
-.a211-anim input[type=range]{accent-color:var(--accent3);width:110px;}
-.a211-anim select,.a211-anim input[type=text]{font-family:&quot;JetBrains Mono&quot;,monospace;font-size:.8em;padding:.2rem .4rem;
-  border:1px solid var(--card-border);border-radius:5px;background:#fff;}
-
-/* array view */
-.a211-anim .arr{display:flex;gap:4px;align-items:flex-end;justify-content:center;padding:.4rem 0 .2rem;min-height:150px;}
-.a211-anim .arr .cell{display:flex;flex-direction:column;align-items:center;gap:2px;}
-.a211-anim .arr .bar{width:34px;background:#d6dbdf;border:2px solid #aab2b9;border-radius:4px 4px 0 0;display:flex;
-  align-items:flex-end;justify-content:center;font-family:&quot;JetBrains Mono&quot;,monospace;font-weight:700;font-size:.85em;
-  padding-bottom:2px;transition:height .25s,background .2s;}
-.a211-anim .arr .idx{font-family:&quot;JetBrains Mono&quot;,monospace;font-size:.7em;color:var(--muted);}
-.a211-anim .arr .tag{font-family:&quot;JetBrains Mono&quot;,monospace;font-size:.68em;color:var(--accent);height:1em;font-weight:700;}
-.a211-anim .arr .bar.sorted{background:#a9dfbf;border-color:#1e8449;}
-.a211-anim .arr .bar.key{background:#f9e79f;border-color:#d4ac0d;}
-.a211-anim .arr .bar.cmp{background:#f5b7b1;border-color:var(--accent);}
-.a211-anim .arr .bar.move{background:#aed6f1;border-color:#2874a6;}
-.a211-anim .arr .bar.pivot{background:#d2b4de;border-color:var(--purple);}
-.a211-anim .arr .bar.dim{opacity:.35;}
-.a211-anim .arr .bar.hole{background:transparent;border-style:dashed;}
-
-/* table view (DP tables, distance tables) */
-.a211-anim table.tbl{border-collapse:collapse;margin:.3rem auto;font-family:&quot;JetBrains Mono&quot;,monospace;font-size:.78em;}
-.a211-anim table.tbl th,.a211-anim table.tbl td{border:1px solid #d5cfc2;padding:.18rem .42rem;text-align:center;min-width:1.9em;}
-.a211-anim table.tbl th{background:#efe9dc;color:var(--accent2);}
-.a211-anim table.tbl td.cur{background:#f9e79f;font-weight:700;}
-.a211-anim table.tbl td.dep{background:#d6eaf8;}
-.a211-anim table.tbl td.done{background:#fdfefe;}
-.a211-anim table.tbl td.path{background:#a9dfbf;font-weight:700;}
-.a211-anim table.tbl td.empty{color:#c8c2b5;}
-
-/* pseudocode view */
-.a211-anim .code{background:var(--code-bg);color:var(--code-fg);border-radius:8px;padding:.45rem .2rem;
-  font-family:&quot;JetBrains Mono&quot;,ui-monospace,monospace;font-size:.74em;line-height:1.5;}
-.a211-anim .code .ln{display:block;padding:0 .5rem 0 calc(.5rem + 2.2em);text-indent:-2.2em;white-space:pre-wrap;border-left:3px solid transparent;}
-/* long CLRS comments wrap with a hanging indent instead of being cut off */
-.a211-anim .code .ln .no{color:#7f8c8d;display:inline-block;width:1.6em;text-align:right;margin-right:.6em;}
-.a211-anim .code .ln.on{background:rgba(241,196,15,.22);border-left-color:#f1c40f;}
-
-/* graph view */
-.a211-anim .gcanvas{width:100%;background:#fafafa;border:1px solid #ececec;border-radius:8px;overflow:hidden;}
-.a211-anim .gcanvas svg{width:100%;height:100%;display:block;}
-.a211-anim .g-edge{stroke:#95a5a6;stroke-width:2;fill:none;}
-.a211-anim .g-edge.tree{stroke:#27ae60;stroke-width:3.5;}
-.a211-anim .g-edge.active{stroke:var(--warn);stroke-width:3.5;stroke-dasharray:6 4;}
-.a211-anim .g-edge.chosen{stroke:var(--accent3);stroke-width:4.5;}
-.a211-anim .g-edge.reject{stroke:#e6b0aa;stroke-dasharray:3 4;}
-.a211-anim .g-edge.path{stroke:var(--accent);stroke-width:4.5;}
-.a211-anim .g-edge.back{stroke:var(--purple);stroke-width:2.5;stroke-dasharray:4 3;}
-.a211-anim .g-edge.faint{stroke:#d5d8dc;}
-.a211-anim .g-wlabel{font-family:&quot;JetBrains Mono&quot;,monospace;font-size:12px;font-weight:600;fill:var(--ink);}
-.a211-anim .g-wbg{fill:#fafafa;}
-.a211-anim .g-node circle{fill:#fff;stroke:var(--ink);stroke-width:2;}
-.a211-anim .g-node text{font-family:&quot;JetBrains Mono&quot;,monospace;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central;}
-.a211-anim .g-node text.gname{font-size:13px;font-weight:600;fill:var(--ink);dominant-baseline:central;}
-.a211-anim .g-node .meta{font-size:11px;fill:var(--accent);font-weight:700;}
-.a211-anim .g-node.gray circle{fill:#bdc3c7;}
-.a211-anim .g-node.black circle{fill:#34495e;stroke:#34495e;} .a211-anim .g-node.black text.key{fill:#fff;}
-.a211-anim .g-node.cur circle{fill:var(--warn);stroke:#d68910;stroke-width:3;} .a211-anim .g-node.cur text.key{fill:#fff;}
-.a211-anim .g-node.done circle{fill:#5dade2;stroke:#1f618d;stroke-width:3;} .a211-anim .g-node.done text.key{fill:#fff;}
-.a211-anim .g-node.src circle{fill:#9b59b6;stroke:#7d3c98;stroke-width:3;} .a211-anim .g-node.src text.key{fill:#fff;}
-.a211-anim .g-node.ok circle{fill:#82e0aa;stroke:var(--accent3);stroke-width:3;}
-.a211-anim .g-node.bad circle{fill:#f5b7b1;stroke:var(--accent);stroke-width:3;}
-.a211-anim .legend{display:flex;flex-wrap:wrap;gap:.6rem;font-size:.72em;color:var(--muted);margin-top:.3rem;}
-.a211-anim .legend i{display:inline-block;width:.9em;height:.9em;border-radius:2px;margin-right:.25em;vertical-align:-1px;border:1px solid #aaa;}
-.a211-anim .pill{display:inline-block;font-family:&quot;JetBrains Mono&quot;,monospace;font-size:.78em;padding:.05rem .45rem;margin:.1rem;
-  border-radius:999px;background:#eef2f7;border:1px solid #d5dbe3;}
-.a211-anim .pill.on{background:#f9e79f;border-color:#d4ac0d;}
-.a211-anim .pill.ok{background:#a9dfbf;border-color:#1e8449;}
-.a211-anim .layout.wide-code .code{font-size:.7em;line-height:1.4;}
-&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;a211-anim&quot; id=&quot;d09-counter&quot;&gt;
-&lt;h3&gt;INCREMENT: actual cost c&lt;sub&gt;i&lt;/sub&gt;, potential Φ = number of 1s, ĉ&lt;sub&gt;i&lt;/sub&gt; ≤ 2 (Figure 16.2)&lt;/h3&gt;
-&lt;/div&gt;
-&lt;script&gt;/* MATH211 shared animation core.
-   A panel precomputes a list of frames (plain state snapshots); the Stepper
-   gives play / step back / step forward / reset / speed controls over them,
-   so students can step backwards as well as forwards.
-   Views render one frame into a container: array bars, pseudocode with the
-   active line, tables (DP / distance tables) and small SVG graphs.
-   Each panel file calls A211.mount(rootId, buildFn) after this script. */
-(function () {
-  'use strict';
-  const A211 = (window.A211 = window.A211 || {});
-
-  function el(tag, attrs, html) {
-    const e = document.createElement(tag);
-    if (attrs) for (const k in attrs) {
-      if (k === 'class') e.className = attrs[k];
-      else if (k === 'style') e.style.cssText = attrs[k];
-      else e.setAttribute(k, attrs[k]);
-    }
-    if (html !== undefined) e.innerHTML = html;
-    return e;
-  }
-  A211.el = el;
-  A211.esc = (s) =&gt; String(s).replace(/[&amp;&lt;&gt;&quot;]/g, (c) =&gt; ({ '&amp;': '&amp;amp;', '&lt;': '&amp;lt;', '&gt;': '&amp;gt;', '&quot;': '&amp;quot;' }[c]));
-
-  /* ---------- Stepper ---------- */
-  class Stepper {
-    constructor(root, opts) {
-      this.root = root;
-      this.render = opts.render;
-      this.frames = [];
-      this.i = 0;
-      this.timer = null;
-      this.delay = opts.delay || 900;
-      const bar = el('div', { class: 'controls' });
-      this.bPlay = el('button', { class: 'btn play', type: 'button' }, '▶ Play');
-      this.bBack = el('button', { class: 'btn', type: 'button' }, '◀ Back');
-      this.bNext = el('button', { class: 'btn', type: 'button' }, 'Step ▶');
-      this.bReset = el('button', { class: 'btn reset', type: 'button' }, '↺ Reset');
-      this.speed = el('input', { type: 'range', min: '150', max: '2000', step: '50', value: String(2150 - this.delay), title: 'speed' });
-      this.counter = el('span', { class: 'counter' });
-      bar.append(this.bPlay, this.bBack, this.bNext, this.bReset, el('span', { class: 'counter' }, 'speed'), this.speed, this.counter);
-      (opts.controlsHost || root).appendChild(bar);
-      this.status = el('div', { class: 'status' });
-      (opts.statusHost || root).appendChild(this.status);
-      this.bPlay.onclick = () =&gt; (this.timer ? this.pause() : this.play());
-      this.bNext.onclick = () =&gt; { this.pause(); this.go(this.i + 1); };
-      this.bBack.onclick = () =&gt; { this.pause(); this.go(this.i - 1); };
-      this.bReset.onclick = () =&gt; { this.pause(); this.go(0); };
-      this.speed.oninput = () =&gt; { this.delay = 2150 - Number(this.speed.value); if (this.timer) { this.pause(); this.play(); } };
-    }
-    load(frames) { this.pause(); this.frames = frames; this.go(0); }
-    go(k) {
-      if (!this.frames.length) return;
-      this.i = Math.max(0, Math.min(this.frames.length - 1, k));
-      const f = this.frames[this.i];
-      this.render(f, this.i);
-      this.status.innerHTML = f.msg || '';
-      this.counter.textContent = `${this.i + 1} / ${this.frames.length}`;
-      this.bBack.disabled = this.i === 0;
-      this.bNext.disabled = this.i === this.frames.length - 1;
-      if (this.i === this.frames.length - 1) this.pause();
-    }
-    play() {
-      if (this.i &gt;= this.frames.length - 1) this.go(0);
-      this.bPlay.textContent = '❚❚ Pause';
-      this.bPlay.classList.add('on');
-      this.timer = setInterval(() =&gt; this.go(this.i + 1), this.delay);
-    }
-    pause() {
-      if (this.timer) clearInterval(this.timer);
-      this.timer = null;
-      this.bPlay.textContent = '▶ Play';
-      this.bPlay.classList.remove('on');
-    }
-  }
-  A211.Stepper = Stepper;
-
-  /* ---------- Array view ----------
-     frame: {a:[...], cls:{i:'key'|'cmp'|...}, tags:{i:'j'}, dim:[i...], base:0|1} */
-  A211.arrayView = function (host, f, opt) {
-    opt = opt || {};
-    const a = f.a, max = Math.max(1, ...a.filter((x) =&gt; typeof x === 'number').map(Math.abs));
-    const H = opt.height || 120, base = f.base === undefined ? (opt.base || 0) : f.base;
-    const wrap = el('div', { class: 'arr' });
-    a.forEach((v, i) =&gt; {
-      const c = el('div', { class: 'cell' });
-      c.appendChild(el('div', { class: 'tag' }, (f.tags &amp;&amp; f.tags[i]) || ''));
-      const cls = ['bar'];
-      if (f.cls &amp;&amp; f.cls[i]) cls.push(...String(f.cls[i]).split(' '));
-      if (f.dim &amp;&amp; f.dim.includes(i)) cls.push('dim');
-      const h = v === null || v === undefined ? 28 : 22 + Math.round((H - 22) * Math.abs(v) / max);
-      c.appendChild(el('div', { class: cls.join(' '), style: `height:${h}px` }, v === null || v === undefined ? '' : A211.esc(v)));
-      c.appendChild(el('div', { class: 'idx' }, String(i + base)));
-      wrap.appendChild(c);
-    });
-    host.replaceChildren(wrap);
-  };
-
-  /* ---------- Pseudocode view ----------
-     lines: array of strings (leading spaces kept); active: 1-based line number(s) */
-  A211.codeView = function (host, lines, active) {
-    // lines[0] is the procedure header (unnumbered, as in CLRS); body lines are
-    // numbered 1..n. active: body line number(s); 0 highlights the header.
-    const on = new Set([].concat(active === undefined ? [] : active));
-    const box = el('div', { class: 'code' });
-    lines.forEach((t, k) =&gt; {
-      // a wrapped line continues under its own indentation, 2 columns further in
-      const ind = (t.match(/^ */)[0].length + 2) + 'ch';
-      const ln = el('span', { class: 'ln' + (on.has(k) ? ' on' : ''),
-        style: `padding-left:calc(.5rem + 2.2em + ${ind});text-indent:calc(-2.2em - ${ind})` });
-      ln.innerHTML = `&lt;span class=&quot;no&quot;&gt;${k === 0 ? '' : k}&lt;/span&gt;${A211.esc(t)}`;
-      box.appendChild(ln);
-    });
-    host.replaceChildren(box);
-  };
-
-  /* ---------- Table view ----------
-     t: {cols:[...], rows:[{head, cells:[...]}], cls:{'r,c':'cur'|'dep'|'path'}} */
-  A211.tableView = function (host, t) {
-    const tb = el('table', { class: 'tbl' });
-    if (t.cols) {
-      const tr = el('tr');
-      tr.appendChild(el('th', null, A211.esc(t.corner || '')));
-      t.cols.forEach((c) =&gt; tr.appendChild(el('th', null, A211.esc(c))));
-      tb.appendChild(tr);
-    }
-    t.rows.forEach((r, i) =&gt; {
-      const tr = el('tr');
-      if (r.head !== undefined) tr.appendChild(el('th', null, A211.esc(r.head)));
-      r.cells.forEach((v, j) =&gt; {
-        let c = (t.cls &amp;&amp; t.cls[i + ',' + j]) || '';
-        if (v === null || v === undefined || v === '') c += ' empty';
-        tr.appendChild(el('td', { class: c.trim() }, v === null || v === undefined ? '·' : A211.esc(v)));
-      });
-      tb.appendChild(tr);
-    });
-    host.replaceChildren(tb);
-  };
-
-  /* ---------- Graph view ----------
-     g: {nodes:{id:{x,y,label?}}, edges:[{u,v,w?,dir?}], w:600, h:300}
-     f: {node:{id:'gray'|'black'|'cur'|...}, meta:{id:'text'}, edge:{'u-v':'tree'|...}} */
-  const SVGNS = 'http://www.w3.org/2000/svg';
-  function sv(tag, attrs, text) {
-    const e = document.createElementNS(SVGNS, tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (text !== undefined) e.textContent = text;
-    return e;
-  }
-  A211.graphView = function (host, g, f) {
-    f = f || {};
-    const W = g.w || 600, H = g.h || 300, R = g.r || 17;
-    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'xMidYMid meet' });
-    const defs = sv('defs', {});
-    ['default', 'hot'].forEach((n) =&gt; {
-      const m = sv('marker', { id: 'a211arr-' + n, viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' });
-      m.appendChild(sv('path', { d: 'M0,0 L10,5 L0,10 z', fill: n === 'hot' ? '#c0392b' : '#7f8c8d' }));
-      defs.appendChild(m);
-    });
-    svg.appendChild(defs);
-    const key = (e) =&gt; e.u + '-' + e.v;
-    g.edges.forEach((e) =&gt; {
-      const a = g.nodes[e.u], b = g.nodes[e.v];
-      const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
-      const off = e.bend || 0, nx = -dy / L, ny = dx / L;
-      const x1 = a.x + dx / L * R, y1 = a.y + dy / L * R, x2 = b.x - dx / L * (R + (e.dir || g.directed ? 3 : 0)), y2 = b.y - dy / L * (R + (e.dir || g.directed ? 3 : 0));
-      const mx = (a.x + b.x) / 2 + nx * off, my = (a.y + b.y) / 2 + ny * off;
-      const cls = 'g-edge ' + ((f.edge &amp;&amp; (f.edge[key(e)] || (!(e.dir || g.directed) &amp;&amp; f.edge[e.v + '-' + e.u]))) || '');
-      const p = sv('path', { d: off ? `M${x1},${y1} Q${mx},${my} ${x2},${y2}` : `M${x1},${y1} L${x2},${y2}`, class: cls.trim() });
-      if (e.dir || g.directed) p.setAttribute('marker-end', 'url(#a211arr-' + (/path|active/.test(cls) ? 'hot' : 'default') + ')');
-      svg.appendChild(p);
-      const lab = f.elabel &amp;&amp; f.elabel[key(e)] !== undefined ? f.elabel[key(e)] : e.w;
-      if (lab !== undefined &amp;&amp; lab !== null) {
-        const lx = off ? mx : (a.x + b.x) / 2 + nx * 11, ly = off ? my : (a.y + b.y) / 2 + ny * 11;
-        const t = String(lab), wbg = 7 * t.length + 6;
-        svg.appendChild(sv('rect', { x: lx - wbg / 2, y: ly - 9, width: wbg, height: 17, rx: 3, class: 'g-wbg' }));
-        svg.appendChild(sv('text', { x: lx, y: ly + 4, 'text-anchor': 'middle', class: 'g-wlabel' }, t));
-      }
-    });
-    Object.entries(g.nodes).forEach(([id, n]) =&gt; {
-      const gr = sv('g', { class: 'g-node ' + ((f.node &amp;&amp; f.node[id]) || ''), transform: `translate(${n.x},${n.y})` });
-      gr.appendChild(sv('circle', { r: R }));
-      gr.appendChild(sv('text', { class: 'key' }, n.label || id));
-      if (n.name) {   // full name beside the node: anchor 'end' = left side
-        const left = n.anchor === 'end';
-        gr.appendChild(sv('text', { class: 'gname', x: left ? -(R + 7) : R + 7, y: 1, style: 'text-anchor:' + (left ? 'end' : 'start') }, n.name));
-      }
-      const meta = f.meta &amp;&amp; f.meta[id];
-      if (meta !== undefined &amp;&amp; meta !== null &amp;&amp; meta !== '') gr.appendChild(sv('text', { class: 'meta', y: -(R + 7) }, String(meta)));
-      svg.appendChild(gr);
-    });
-    host.replaceChildren(svg);
-  };
-
-  /* ---------- panel registry ----------
-     dNN.js files register builders: A211.panels['d01-insertion'] = (root) =&gt; {...}
-     The notebook loader appends &lt;script&gt;A211.start('d01-insertion')&lt;\/script&gt;. */
-  A211.panels = A211.panels || {};
-  A211.start = function (name) {
-    const build = A211.panels[name];
-    const root = document.getElementById(name);
-    if (!root) return;
-    if (!build) { root.insertAdjacentHTML('beforeend', '&lt;div class=&quot;status&quot;&gt;panel not found: ' + A211.esc(name) + '&lt;/div&gt;'); return; }
-    A211.mount(name, build);
-    A211.fitFrame();
-  };
-
-  /* Resize the hosting iframe (srcdoc frames share the notebook's origin). */
-  A211.fitFrame = function () {
-    let fe = null;
-    try { fe = window.frameElement; } catch (e) { return; }
-    if (!fe) return;
-    // measure the body itself: documentElement.scrollHeight is never smaller than the
-    // iframe, so using it made the frame grow by 4px on every resize
-    const fit = () =&gt; {
-      const b = document.body, cs = getComputedStyle(b);
-      const h = b.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
-      fe.style.height = Math.ceil(h + 4) + 'px';
-    };
-    fit();
-    if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
-  };
-
-  /* ---------- mount ---------- */
-  A211.mount = function (rootId, build) {
-    const root = document.getElementById(rootId);
-    if (!root || root.dataset.ready) return;
-    root.dataset.ready = '1';
-    build(root);
-  };
-})();
-
-/* D09 Amortized analysis (CLRS 4e Chapter 16):
-   d09-counter: INCREMENT(A, k) on an 8-bit counter (16.1, Figure 16.2), with the
-   potential Φ(D_i) = b_i = number of 1-bits (16.3): c_i = t_i + 1 (t_i bits reset),
-   ΔΦ ≤ 1 − t_i, ĉ_i = c_i + ΔΦ ≤ 2, and Σ c_i = Σ ĉ_i − Φ(D_n) + Φ(D_0) ≤ 2n − b_n + b_0.
-   Presets: 0 → 16 (Figure 16.2), start 10110111 (b_0 = 6, Φ(D_0) ≠ 0), and
-   start 11111010, which wraps around 11111111 → 00000000 (loop ends with i = k).
-   d09-table: TABLE-INSERT with doubling (16.4.1, Figures 16.3 and 16.4) for 17
-   insertions (sizes 1, 2, 4, 8, 16, 32), Φ(T) = 2(T.num − T.size/2) (16.4),
-   c_i = i when i − 1 is a power of 2, else 1; ĉ_1 = 2 and ĉ_i = 3 for i ≥ 2;
-   and a variant that is NOT in CLRS: the table starts with 4 slots and grows by 4
-   slots (32 insertions), whose total cost is Θ(n²). */
-(function () {
-  'use strict';
-  const A = window.A211;
-  const SVGNS = 'http://www.w3.org/2000/svg';
-  function sv(tag, attrs, text) {
-    const e = document.createElementNS(SVGNS, tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (text !== undefined) e.textContent = text;
-    return e;
-  }
-  const MONO = &quot;font-family:'JetBrains Mono',ui-monospace,monospace&quot;;
-  const SERIF = &quot;font-family:Georgia,'Times New Roman',serif;font-style:italic&quot;;
-  const wrapMsgs = (F) =&gt; { F.forEach((f) =&gt; (f.msg = `&lt;span&gt;${f.msg}&lt;/span&gt;`)); return F; };
-  const legendHtml = (items) =&gt; items.map(([sw, t]) =&gt; `&lt;span&gt;${sw}${t}&lt;/span&gt;`).join('');
-  const box = (fill, stroke) =&gt; `&lt;i style=&quot;background:${fill};border-color:${stroke || '#888'}&quot;&gt;&lt;/i&gt;`;
-  const bar = (col, dash) =&gt; `&lt;i style=&quot;background:transparent;border:0;border-top:3px ${dash ? 'dashed' : 'solid'} ${col};height:0;width:1em;vertical-align:3px&quot;&gt;&lt;/i&gt;`;
-  const sub = (t) =&gt; `&lt;sub style=&quot;font-size:.75em;line-height:0&quot;&gt;${t}&lt;/sub&gt;`;
-  const sgn = (x) =&gt; (x &lt; 0 ? '−' + (-x) : x &gt; 0 ? '+' + x : '0');
-  const neg = (x) =&gt; (x &lt; 0 ? '−' + (-x) : String(x));
-  const BLUE = '#aed6f1', TAN = '#fdebd0', YEL = '#f9e79f';
-
-  /* ======================= INCREMENT (CLRS 16.1 / 16.3) ======================= */
-  // verbatim CLRS 4e p. 451
-  const INC_CODE = [
-    'INCREMENT(A, k)',
-    '  i = 0',
-    '  while i &lt; k and A[i] == 1',
-    '      A[i] = 0',
-    '      i = i + 1',
-    '  if i &lt; k',
-    '      A[i] = 1',
-  ];
-  const K = 8;
-  const CNT = {
-    zero: { key: 'zero', start: 0, n: 16 },
-    nz: { key: 'nz', start: 0b10110111, n: 16 },
-    wrap: { key: 'wrap', start: 0b11111010, n: 16 },
-  };
-  const bitsOf = (x) =&gt; Array.from({ length: K }, (_, i) =&gt; (x &gt;&gt; i) &amp; 1);   // A[0..k-1]
-  const ones = (a) =&gt; a.reduce((s, b) =&gt; s + b, 0);
-  const valOf = (a) =&gt; a.reduce((s, b, i) =&gt; s + (b &lt;&lt; i), 0);
-  const bstr = (a) =&gt; a.slice().reverse().join('');
-
-  function counterFrames(P) {
-    const F = [], n = P.n;
-    let bits = bitsOf(P.start);
-    const b0 = ones(bits);
-    const rows = [{ v: P.start, A: bits.slice(), c: null, tot: 0, phi: b0, ch: null, flip: [] }];
-    let tot = 0, am = 0;
-    const snap = (o) =&gt; F.push(Object.assign({ P, n, b0, rows: rows.map((r) =&gt; Object.assign({}, r, { flip: r.flip.slice() })), j: rows.length - 1,
-      bits: bits.slice(), ptr: null, reset: [], set: null, line: [], tot, am, cur: null }, o));
-    snap({ line: 0, msg: P.key === 'zero' ? 'An 8-bit counter A[0 : 7] starting at 0 (Figure 16.2). Potential Φ(D) = number of 1-bits, so Φ(D_0) = 0. Each INCREMENT costs 1 per bit flipped.'.replace('D_0', 'D' + sub(0))
-      : `The counter starts at ${bstr(bits)} = ${P.start}, so Φ(D${sub(0)}) = b${sub(0)} = ${b0} ≠ 0. CLRS 16.3: Σ c${sub('i')} ≤ 2n − b${sub('n')} + b${sub(0)} for any start value.` });
-    for (let j = 1; j &lt;= n; j++) {
-      const old = bits.slice(), phiOld = ones(old);
-      let i = 0;
-      const reset = [];
-      while (i &lt; K &amp;&amp; bits[i] === 1) { bits[i] = 0; reset.push(i); i++; }
-      const t = reset.length;
-      const flip = reset.concat(i &lt; K ? [i] : []);
-      rows[j - 1].flip = flip;   // Figure 16.2 shades the bits that flip to reach the next value
-      snap({ j: j - 1, ptr: i, reset, line: t ? [1, 2, 3, 4] : [1, 2], phase: 'loop',
-        msg: `INCREMENT #${j} on ${bstr(old)}: ` + (t ? `lines 2–4 reset the ${t} low-order 1-bit${t &gt; 1 ? 's' : ''} A[0${t &gt; 1 ? ' : ' + (t - 1) : ''}] to 0 (t${sub(j)} = ${t}) and stop at i = ${i}${i &lt; K ? `, where A[${i}] = 0` : ' = k'}.`
-          : `A[0] = 0, so the while test fails at once: no bit is reset (t${sub(j)} = 0), i = 0.`) });
-      let set = null;
-      if (i &lt; K) { bits[i] = 1; set = i; }
-      const c = t + (set === null ? 0 : 1), phi = ones(bits), dphi = phi - phiOld, ch = c + dphi;
-      tot += c; am += ch;
-      rows.push({ v: valOf(bits), A: bits.slice(), c, tot, phi, ch, flip: [] });
-      const bound = 2 * j - phi + b0;
-      snap({ ptr: i, reset, set, line: set === null ? [5] : [5, 6], phase: 'set', cur: { t, c, phiOld, phi, dphi, ch },
-        msg: (set === null ? `i = k: the counter overflowed, line 6 is skipped and all ${K} bits are 0. c${sub(j)} = t${sub(j)} = ${c}, ΔΦ = ${neg(dphi)}, ĉ${sub(j)} = ${ch}.`
-          : `Line 6 sets A[${i}] = 1: value ${valOf(bits)}. c${sub(j)} = ${t} + 1 = ${c}, ΔΦ = 1 − ${t} = ${neg(dphi)}, ĉ${sub(j)} = ${c} ${dphi &lt; 0 ? '−' : '+'} ${Math.abs(dphi)} = ${ch} ≤ 2.`) +
-          ` Total ${tot} ${tot &lt;= 2 * j ? '≤' : '&gt;'} 2n = ${2 * j}; bound 2n − b${sub('n')} + b${sub(0)} = ${bound}.` });
-    }
-    const phin = ones(bits);
-    snap({ line: [], phase: 'done', done: true,
-      msg: `${n} INCREMENTs: Σ c${sub('i')} = ${tot} = Σ ĉ${sub('i')} − Φ(D${sub('n')}) + Φ(D${sub(0)}) = ${am} − ${phin} + ${b0}` +
-        (P.key === 'zero' ? `, less than 2n = ${2 * n} (Figure 16.2).` : ` ≤ 2n − b${sub('n')} + b${sub(0)} = ${2 * n - phin + b0}${tot &gt; 2 * n ? `: more than 2n = ${2 * n}, because Φ(D${sub(0)}) = ${b0} &gt; 0` : ''}.`) });
-    return wrapMsgs(F);
-  }
-
-  A.panels['d09-counter'] = function (root) {
-    root.style.minHeight = '441px';
-    const lay = A.el('div', { class: 'layout', style: 'grid-template-columns:minmax(0,1fr) 300px;gap:.75rem' });
-    const left = A.el('div', { class: 'panel', style: 'padding:.4rem .55rem' });
-    const inp = A.el('div', { class: 'controls', style: 'margin-top:0' });
-    const pick = A.el('select', { 'aria-label': 'preset', title: 'Figure 16.2 (0 to 16), a nonzero start value, or a start value that wraps around' });
-    pick.append(A.el('option', { value: 'zero' }, 'Fig. 16.2: 0 → 16'), A.el('option', { value: 'nz' }, 'start 10110111'), A.el('option', { value: 'wrap' }, 'wrap-around'));
-    const tBox = A.el('span', { class: 'counter', style: `margin-left:auto;${MONO};font-size:.78em;color:var(--ink);white-space:nowrap` });
-    inp.append(pick, tBox);
-    const tbox = A.el('div', { style: 'margin-top:.2rem' });
-    const keyBox = A.el('div', { class: 'legend', style: 'margin-top:.15rem;gap:.5rem' });
-    keyBox.innerHTML = legendHtml([[box(BLUE, '#2874a6'), 'bits that flip to reach the next value'], [box(YEL, '#d4ac0d'), 'current'],
-      ['', 'Φ = number of 1s']]);
-    left.append(inp, tbox, keyBox);
-    const side = A.el('div', { class: 'side', style: 'gap:.45rem' });
-    const codeBox = A.el('div');
-    const bitCard = A.el('div', { class: 'card', style: 'padding:.3rem .45rem' });
-    const potCard = A.el('div', { class: 'card', style: `padding:.3rem .5rem;${MONO};font-size:.76em;line-height:1.4` });
-    side.append(codeBox, bitCard, potCard);
-    lay.append(left, side);
-    root.appendChild(lay);
-    const st = new A.Stepper(root, {
-      delay: 1000,
-      render: (f) =&gt; {
-        A.codeView(codeBox, INC_CODE, f.line);
-        // Figure 16.2-style table: all rows, future rows blank
-        const tb = A.el('table', { class: 'tbl', style: 'font-size:.67em;margin:.1rem auto' });
-        const cell = (tag, txt, st2, attrs) =&gt; { const c = A.el(tag, attrs, txt); c.style.cssText = 'padding:0 .3rem;line-height:1.17;min-width:1.5em;' + (st2 || ''); return c; };
-        const h = A.el('tr');
-        [['i', ''], ['value', ''], ...Array.from({ length: K }, (_, q) =&gt; [`A[${K - 1 - q}]`, 'font-size:.82em;padding:0 .12rem']), ['c' + sub('i'), ''], ['Σc', ''], ['Φ', ''], ['ĉ' + sub('i'), '']].forEach(([t, s]) =&gt; h.appendChild(cell('th', t, s)));
-        tb.appendChild(h);
-        for (let r = 0; r &lt;= f.n; r++) {
-          const row = f.rows[r], tr = A.el('tr', { 'data-row': r });
-          const isCur = r === f.j &amp;&amp; !f.done;
-          tr.appendChild(cell('th', String(r)));
-          if (!row) {
-            for (let q = 0; q &lt; K + 6 - 1; q++) tr.appendChild(cell('td', '', '', { class: 'empty' }));
-          } else {
-            tr.appendChild(cell('td', String(row.v), isCur ? 'font-weight:700' : '', { class: isCur ? 'cur' : '' }));
-            for (let q = K - 1; q &gt;= 0; q--) {
-              const fl = row.flip.includes(q);
-              tr.appendChild(cell('td', String(row.A[q]), fl ? 'font-weight:700' : row.A[q] ? '' : 'color:#9a9488', { class: fl ? 'dep' : '' }));
-            }
-            const curC = isCur &amp;&amp; r &gt; 0 &amp;&amp; f.phase === 'set';
-            [[row.c, ''], [row.tot, ''], [row.phi, ''], [row.ch, '']].forEach(([v]) =&gt; tr.appendChild(cell('td', v === null ? '' : String(v), '', { class: curC ? 'cur' : '' })));
-          }
-          tb.appendChild(tr);
-        }
-        tbox.replaceChildren(tb);
-        tBox.innerHTML = `n = &lt;b&gt;${f.j}&lt;/b&gt; &amp;nbsp;Σc = &lt;b&gt;${f.tot}&lt;/b&gt; ${f.tot &lt;= 2 * f.j ? '≤' : '&gt;'} 2n = ${2 * f.j}`;
-        // the counter itself, with the loop index i
-        let hb = `&lt;div class=&quot;title&quot; style=&quot;margin-bottom:.15rem&quot;&gt;counter A, k = ${K}${f.ptr !== null ? ` &lt;span style=&quot;color:var(--accent);margin-left:.4rem&quot;&gt;i = ${f.ptr}&lt;/span&gt;` : ''}&lt;/div&gt;`;
-        hb += `&lt;div style=&quot;display:flex;justify-content:center;gap:3px;${MONO}&quot;&gt;`;
-        for (let q = K - 1; q &gt;= 0; q--) {
-          const rs = f.reset.includes(q), se = f.set === q;
-          const bg = se ? BLUE : rs ? BLUE : '#fff', bd = se || rs ? '#2874a6' : '#c9c2b3';
-          hb += `&lt;div style=&quot;display:flex;flex-direction:column;align-items:center;width:30px&quot; data-bit=&quot;${q}&quot; data-v=&quot;${f.bits[q]}&quot;&gt;` +
-            `&lt;div style=&quot;width:28px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1em;background:${bg};border:2px solid ${bd};border-radius:4px&quot;&gt;${f.bits[q]}&lt;/div&gt;` +
-            `&lt;div style=&quot;font-size:.62em;height:1.3em;${f.ptr === q ? 'color:var(--accent);font-weight:700' : 'color:var(--muted)'}&quot;&gt;${f.ptr === q ? '▲ i' : `A[${q}]`}&lt;/div&gt;&lt;/div&gt;`;
-        }
-        hb += '&lt;/div&gt;';
-        bitCard.innerHTML = hb;
-        // potential bookkeeping
-        const c = f.cur;
-        const j = f.j, b0 = f.b0;
-        let pc = '';
-        if (c) {
-          pc += `&lt;div&gt;c${sub(j)} = t${sub(j)}${f.set === null ? '' : ' + 1'} = &lt;b&gt;${c.c}&lt;/b&gt;&lt;/div&gt;` +
-            `&lt;div&gt;Φ: ${c.phiOld} → ${c.phi}, ΔΦ = &lt;b&gt;${neg(c.dphi)}&lt;/b&gt;&lt;/div&gt;` +
-            `&lt;div&gt;ĉ${sub(j)} = c${sub(j)} + ΔΦ = &lt;b style=&quot;color:var(--accent3)&quot;&gt;${c.ch}&lt;/b&gt; ≤ 2&lt;/div&gt;`;
-        } else if (f.phase === 'loop') {
-          pc += `&lt;div&gt;t${sub(j + 1)} = ${f.reset.length} bit${f.reset.length === 1 ? '' : 's'} reset so far&lt;/div&gt;&lt;div&gt;Φ = ${ones(f.bits)} (was ${f.rows[j].phi})&lt;/div&gt;&lt;div style=&quot;color:var(--muted)&quot;&gt;${f.ptr &lt; K ? 'line 6 still to come' : 'i = k: line 6 will be skipped'}&lt;/div&gt;`;
-        } else {
-          pc += `&lt;div&gt;Φ(D${sub(0)}) = b${sub(0)} = ${b0}&lt;/div&gt;&lt;div&gt;ĉ${sub('i')} = c${sub('i')} + Φ(D${sub('i')}) − Φ(D${sub('i−1')})&lt;/div&gt;&lt;div style=&quot;color:var(--muted)&quot;&gt;Σc${sub('i')} = Σĉ${sub('i')} − Φ(D${sub('n')}) + Φ(D${sub(0)})&lt;/div&gt;`;
-        }
-        const bn = f.rows[j].phi;
-        pc += `&lt;div style=&quot;border-top:1px solid var(--card-border);margin-top:.15rem;padding-top:.1rem&quot;&gt;Σc = ${f.tot} ≤ 2n − b${sub('n')} + b${sub(0)} = ${2 * j - bn + b0}&lt;/div&gt;`;
-        potCard.innerHTML = pc;
-      },
-    });
-    const run = (k) =&gt; st.load(counterFrames(CNT[k]));
-    pick.onchange = () =&gt; run(pick.value);
-    st.status.style.minHeight = '4.2em';
-    root._st = st;
-    run('zero');
-  };
-
-  /* ======================= TABLE-INSERT (CLRS 16.4.1) ======================= */
-  // verbatim CLRS 4e p. 462
-  const TI_CODE = [
-    'TABLE-INSERT(T, x)',
-    '  if T.size == 0',
-    '      allocate T.table with 1 slot',
-    '      T.size = 1',
-    '  if T.num == T.size',
-    '      allocate new-table with 2 · T.size slots',
-    '      insert all items in T.table into new-table',
-    '      free T.table',
-    '      T.table = new-table',
-    '      T.size = 2 · T.size',
-    '  insert x into T.table',
-    '  T.num = T.num + 1',
-  ];
-  // the variant (not in CLRS): lines 2, 3, 5 and 9 changed, marked with *
-  const TI4_CODE = TI_CODE.map((l, k) =&gt; (k === 2 ? '      allocate T.table with 4 slots  *' : k === 3 ? '      T.size = 4  *'
-    : k === 5 ? '      allocate new-table with T.size + 4 slots  *' : k === 9 ? '      T.size = T.size + 4  *' : l));
-  const TBL = {
-    dbl: { key: 'dbl', n: 17, first: 1, grow: (s) =&gt; 2 * s },
-    add4: { key: 'add4', n: 32, first: 4, grow: (s) =&gt; s + 4 },
-  };
-  function tableFrames(P) {
-    const F = [], n = P.n, dbl = P.key === 'dbl';
-    let size = 0, num = 0, items = [], nt = null, tot = 0, phiPrev = 0;
-    const c = [], phi = [], ch = [], tots = [];
-    const snap = (o) =&gt; F.push(Object.assign({ P, n, dbl, size, num, items: items.slice(), nt: nt &amp;&amp; { size: nt.size, items: nt.items.slice() },
-      c: c.slice(), phi: phi.slice(), ch: ch.slice(), tots: tots.slice(), tot, i: c.length, line: [], copy: false, fresh: null, freed: false, cur: null }, o));
-    snap({ line: 0, msg: dbl ? `${n} TABLE-INSERTs into an empty table (T.num = T.size = 0). Cost 1 per elementary insertion (lines 6 and 10). Φ(T) = 2·T.num − T.size (16.4) starts at 0.`
-      : `Not CLRS: a table that starts with 4 slots and grows by only 4 slots when full (lines 2, 3, 5, 9 changed, marked *). ${n} insertions.` });
-    for (let i = 1; i &lt;= n; i++) {
-      const x = 'x' + i;
-      let ci = 1, first = false, exp = false;
-      if (size === 0) {
-        size = P.first; first = true;
-        snap({ i: i - 1, line: [1, 2, 3], msg: `TABLE-INSERT(T, ${x}): T.size = 0, so lines 2–3 allocate a table with ${size} slot${size &gt; 1 ? 's' : ''}.` });
-      }
-      if (num === size) {
-        exp = true;
-        const ns = P.grow(size);
-        nt = { size: ns, items: [] };
-        snap({ i: i - 1, line: [1, 4, 5], msg: `TABLE-INSERT(T, ${x}): the table is full (T.num = T.size = ${size}), so line 5 allocates new-table with ${dbl ? `2 · ${size}` : `${size} + 4`} = ${ns} slots.` });
-        nt.items = items.slice();
-        snap({ i: i - 1, line: [6], copy: true, msg: `Line 6 inserts all ${num} items into new-table: ${num} elementary insertions.${dbl ? ` Φ had built up to T.size = ${phiPrev}, enough to pay for them.` : ''}` });
-        ci += num;
-        items = nt.items; size = ns; nt = null;
-        snap({ i: i - 1, line: [7, 8, 9], freed: true, msg: `Lines 7–9: free the old table, T.table = new-table, T.size = ${size}. The load factor is now ${num}/${size}${dbl ? ' = 1/2, so Φ = 0' : ''}.` });
-      }
-      items.push(x); num++;
-      const ph = 2 * num - size, d = ph - phiPrev;
-      c.push(ci); phi.push(ph); ch.push(ci + d); tot += ci; tots.push(tot);
-      const lines = first ? [4, 10, 11] : exp ? [10, 11] : [1, 4, 10, 11];
-      let msg = `${first || exp ? '' : `TABLE-INSERT(T, ${x}): room left (T.num = ${num - 1} &lt; T.size = ${size}), so `}lines 10–11 insert ${x}: c${sub(i)} = ${ci}${exp ? ` = 1 + ${ci - 1} copies` : ''}.`;
-      if (dbl) msg += ` Φ${sub(i)} = 2·${num} − ${size} = ${ph}, ĉ${sub(i)} = ${ci} ${d &lt; 0 ? '−' : '+'} ${Math.abs(d)} = ${ci + d}${i === 1 ? ' (only 2 here: Φ goes 0 → 1)' : ''}.`;
-      msg += ` Σc = ${tot} ${tot &lt;= 3 * i ? '≤' : '&gt;'} 3i = ${3 * i}.`;
-      snap({ line: lines, fresh: x, cur: { ci, ph, d }, msg });
-      phiPrev = ph;
-    }
-    snap({ line: [], done: true, msg: dbl ? `${n} insertions: Σc${sub('i')} = ${tot} ≤ n + Σ 2${'&lt;sup style=&quot;font-size:.75em;line-height:0&quot;&gt;j&lt;/sup&gt;'} &lt; 3n = ${3 * n}. Every ĉ${sub('i')} ≤ 3 and Φ ≥ 0, so the amortized cost per TABLE-INSERT is O(1).`
-      : `${n} insertions: Σc${sub('i')} = ${tot} &gt; 3n = ${3 * n}; copies 4 + 8 + … + ${n - 4} = ${tot - n}. Growing by a constant makes the total Θ(n²), so the average cost grows like n/8.` });
-    return wrapMsgs(F);
-  }
-
-  function drawSlots(svg, f, W) {
-    const PER = 16, CW = 18, CH = 18, GAP = 2, X0 = (W - (PER * (CW + GAP) - GAP)) / 2;
-    const table = (y0, size, items, label, mode) =&gt; {
-      svg.appendChild(sv('text', { x: X0, y: y0 - 4, style: `${MONO};font-size:10px;font-weight:700;fill:${mode === 'freed' ? '#b3b6b7' : 'var(--accent2)'}` }, label));
-      for (let k = 0; k &lt; size; k++) {
-        const x = X0 + (k % PER) * (CW + GAP), y = y0 + Math.floor(k / PER) * (CH + GAP);
-        const it = items[k];
-        let fill = '#fff', stroke = '#c9c2b3';
-        if (it) { fill = TAN; stroke = '#c39b77'; }
-        if (it &amp;&amp; mode === 'copy') { fill = YEL; stroke = '#d4ac0d'; }
-        if (it &amp;&amp; mode === 'src') { fill = YEL; stroke = '#d4ac0d'; }
-        if (it &amp;&amp; it === f.fresh) { fill = BLUE; stroke = '#2874a6'; }
-        const g = sv('g', { class: 'slot', 'data-t': label, 'data-k': k, 'data-item': it || '' });
-        g.appendChild(sv('rect', { x, y, width: CW, height: CH, rx: 3, style: `fill:${fill};stroke:${stroke};stroke-width:1.4;${mode === 'freed' ? 'opacity:.35' : ''}` }));
-        if (it) g.appendChild(sv('text', { x: x + CW / 2, y: y + CH / 2 + 3.5, style: `${MONO};font-size:9px;font-weight:700;text-anchor:middle;fill:var(--ink)` }, it.slice(1)));
-        svg.appendChild(g);
-      }
-    };
-    if (!f.size) {
-      svg.appendChild(sv('text', { x: W / 2, y: 40, style: `${MONO};font-size:11px;text-anchor:middle;fill:var(--muted)` }, 'T.size = 0: no table allocated yet'));
-      return;
-    }
-    const rowsOld = Math.ceil(f.size / PER);
-    table(14, f.size, f.items, `T.table  (size ${f.size}, num ${f.num})`, f.copy ? 'src' : f.nt ? 'old' : '');
-    if (f.nt) {
-      const y1 = 14 + rowsOld * (CH + GAP) + 16;
-      table(y1, f.nt.size, f.nt.items, `new-table  (size ${f.nt.size})${f.copy ? '  ← copies' : ''}`, f.copy ? 'copy' : '');
-    }
-  }
-
-  function drawCharts(svg, f, W, H) {
-    const n = f.n, dbl = f.dbl;
-    const pad = { l: 24, r: 6, t: 21, b: 16 }, gap = 26, cw = (W - gap) / 2;
-    const ymaxL = dbl ? Math.max(...[17, 16]) : n - 3;
-    const totN = dbl ? 48 : n + (n / 4 - 1) * (n / 4) / 2 * 4;   // final totals (17 doubling: 48; 32 add-4: 144)
-    const ymaxR = Math.max(totN, 3 * n);
-    const axes = (x0, title, ymax) =&gt; {
-      const x1 = x0 + cw, y0 = H - pad.b, yt = pad.t;
-      svg.appendChild(sv('path', { d: `M${x0 + pad.l},${yt} L${x0 + pad.l},${y0} L${x1 - pad.r},${y0}`, style: 'stroke:#9a9488;stroke-width:1;fill:none' }));
-      const tt = sv('text', { x: x0 + 2, y: yt - 10, class: 'ctitle', style: `${MONO};font-size:9.5px;font-weight:700;fill:var(--accent2)` });
-      title.split(/(_i)/).forEach((part) =&gt; tt.appendChild(part === '_i' ? sv('tspan', { dy: 2.5, style: 'font-size:7.5px' }, 'i') : sv('tspan', { dy: tt.childNodes.length &amp;&amp; tt.lastChild.textContent === 'i' &amp;&amp; tt.lastChild.getAttribute('dy') === '2.5' ? -2.5 : 0 }, part)));
-      svg.appendChild(tt);
-      svg.appendChild(sv('text', { x: x0 + pad.l - 3, y: yt + 3, style: `${MONO};font-size:8px;text-anchor:end;fill:var(--muted)` }, String(ymax)));
-      svg.appendChild(sv('text', { x: x0 + pad.l - 3, y: y0 + 3, style: `${MONO};font-size:8px;text-anchor:end;fill:var(--muted)` }, '0'));
-      svg.appendChild(sv('text', { x: x1 - pad.r, y: y0 + 11, style: `${MONO};font-size:8px;text-anchor:end;fill:var(--muted)` }, `i = ${n}`));
-      return { XR: (i) =&gt; x0 + pad.l + i * (cw - pad.l - pad.r) / n, X: (i) =&gt; x0 + pad.l + (i - 0.5) * (cw - pad.l - pad.r) / n, Y: (v) =&gt; y0 - v * (y0 - yt) / ymax, bw: (cw - pad.l - pad.r) / n };
-    };
-    const L = axes(0, dbl ? 'c_i (bars), Φ_i (red)' : 'c_i (bars)', ymaxL);
-    f.c.forEach((v, k) =&gt; {
-      const i = k + 1, cur = i === f.i &amp;&amp; f.cur;
-      svg.appendChild(sv('rect', { x: L.X(i) - L.bw * 0.38, y: L.Y(v), width: L.bw * 0.76, height: L.Y(0) - L.Y(v), class: 'cbar', 'data-i': i, 'data-c': v,
-        style: `fill:${cur ? BLUE : v &gt; 1 ? '#f5b7b1' : '#d6dbdf'};stroke:${cur ? '#2874a6' : v &gt; 1 ? 'var(--accent)' : '#aab2b9'};stroke-width:1` }));
-    });
-    if (dbl &amp;&amp; f.phi.length) {
-      const pts = [[0.5, 0]].concat(f.phi.map((v, k) =&gt; [k + 1, v]));
-      svg.appendChild(sv('path', { d: pts.map(([i, v], q) =&gt; `${q ? 'L' : 'M'}${L.X(i)},${L.Y(v)}`).join(' '), style: 'stroke:var(--accent);stroke-width:1.6;fill:none' }));
-      f.phi.forEach((v, k) =&gt; svg.appendChild(sv('circle', { cx: L.X(k + 1), cy: L.Y(v), r: 1.8, style: 'fill:var(--accent)' })));
-    }
-    const R = axes(cw + gap, 'Σc_i (blue) vs 3i (dashed)', ymaxR);
-    svg.appendChild(sv('path', { d: `M${R.XR(0)},${R.Y(0)} L${R.XR(n)},${R.Y(3 * n)}`, style: 'stroke:var(--accent3);stroke-width:1.4;stroke-dasharray:4 3;fill:none' }));
-    if (f.tots.length) {
-      const pts = [[0, 0]].concat(f.tots.map((v, k) =&gt; [k + 1, v]));
-      svg.appendChild(sv('path', { d: pts.map(([i, v], q) =&gt; `${q ? 'L' : 'M'}${R.XR(i)},${R.Y(v)}`).join(' '), class: 'totline', style: 'stroke:#2874a6;stroke-width:2;fill:none' }));
-      const last = f.tots.length;
-      svg.appendChild(sv('circle', { cx: R.XR(last), cy: R.Y(f.tots[last - 1]), r: 2.6, style: 'fill:#2874a6' }));
-    }
-  }
-
-  A.panels['d09-table'] = function (root) {
-    root.style.minHeight = '420px';
-    const lay = A.el('div', { class: 'layout wide-code', style: 'grid-template-columns:minmax(0,1fr) 372px;gap:.65rem' });
-    const left = A.el('div', { class: 'panel', style: 'padding:.4rem .55rem' });
-    const inp = A.el('div', { class: 'controls', style: 'margin-top:0' });
-    const pick = A.el('select', { 'aria-label': 'preset', title: 'CLRS doubling (Figures 16.3 and 16.4), or a table that grows by 4 slots (not in CLRS)' });
-    pick.append(A.el('option', { value: 'dbl' }, 'doubling (CLRS)'), A.el('option', { value: 'add4' }, 'not CLRS: grow by 4'));
-    const sBox = A.el('span', { class: 'counter', style: `margin-left:auto;${MONO};font-size:.78em;color:var(--ink);white-space:nowrap` });
-    inp.append(pick, sBox);
-    const slotBox = A.el('div', { class: 'gcanvas', style: 'margin-top:.2rem;background:transparent;border:0' });
-    const chartBox = A.el('div', { class: 'gcanvas', style: 'margin-top:.15rem;background:#fffdf7' });
-    const keyBox = A.el('div', { class: 'legend', style: 'margin-top:.2rem;gap:.45rem' });
-    keyBox.innerHTML = legendHtml([[box(TAN, '#c39b77'), 'item'], [box(BLUE, '#2874a6'), 'inserted'], [box(YEL, '#d4ac0d'), 'copied'],
-      [box('#f5b7b1', '#c0392b'), 'c' + sub('i') + ' &gt; 1']]);
-    left.append(inp, slotBox, chartBox, keyBox);
-    const side = A.el('div', { class: 'side', style: 'gap:.4rem' });
-    const codeBox = A.el('div', { style: 'font-size:.96em' });
-    const card = A.el('div', { class: 'card', style: `padding:.3rem .5rem;${MONO};font-size:.76em;line-height:1.45` });
-    side.append(codeBox, card);
-    lay.append(left, side);
-    root.appendChild(lay);
-    const W = 330;
-    const st = new A.Stepper(root, {
-      delay: 900,
-      render: (f) =&gt; {
-        A.codeView(codeBox, f.dbl ? TI_CODE : TI4_CODE, f.line);
-        const s1 = sv('svg', { viewBox: `0 0 ${W} 116`, preserveAspectRatio: 'xMidYMid meet' });
-        drawSlots(s1, f, W);
-        slotBox.replaceChildren(s1);
-        const s2 = sv('svg', { viewBox: `0 0 ${W} 112`, preserveAspectRatio: 'xMidYMid meet' });
-        drawCharts(s2, f, W, 112);
-        chartBox.replaceChildren(s2);
-        sBox.innerHTML = `num &lt;b&gt;${f.num}&lt;/b&gt; size &lt;b&gt;${f.size}&lt;/b&gt;`;
-        const i = f.i, cu = f.cur;
-        let h = '';
-        if (f.dbl) {
-          const php = i &gt; 1 ? f.phi[i - 2] : 0;
-          if (cu) h += `&lt;div&gt;c${sub(i)} = &lt;b&gt;${cu.ci}&lt;/b&gt;${cu.ci &gt; 1 ? ` (${cu.ci - 1} copies + 1)` : ''}&lt;/div&gt;&lt;div&gt;Φ${sub(i)} = 2·${f.num} − ${f.size} = &lt;b&gt;${cu.ph}&lt;/b&gt; (was ${php})&lt;/div&gt;` +
-            `&lt;div&gt;ĉ${sub(i)} = c${sub(i)} + ΔΦ = ${cu.ci} ${cu.d &lt; 0 ? '−' : '+'} ${Math.abs(cu.d)} = &lt;b style=&quot;color:var(--accent3)&quot;&gt;${cu.ci + cu.d}&lt;/b&gt;&lt;/div&gt;`;
-          else h += `&lt;div&gt;Φ = ${f.num ? `2·T.num − T.size = &lt;b&gt;${2 * f.num - f.size}&lt;/b&gt;` : '&lt;b&gt;0&lt;/b&gt; (no items yet)'}&lt;/div&gt;&lt;div style=&quot;color:var(--muted)&quot;&gt;${f.size &amp;&amp; f.num === f.size ? 'full: Φ = T.size pays for' : f.nt || f.freed ? `${f.num} items move${f.freed ? 'd' : ''}` : 'ĉ = c + ΔΦ'}&lt;/div&gt;&lt;div style=&quot;color:var(--muted)&quot;&gt;${f.size &amp;&amp; f.num === f.size ? 'the T.size copies' : '&amp;nbsp;'}&lt;/div&gt;`;
-        } else {
-          if (cu) h += `&lt;div&gt;c${sub(i)} = &lt;b&gt;${cu.ci}&lt;/b&gt;${cu.ci &gt; 1 ? ` (${cu.ci - 1} copies + 1)` : ''}&lt;/div&gt;`;
-          else h += `&lt;div style=&quot;color:var(--muted)&quot;&gt;${f.nt || f.freed ? `${f.num} items move${f.freed ? 'd' : ''}` : f.size &amp;&amp; f.num === f.size ? 'full: every item must move' : 'expand every 4 inserts'}&lt;/div&gt;`;
-          h += `&lt;div&gt;average Σc/i = &lt;b&gt;${i ? (f.tot / i).toFixed(2) : '–'}&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;color:var(--muted)&quot;&gt;Φ = 2·num − size is no potential here&lt;/div&gt;`;
-        }
-        h += `&lt;div style=&quot;border-top:1px solid var(--card-border);margin-top:.15rem;padding-top:.1rem&quot;&gt;Σc = ${f.tot} ${f.tot &lt;= 3 * i ? '≤' : '&gt;'} 3i = ${3 * i}&lt;/div&gt;`;
-        card.innerHTML = h;
-      },
-    });
-    const run = (k) =&gt; st.load(tableFrames(TBL[k]));
-    pick.onchange = () =&gt; run(pick.value);
-    st.status.style.minHeight = '4.2em';
-    root._st = st;
-    run('dbl');
-  };
-})();
-&lt;/script&gt;&lt;script&gt;A211.start('d09-counter');&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" style="width:100%;height:505px;border:0;display:block;" title="MATH211 animation d09-counter"></iframe>
-</div>
-</div>
-</div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=da864324">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"amortized.json"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
@@ -8867,9 +8148,9 @@ Bit A[i] flips $\lfloor n/2^i\rfloor$ times.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="dd2ab0f6-2205-4282-b707-d28b97d0dcbe" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="0744c8dd-9c1c-4128-9ad4-31ecadc14c03" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('dd2ab0f6-2205-4282-b707-d28b97d0dcbe');
+var element = document.getElementById('0744c8dd-9c1c-4128-9ad4-31ecadc14c03');
 var questionsKwVpbuOJPNvK=[{"question": "A student says: \"Python's list.append takes $O(1)$ amortized time, so its average-case time over random inputs is $O(1)$, though a worst-case sequence could take $\\Theta(n^2)$.\" What is wrong?", "type": "multiple_choice", "answers": [{"answer": "Amortized analysis guarantees worst-case $O(1)$ time for every single list.append call, never $\\Theta(n)$.", "correct": false, "feedback": "Individual resizing calls still take $\\Theta(n)$ actual time; amortized analysis bounds the average cost over a sequence, not each individual call."}, {"answer": "list.append actually has $\\Theta(n)$ amortized time because table resizing copies every element.", "correct": false, "feedback": "Geometric resizing copies items only rarely, spreading the copying work across insertions so $n$ appends take $O(n)$ total time."}, {"answer": "Amortized analysis uses no probability; it bounds the average cost per operation in any worst-case sequence, so $n$ appends take $O(n)$.", "correct": true, "feedback": "CLRS Ch. 16 emphasizes that amortized analysis is deterministic and guarantees worst-case average performance per operation across any sequence of $n$ operations."}, {"answer": "Average-case and amortized analysis are identical whenever the data structure itself is deterministic.", "correct": false, "feedback": "Average-case analysis averages over an assumed probability distribution on inputs, whereas amortized analysis averages over all operations in a worst-case sequence."}]}];
 
 if (typeof Question === 'undefined') {
@@ -9956,164 +9237,120 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="16.2-The-accounting-method">16.2 The accounting method<a class="anchor-link" href="#16.2-The-accounting-method">¶</a></h2><p>Charge each operation an amortized cost $\hat c_i$.
-Extra payment is stored as credit on objects.</p>
-<p>Credit can pay for later expensive operations.
-Different operations may have different charges.</p>
+<h2 id="16.2-The-accounting-method">16.2 The accounting method<a class="anchor-link" href="#16.2-The-accounting-method">¶</a></h2>
 </div>
 </div>
 </div>
-</div>
+</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11d5f36d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="The-credit-invariant">The credit invariant<a class="anchor-link" href="#The-credit-invariant">¶</a></h3><p>For every prefix of a valid operation sequence,</p>
-<p>$$\sum_{i=1}^n\hat c_i\ge\sum_{i=1}^n c_i.\tag{16.1}$$</p>
-<p>Equivalently, total stored credit must stay nonnegative.
-Charges are an analysis device.</p>
+<p>The <u>accounting method</u> may charge different operations different amounts, their amortized costs $\hat c_i$. When $\hat c_i$ exceeds the actual cost $c_i$, the difference is stored as <u>credit</u> on specific objects, and later operations that cost more than they pay draw on it. For every sequence and every $n$ we need
+$$\sum_{i=1}^{n}\hat c_i\ \ge\ \sum_{i=1}^{n}c_i.\tag{16.1}$$</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-024">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The difference of the two sides is the credit stored in the data structure, so (16.1) says that <strong>the credit never becomes negative</strong>.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ed4c5f39">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Stack:-prepay-for-the-pop">Stack: prepay for the pop<a class="anchor-link" href="#Stack:-prepay-for-the-pop">¶</a></h3><table>
+<table>
 <thead>
 <tr>
 <th>Operation</th>
-<th style="text-align:right">Actual cost</th>
-<th style="text-align:right">Charge</th>
+<th style="text-align:right">Actual cost $c_i$</th>
+<th style="text-align:right">Charge $\hat c_i$</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>PUSH</td>
+<td><span style="font-variant:small-caps">Push</span></td>
 <td style="text-align:right">1</td>
 <td style="text-align:right">2</td>
 </tr>
 <tr>
-<td>POP</td>
+<td><span style="font-variant:small-caps">Pop</span></td>
 <td style="text-align:right">1</td>
 <td style="text-align:right">0</td>
 </tr>
 <tr>
-<td>MULTIPOP</td>
-<td style="text-align:right">min(s, k)</td>
+<td><span style="font-variant:small-caps">Multipop</span></td>
+<td style="text-align:right">$\min\{s,k\}$</td>
 <td style="text-align:right">0</td>
 </tr>
 </tbody>
 </table>
-<p>Each pushed object carries one credit.
-Each popped object spends its own credit.</p>
+<p>For a stack that starts empty, with no credit, a push pays one unit for itself and leaves the other on the pushed object as credit.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c8dd8515">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-026">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">s</span> <span class="o">=</span> <span class="n">Stack</span><span class="p">()</span>
-<span class="n">credit</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">17</span><span class="p">):</span>
-    <span class="n">before</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">cost</span>
-    <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">4</span><span class="p">:</span>
-        <span class="n">s</span><span class="o">.</span><span class="n">push</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-        <span class="n">charge</span> <span class="o">=</span> <span class="mi">2</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">s</span><span class="o">.</span><span class="n">multipop</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
-        <span class="n">charge</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="n">credit</span> <span class="o">+=</span> <span class="n">charge</span> <span class="o">-</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">cost</span> <span class="o">-</span> <span class="n">before</span><span class="p">)</span>
-    <span class="k">assert</span> <span class="n">credit</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">items</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">0</span>
-    <span class="k">assert</span> <span class="n">s</span><span class="o">.</span><span class="n">cost</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="o">*</span><span class="n">n</span>
-    <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">cost</span><span class="p">,</span> <span class="n">credit</span><span class="p">)</span>
-</pre></div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Every pop, alone or inside <span style="font-variant:small-caps">Multipop</span>, is paid by the credit on the object it removes. So the credit equals the number of objects on the stack, which is never negative, and $n$ operations cost at most $2n$.</p>
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>4 6 0
-8 12 0
-12 18 0
-16 24 0
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fcd03ce4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Counter:-prepay-for-resetting-a-bit">Counter: prepay for resetting a bit<a class="anchor-link" href="#Counter:-prepay-for-resetting-a-bit">¶</a></h3><p>Charge 2 when setting a zero bit to one.
-Spend one unit immediately and store one on that bit.</p>
-<p>Resetting a one bit costs one, paid by its stored credit.
-At most one bit is set per increment.
-The charge is at most 2.</p>
+<p>For the counter, charge 2 for setting a bit to 1: one unit pays for the flip and the other stays on that bit. Every 1-bit then carries one unit, which pays for resetting it later, so the resets in the <strong>while</strong> loop cost nothing.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=41576ed0">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-028">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Each call sets at most one bit, in line 6, so its charge is at most 2, and the credit, one unit per 1-bit, is never negative. Hence $n$ increments from 0 cost at most $2n$, as the count by position showed.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-029">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The quiz shows a set of charges that looks plausible but violates (16.1).</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=05f5c601">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">A</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">4</span>
-<span class="n">credit</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">17</span><span class="p">):</span>
-    <span class="n">cost</span> <span class="o">=</span> <span class="n">increment</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
-    <span class="n">charge</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">A</span><span class="p">)</span> <span class="k">else</span> <span class="mi">2</span>
-    <span class="n">credit</span> <span class="o">+=</span> <span class="n">charge</span> <span class="o">-</span> <span class="n">cost</span>
-    <span class="k">assert</span> <span class="n">credit</span> <span class="o">==</span> <span class="nb">sum</span><span class="p">(</span><span class="n">A</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">0</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Credit after wraparound:"</span><span class="p">,</span> <span class="n">credit</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Credit after wraparound: 0
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=05f5c601">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"amortized.json"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
@@ -10358,9 +9595,9 @@ The charge is at most 2.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="983573ab-8797-487e-b227-a5267abe64a5" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="34f4341d-5b0d-4aa8-b325-7496c3700ce6" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('983573ab-8797-487e-b227-a5267abe64a5');
+var element = document.getElementById('34f4341d-5b0d-4aa8-b325-7496c3700ce6');
 var questionsZLRPiATBMQMO=[{"question": "For a stack with PUSH, POP, and MULTIPOP, a student charges $1$ for PUSH, $1$ for POP, and $0$ for MULTIPOP. Why does this accounting proof fail?", "type": "multiple_choice", "answers": [{"answer": "Because the accounting method requires every operation type to receive the same amortized cost.", "correct": false, "feedback": "Aggregate analysis assigns one uniform cost, whereas the accounting method explicitly allows different amortized costs for different operation types."}, {"answer": "Because MULTIPOP cannot be assigned an amortized cost of $0$ under any valid accounting scheme.", "correct": false, "feedback": "CLRS 16.2 validly assigns amortized costs of $2$ to PUSH, $0$ to POP, and $0$ to MULTIPOP."}, {"answer": "Because PUSH cannot store credit unless the stack starts nonempty.", "correct": false, "feedback": "Starting with an empty stack ($0$ credit) is standard; PUSH deposits credit whenever its amortized charge exceeds its actual cost of $1$."}, {"answer": "Because total credit becomes negative on PUSH followed by MULTIPOP(S, 1), violating CLRS inequality (16.1).", "correct": true, "feedback": "Charging $1$ for PUSH leaves $0$ credit on the item, so MULTIPOP(S, 1) incurs actual cost $1$ with amortized cost $0$, driving total credit to $-1 < 0$."}]}];
 
 if (typeof Question === 'undefined') {
@@ -11447,66 +10684,53 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="16.3-The-potential-method">16.3 The potential method<a class="anchor-link" href="#16.3-The-potential-method">¶</a></h2><p>Let $D_i$ be the data structure after operation $i$.
-$D_0$ is the initial state.</p>
-<p>A potential function $\Phi$ maps states to real numbers.
-It represents stored credit for the entire structure.</p>
+<h2 id="16.3-The-potential-method">16.3 The potential method<a class="anchor-link" href="#16.3-The-potential-method">¶</a></h2>
 </div>
 </div>
 </div>
-</div>
+</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1aba1ef3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Amortized-cost">Amortized cost<a class="anchor-link" href="#Amortized-cost">¶</a></h3><p>$$\hat c_i=c_i+\Phi(D_i)-\Phi(D_{i-1}).\tag{16.2}$$</p>
-<p>Increasing potential charges extra today.
-Decreasing potential releases credit to pay for work.</p>
-<p>Choose potential so that expensive operations
-release enough credit to offset their actual cost.</p>
+<p>The <u>potential method</u> stores prepaid work as one number for the whole structure. A <u>potential function</u> $\Phi$ maps the structure $D_i$ after the $i$th operation to a real number, with $D_0$ the initial structure, and
+$$\hat c_i=c_i+\Phi(D_i)-\Phi(D_{i-1}).\tag{16.2}$$</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c527b4c9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Telescoping-sum">Telescoping sum<a class="anchor-link" href="#Telescoping-sum">¶</a></h3><p>$$\begin{aligned}
-\sum_{i=1}^n\hat c_i
-&amp;=\sum_{i=1}^n(c_i+\Phi(D_i)-\Phi(D_{i-1}))\\
-&amp;=\sum_{i=1}^nc_i+\Phi(D_n)-\Phi(D_0).
-\end{aligned}\tag{16.3}$$</p>
-<p>The intermediate potential terms cancel.</p>
+<p>Summing over $n$ operations, the potentials telescope:
+$$\sum_{i=1}^{n}\hat c_i=\sum_{i=1}^{n}c_i+\Phi(D_n)-\Phi(D_0).\tag{16.3}$$</p>
 </div>
 </div>
 </div>
-</div>
+</div></div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a363c1c7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="The-potential-invariant">The potential invariant<a class="anchor-link" href="#The-potential-invariant">¶</a></h3><p>Require $\Phi(D_i)\ge\Phi(D_0)$ for every $i$.</p>
-<p>A convenient choice is $\Phi(D_0)=0$ with nonnegative
-potential in every reachable state.</p>
-<p>Then total amortized cost bounds total actual cost.</p>
+<p>So if $\Phi(D_i)\ge\Phi(D_0)$ for all $i$, the amortized costs bound the actual costs. An operation that raises $\Phi$ is overcharged; one that lowers it is paid by released potential.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c64f623b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Stack-potential">Stack potential<a class="anchor-link" href="#Stack-potential">¶</a></h3><p>Let $\Phi(D_i)$ be the number of objects in the stack.</p>
+<p>For the stack, let $\Phi(D_i)$ be the number of objects on the stack, which starts at 0 and is never negative. With $s$ objects on the stack and $k'=\min\{s,k\}$:</p>
 <table>
 <thead>
 <tr>
@@ -11518,45 +10742,74 @@ potential in every reachable state.</p>
 </thead>
 <tbody>
 <tr>
-<td>PUSH</td>
+<td><span style="font-variant:small-caps">Push</span></td>
 <td style="text-align:right">1</td>
-<td style="text-align:right">1</td>
+<td style="text-align:right">$+1$</td>
 <td style="text-align:right">2</td>
 </tr>
 <tr>
-<td>POP</td>
+<td><span style="font-variant:small-caps">Pop</span></td>
 <td style="text-align:right">1</td>
-<td style="text-align:right">−1</td>
+<td style="text-align:right">$-1$</td>
 <td style="text-align:right">0</td>
 </tr>
 <tr>
-<td>MULTIPOP</td>
-<td style="text-align:right">k′</td>
-<td style="text-align:right">−k′</td>
+<td><span style="font-variant:small-caps">Multipop</span></td>
+<td style="text-align:right">$k'$</td>
+<td style="text-align:right">$-k'$</td>
 <td style="text-align:right">0</td>
 </tr>
 </tbody>
 </table>
-<p>Here $k'=\min(s,k)$.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-033">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>These are the charges of the accounting method: the potential is the total credit, one unit per object.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=55f0d6da">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Counter-potential">Counter potential<a class="anchor-link" href="#Counter-potential">¶</a></h3><p>Let $b_i$ count the 1-bits after increment $i$.
-Choose $\Phi(D_i)=b_i$.</p>
-<p>If $t_i$ bits reset, at most one is set:
-$$c_i\le t_i+1,\qquad b_i-b_{i-1}\le1-t_i.$$</p>
-<p>Thus $\hat c_i\le(t_i+1)+(1-t_i)=2$.</p>
+<p>For the counter, let $\Phi(D_i)=b_i$, the number of 1-bits after the $i$th call. If that call resets $t_i$ bits, it sets at most one, so
+$$c_i\le t_i+1,\qquad b_i\le b_{i-1}-t_i+1.$$</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=84c4761d">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-035">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Therefore $\hat c_i\le(t_i+1)+(1-t_i)=2$: the potential released by the $t_i$ resets pays for them, just as the credits did. Since $\Phi(D_0)=0\le\Phi(D_i)$, $n$ increments cost at most $2n$.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-036">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The animation tracks $c_i$, $\Phi$ and $\hat c_i$ over the 16 calls of Figure 16.2. The quiz then asks why $\Phi(D_i)\ge\Phi(D_0)$ is required.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=65ea5e1f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11564,15 +10817,7 @@ $$c_i\le t_i+1,\qquad b_i-b_{i-1}\le1-t_i.$$</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">A</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">4</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">" i  c_i  Phi  amortized"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">17</span><span class="p">):</span>
-    <span class="n">before</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
-    <span class="n">cost</span> <span class="o">=</span> <span class="n">increment</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
-    <span class="n">phi</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
-    <span class="n">amortized</span> <span class="o">=</span> <span class="n">cost</span> <span class="o">+</span> <span class="n">phi</span> <span class="o">-</span> <span class="n">before</span>
-    <span class="k">assert</span> <span class="n">amortized</span> <span class="o">&lt;=</span> <span class="mi">2</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">cost</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">phi</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">amortized</span><span class="si">:</span><span class="s2">10</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">load_anim</span><span class="p">(</span><span class="s2">"d09-counter"</span><span class="p">,</span> <span class="mi">505</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -11584,41 +10829,715 @@ $$c_i\le t_i+1,\qquad b_i-b_{i-1}\le1-t_i.$$</p>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre> i  c_i  Phi  amortized
- 1    1    1          2
- 2    2    1          2
- 3    1    2          2
- 4    3    1          2
- 5    1    2          2
- 6    2    2          2
- 7    1    3          2
- 8    4    1          2
- 9    1    2          2
-10    2    2          2
-11    1    3          2
-12    3    2          2
-13    1    3          2
-14    2    3          2
-15    1    4          2
-16    4    0          0
-</pre>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<iframe class="a211-frame" loading="lazy" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset='utf-8'&gt;&lt;style&gt;html,body{margin:0;padding:0;background:transparent;}&lt;/style&gt;&lt;style&gt;/* MATH211 shared animation styles. Every panel root has class .a211-anim.
+   Palette follows the MATH208 (2025) ds08 animations for visual continuity. */
+.a211-anim{
+  --ink:#1a1a2e;--paper:#f7f3eb;--accent:#c0392b;--accent2:#2c3e7a;--accent3:#1a6b4a;
+  --muted:#8a8578;--card:#fffdf7;--card-border:#e8e2d6;--highlight:#fff3cd;
+  --code-bg:#2d2d3f;--code-fg:#e8e6df;--warn:#f39c12;--ok:#16a085;--purple:#8e44ad;
+  font-family:system-ui,-apple-system,&quot;Segoe UI&quot;,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif;
+  color:var(--ink);line-height:1.45;font-size:16px;background:var(--paper);
+  padding:.8rem 1rem;border-radius:10px;margin:.3rem 0;
+}
+.a211-anim *{box-sizing:border-box;}
+.a211-anim h3{font-size:1.05em;margin:0 0 .5rem;color:var(--accent2);}
+.a211-anim .mono,.a211-anim code{font-family:&quot;JetBrains Mono&quot;,ui-monospace,Menlo,Consolas,monospace;}
+.a211-anim .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:.9rem;align-items:start;}
+.a211-anim .layout.single{grid-template-columns:1fr;}
+.a211-anim .layout.wide-code{grid-template-columns:minmax(0,1fr) 450px;}
+.a211-anim .layout&gt;*{min-width:0;}
+.a211-anim .panel{background:linear-gradient(160deg,#fffdf7 0%,#f4efe3 100%);border:1px solid var(--card-border);
+  border-radius:10px;padding:.7rem;box-shadow:0 3px 12px rgba(0,0,0,.06);}
+.a211-anim .side{display:flex;flex-direction:column;gap:.6rem;}
+.a211-anim .card{background:var(--card);border:1px solid var(--card-border);border-radius:8px;padding:.5rem .6rem;font-size:.85em;}
+.a211-anim .card .title{font-weight:700;color:var(--accent2);margin-bottom:.25rem;font-size:.9em;}
+
+/* status + controls */
+.a211-anim .status{margin-top:.55rem;padding:.5rem .8rem;background:var(--code-bg);color:#fff;border-radius:8px;
+  font-family:&quot;JetBrains Mono&quot;,ui-monospace,monospace;font-size:.8em;min-height:2.4em;display:flex;align-items:center;gap:.5rem;}
+.a211-anim .status:before{content:&quot;›&quot;;color:#2ecc71;font-weight:700;}
+.a211-anim .controls{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-top:.55rem;}
+.a211-anim .btn{font-family:&quot;JetBrains Mono&quot;,ui-monospace,monospace;font-size:.78em;font-weight:600;padding:.35rem .75rem;
+  border-radius:6px;border:none;cursor:pointer;color:#fff;background:var(--accent2);}
+.a211-anim .btn.play{background:var(--accent3);} .a211-anim .btn.play.on{background:var(--accent);}
+.a211-anim .btn.reset{background:var(--card-border);color:var(--ink);}
+.a211-anim .btn:disabled{background:#ccc;cursor:not-allowed;}
+.a211-anim .counter{font-family:&quot;JetBrains Mono&quot;,monospace;font-size:.78em;color:var(--muted);margin-left:.2rem;}
+.a211-anim input[type=range]{accent-color:var(--accent3);width:110px;}
+.a211-anim select,.a211-anim input[type=text]{font-family:&quot;JetBrains Mono&quot;,monospace;font-size:.8em;padding:.2rem .4rem;
+  border:1px solid var(--card-border);border-radius:5px;background:#fff;}
+
+/* array view */
+.a211-anim .arr{display:flex;gap:4px;align-items:flex-end;justify-content:center;padding:.4rem 0 .2rem;min-height:150px;}
+.a211-anim .arr .cell{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.a211-anim .arr .bar{width:34px;background:#d6dbdf;border:2px solid #aab2b9;border-radius:4px 4px 0 0;display:flex;
+  align-items:flex-end;justify-content:center;font-family:&quot;JetBrains Mono&quot;,monospace;font-weight:700;font-size:.85em;
+  padding-bottom:2px;transition:height .25s,background .2s;}
+.a211-anim .arr .idx{font-family:&quot;JetBrains Mono&quot;,monospace;font-size:.7em;color:var(--muted);}
+.a211-anim .arr .tag{font-family:&quot;JetBrains Mono&quot;,monospace;font-size:.68em;color:var(--accent);height:1em;font-weight:700;}
+.a211-anim .arr .bar.sorted{background:#a9dfbf;border-color:#1e8449;}
+.a211-anim .arr .bar.key{background:#f9e79f;border-color:#d4ac0d;}
+.a211-anim .arr .bar.cmp{background:#f5b7b1;border-color:var(--accent);}
+.a211-anim .arr .bar.move{background:#aed6f1;border-color:#2874a6;}
+.a211-anim .arr .bar.pivot{background:#d2b4de;border-color:var(--purple);}
+.a211-anim .arr .bar.dim{opacity:.35;}
+.a211-anim .arr .bar.hole{background:transparent;border-style:dashed;}
+
+/* table view (DP tables, distance tables) */
+.a211-anim table.tbl{border-collapse:collapse;margin:.3rem auto;font-family:&quot;JetBrains Mono&quot;,monospace;font-size:.78em;}
+.a211-anim table.tbl th,.a211-anim table.tbl td{border:1px solid #d5cfc2;padding:.18rem .42rem;text-align:center;min-width:1.9em;}
+.a211-anim table.tbl th{background:#efe9dc;color:var(--accent2);}
+.a211-anim table.tbl td.cur{background:#f9e79f;font-weight:700;}
+.a211-anim table.tbl td.dep{background:#d6eaf8;}
+.a211-anim table.tbl td.done{background:#fdfefe;}
+.a211-anim table.tbl td.path{background:#a9dfbf;font-weight:700;}
+.a211-anim table.tbl td.empty{color:#c8c2b5;}
+
+/* pseudocode view */
+.a211-anim .code{background:var(--code-bg);color:var(--code-fg);border-radius:8px;padding:.45rem .2rem;
+  font-family:&quot;JetBrains Mono&quot;,ui-monospace,monospace;font-size:.74em;line-height:1.5;}
+.a211-anim .code .ln{display:block;padding:0 .5rem 0 calc(.5rem + 2.2em);text-indent:-2.2em;white-space:pre-wrap;border-left:3px solid transparent;}
+/* long CLRS comments wrap with a hanging indent instead of being cut off */
+.a211-anim .code .ln .no{color:#7f8c8d;display:inline-block;width:1.6em;text-align:right;margin-right:.6em;}
+.a211-anim .code .ln.on{background:rgba(241,196,15,.22);border-left-color:#f1c40f;}
+
+/* graph view */
+.a211-anim .gcanvas{width:100%;background:#fafafa;border:1px solid #ececec;border-radius:8px;overflow:hidden;}
+.a211-anim .gcanvas svg{width:100%;height:100%;display:block;}
+.a211-anim .g-edge{stroke:#95a5a6;stroke-width:2;fill:none;}
+.a211-anim .g-edge.tree{stroke:#27ae60;stroke-width:3.5;}
+.a211-anim .g-edge.active{stroke:var(--warn);stroke-width:3.5;stroke-dasharray:6 4;}
+.a211-anim .g-edge.chosen{stroke:var(--accent3);stroke-width:4.5;}
+.a211-anim .g-edge.reject{stroke:#e6b0aa;stroke-dasharray:3 4;}
+.a211-anim .g-edge.path{stroke:var(--accent);stroke-width:4.5;}
+.a211-anim .g-edge.back{stroke:var(--purple);stroke-width:2.5;stroke-dasharray:4 3;}
+.a211-anim .g-edge.faint{stroke:#d5d8dc;}
+.a211-anim .g-wlabel{font-family:&quot;JetBrains Mono&quot;,monospace;font-size:12px;font-weight:600;fill:var(--ink);}
+.a211-anim .g-wbg{fill:#fafafa;}
+.a211-anim .g-node circle{fill:#fff;stroke:var(--ink);stroke-width:2;}
+.a211-anim .g-node text{font-family:&quot;JetBrains Mono&quot;,monospace;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central;}
+.a211-anim .g-node text.gname{font-size:13px;font-weight:600;fill:var(--ink);dominant-baseline:central;}
+.a211-anim .g-node .meta{font-size:11px;fill:var(--accent);font-weight:700;}
+.a211-anim .g-node.gray circle{fill:#bdc3c7;}
+.a211-anim .g-node.black circle{fill:#34495e;stroke:#34495e;} .a211-anim .g-node.black text.key{fill:#fff;}
+.a211-anim .g-node.cur circle{fill:var(--warn);stroke:#d68910;stroke-width:3;} .a211-anim .g-node.cur text.key{fill:#fff;}
+.a211-anim .g-node.done circle{fill:#5dade2;stroke:#1f618d;stroke-width:3;} .a211-anim .g-node.done text.key{fill:#fff;}
+.a211-anim .g-node.src circle{fill:#9b59b6;stroke:#7d3c98;stroke-width:3;} .a211-anim .g-node.src text.key{fill:#fff;}
+.a211-anim .g-node.ok circle{fill:#82e0aa;stroke:var(--accent3);stroke-width:3;}
+.a211-anim .g-node.bad circle{fill:#f5b7b1;stroke:var(--accent);stroke-width:3;}
+.a211-anim .legend{display:flex;flex-wrap:wrap;gap:.6rem;font-size:.72em;color:var(--muted);margin-top:.3rem;}
+.a211-anim .legend i{display:inline-block;width:.9em;height:.9em;border-radius:2px;margin-right:.25em;vertical-align:-1px;border:1px solid #aaa;}
+.a211-anim .pill{display:inline-block;font-family:&quot;JetBrains Mono&quot;,monospace;font-size:.78em;padding:.05rem .45rem;margin:.1rem;
+  border-radius:999px;background:#eef2f7;border:1px solid #d5dbe3;}
+.a211-anim .pill.on{background:#f9e79f;border-color:#d4ac0d;}
+.a211-anim .pill.ok{background:#a9dfbf;border-color:#1e8449;}
+.a211-anim .layout.wide-code .code{font-size:.7em;line-height:1.4;}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;a211-anim&quot; id=&quot;d09-counter&quot;&gt;
+&lt;h3&gt;INCREMENT: actual cost c&lt;sub&gt;i&lt;/sub&gt;, potential Φ = number of 1s, ĉ&lt;sub&gt;i&lt;/sub&gt; ≤ 2 (Figure 16.2)&lt;/h3&gt;
+&lt;/div&gt;
+&lt;script&gt;/* MATH211 shared animation core.
+   A panel precomputes a list of frames (plain state snapshots); the Stepper
+   gives play / step back / step forward / reset / speed controls over them,
+   so students can step backwards as well as forwards.
+   Views render one frame into a container: array bars, pseudocode with the
+   active line, tables (DP / distance tables) and small SVG graphs.
+   Each panel file calls A211.mount(rootId, buildFn) after this script. */
+(function () {
+  'use strict';
+  const A211 = (window.A211 = window.A211 || {});
+
+  function el(tag, attrs, html) {
+    const e = document.createElement(tag);
+    if (attrs) for (const k in attrs) {
+      if (k === 'class') e.className = attrs[k];
+      else if (k === 'style') e.style.cssText = attrs[k];
+      else e.setAttribute(k, attrs[k]);
+    }
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+  }
+  A211.el = el;
+  A211.esc = (s) =&gt; String(s).replace(/[&amp;&lt;&gt;&quot;]/g, (c) =&gt; ({ '&amp;': '&amp;amp;', '&lt;': '&amp;lt;', '&gt;': '&amp;gt;', '&quot;': '&amp;quot;' }[c]));
+
+  /* ---------- Stepper ---------- */
+  class Stepper {
+    constructor(root, opts) {
+      this.root = root;
+      this.render = opts.render;
+      this.frames = [];
+      this.i = 0;
+      this.timer = null;
+      this.delay = opts.delay || 900;
+      const bar = el('div', { class: 'controls' });
+      this.bPlay = el('button', { class: 'btn play', type: 'button' }, '▶ Play');
+      this.bBack = el('button', { class: 'btn', type: 'button' }, '◀ Back');
+      this.bNext = el('button', { class: 'btn', type: 'button' }, 'Step ▶');
+      this.bReset = el('button', { class: 'btn reset', type: 'button' }, '↺ Reset');
+      this.speed = el('input', { type: 'range', min: '150', max: '2000', step: '50', value: String(2150 - this.delay), title: 'speed' });
+      this.counter = el('span', { class: 'counter' });
+      bar.append(this.bPlay, this.bBack, this.bNext, this.bReset, el('span', { class: 'counter' }, 'speed'), this.speed, this.counter);
+      (opts.controlsHost || root).appendChild(bar);
+      this.status = el('div', { class: 'status' });
+      (opts.statusHost || root).appendChild(this.status);
+      this.bPlay.onclick = () =&gt; (this.timer ? this.pause() : this.play());
+      this.bNext.onclick = () =&gt; { this.pause(); this.go(this.i + 1); };
+      this.bBack.onclick = () =&gt; { this.pause(); this.go(this.i - 1); };
+      this.bReset.onclick = () =&gt; { this.pause(); this.go(0); };
+      this.speed.oninput = () =&gt; { this.delay = 2150 - Number(this.speed.value); if (this.timer) { this.pause(); this.play(); } };
+    }
+    load(frames) { this.pause(); this.frames = frames; this.go(0); }
+    go(k) {
+      if (!this.frames.length) return;
+      this.i = Math.max(0, Math.min(this.frames.length - 1, k));
+      const f = this.frames[this.i];
+      this.render(f, this.i);
+      this.status.innerHTML = f.msg || '';
+      this.counter.textContent = `${this.i + 1} / ${this.frames.length}`;
+      this.bBack.disabled = this.i === 0;
+      this.bNext.disabled = this.i === this.frames.length - 1;
+      if (this.i === this.frames.length - 1) this.pause();
+    }
+    play() {
+      if (this.i &gt;= this.frames.length - 1) this.go(0);
+      this.bPlay.textContent = '❚❚ Pause';
+      this.bPlay.classList.add('on');
+      this.timer = setInterval(() =&gt; this.go(this.i + 1), this.delay);
+    }
+    pause() {
+      if (this.timer) clearInterval(this.timer);
+      this.timer = null;
+      this.bPlay.textContent = '▶ Play';
+      this.bPlay.classList.remove('on');
+    }
+  }
+  A211.Stepper = Stepper;
+
+  /* ---------- Array view ----------
+     frame: {a:[...], cls:{i:'key'|'cmp'|...}, tags:{i:'j'}, dim:[i...], base:0|1} */
+  A211.arrayView = function (host, f, opt) {
+    opt = opt || {};
+    const a = f.a, max = Math.max(1, ...a.filter((x) =&gt; typeof x === 'number').map(Math.abs));
+    const H = opt.height || 120, base = f.base === undefined ? (opt.base || 0) : f.base;
+    const wrap = el('div', { class: 'arr' });
+    a.forEach((v, i) =&gt; {
+      const c = el('div', { class: 'cell' });
+      c.appendChild(el('div', { class: 'tag' }, (f.tags &amp;&amp; f.tags[i]) || ''));
+      const cls = ['bar'];
+      if (f.cls &amp;&amp; f.cls[i]) cls.push(...String(f.cls[i]).split(' '));
+      if (f.dim &amp;&amp; f.dim.includes(i)) cls.push('dim');
+      const h = v === null || v === undefined ? 28 : 22 + Math.round((H - 22) * Math.abs(v) / max);
+      c.appendChild(el('div', { class: cls.join(' '), style: `height:${h}px` }, v === null || v === undefined ? '' : A211.esc(v)));
+      c.appendChild(el('div', { class: 'idx' }, String(i + base)));
+      wrap.appendChild(c);
+    });
+    host.replaceChildren(wrap);
+  };
+
+  /* ---------- Pseudocode view ----------
+     lines: array of strings (leading spaces kept); active: 1-based line number(s) */
+  A211.codeView = function (host, lines, active) {
+    // lines[0] is the procedure header (unnumbered, as in CLRS); body lines are
+    // numbered 1..n. active: body line number(s); 0 highlights the header.
+    const on = new Set([].concat(active === undefined ? [] : active));
+    const box = el('div', { class: 'code' });
+    lines.forEach((t, k) =&gt; {
+      // a wrapped line continues under its own indentation, 2 columns further in
+      const ind = (t.match(/^ */)[0].length + 2) + 'ch';
+      const ln = el('span', { class: 'ln' + (on.has(k) ? ' on' : ''),
+        style: `padding-left:calc(.5rem + 2.2em + ${ind});text-indent:calc(-2.2em - ${ind})` });
+      ln.innerHTML = `&lt;span class=&quot;no&quot;&gt;${k === 0 ? '' : k}&lt;/span&gt;${A211.esc(t)}`;
+      box.appendChild(ln);
+    });
+    host.replaceChildren(box);
+  };
+
+  /* ---------- Table view ----------
+     t: {cols:[...], rows:[{head, cells:[...]}], cls:{'r,c':'cur'|'dep'|'path'}} */
+  A211.tableView = function (host, t) {
+    const tb = el('table', { class: 'tbl' });
+    if (t.cols) {
+      const tr = el('tr');
+      tr.appendChild(el('th', null, A211.esc(t.corner || '')));
+      t.cols.forEach((c) =&gt; tr.appendChild(el('th', null, A211.esc(c))));
+      tb.appendChild(tr);
+    }
+    t.rows.forEach((r, i) =&gt; {
+      const tr = el('tr');
+      if (r.head !== undefined) tr.appendChild(el('th', null, A211.esc(r.head)));
+      r.cells.forEach((v, j) =&gt; {
+        let c = (t.cls &amp;&amp; t.cls[i + ',' + j]) || '';
+        if (v === null || v === undefined || v === '') c += ' empty';
+        tr.appendChild(el('td', { class: c.trim() }, v === null || v === undefined ? '·' : A211.esc(v)));
+      });
+      tb.appendChild(tr);
+    });
+    host.replaceChildren(tb);
+  };
+
+  /* ---------- Graph view ----------
+     g: {nodes:{id:{x,y,label?}}, edges:[{u,v,w?,dir?}], w:600, h:300}
+     f: {node:{id:'gray'|'black'|'cur'|...}, meta:{id:'text'}, edge:{'u-v':'tree'|...}} */
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  function sv(tag, attrs, text) {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  A211.graphView = function (host, g, f) {
+    f = f || {};
+    const W = g.w || 600, H = g.h || 300, R = g.r || 17;
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'xMidYMid meet' });
+    const defs = sv('defs', {});
+    ['default', 'hot'].forEach((n) =&gt; {
+      const m = sv('marker', { id: 'a211arr-' + n, viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' });
+      m.appendChild(sv('path', { d: 'M0,0 L10,5 L0,10 z', fill: n === 'hot' ? '#c0392b' : '#7f8c8d' }));
+      defs.appendChild(m);
+    });
+    svg.appendChild(defs);
+    const key = (e) =&gt; e.u + '-' + e.v;
+    g.edges.forEach((e) =&gt; {
+      const a = g.nodes[e.u], b = g.nodes[e.v];
+      const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
+      const off = e.bend || 0, nx = -dy / L, ny = dx / L;
+      const x1 = a.x + dx / L * R, y1 = a.y + dy / L * R, x2 = b.x - dx / L * (R + (e.dir || g.directed ? 3 : 0)), y2 = b.y - dy / L * (R + (e.dir || g.directed ? 3 : 0));
+      const mx = (a.x + b.x) / 2 + nx * off, my = (a.y + b.y) / 2 + ny * off;
+      const cls = 'g-edge ' + ((f.edge &amp;&amp; (f.edge[key(e)] || (!(e.dir || g.directed) &amp;&amp; f.edge[e.v + '-' + e.u]))) || '');
+      const p = sv('path', { d: off ? `M${x1},${y1} Q${mx},${my} ${x2},${y2}` : `M${x1},${y1} L${x2},${y2}`, class: cls.trim() });
+      if (e.dir || g.directed) p.setAttribute('marker-end', 'url(#a211arr-' + (/path|active/.test(cls) ? 'hot' : 'default') + ')');
+      svg.appendChild(p);
+      const lab = f.elabel &amp;&amp; f.elabel[key(e)] !== undefined ? f.elabel[key(e)] : e.w;
+      if (lab !== undefined &amp;&amp; lab !== null) {
+        const lx = off ? mx : (a.x + b.x) / 2 + nx * 11, ly = off ? my : (a.y + b.y) / 2 + ny * 11;
+        const t = String(lab), wbg = 7 * t.length + 6;
+        svg.appendChild(sv('rect', { x: lx - wbg / 2, y: ly - 9, width: wbg, height: 17, rx: 3, class: 'g-wbg' }));
+        svg.appendChild(sv('text', { x: lx, y: ly + 4, 'text-anchor': 'middle', class: 'g-wlabel' }, t));
+      }
+    });
+    Object.entries(g.nodes).forEach(([id, n]) =&gt; {
+      const gr = sv('g', { class: 'g-node ' + ((f.node &amp;&amp; f.node[id]) || ''), transform: `translate(${n.x},${n.y})` });
+      gr.appendChild(sv('circle', { r: R }));
+      gr.appendChild(sv('text', { class: 'key' }, n.label || id));
+      if (n.name) {   // full name beside the node: anchor 'end' = left side
+        const left = n.anchor === 'end';
+        gr.appendChild(sv('text', { class: 'gname', x: left ? -(R + 7) : R + 7, y: 1, style: 'text-anchor:' + (left ? 'end' : 'start') }, n.name));
+      }
+      const meta = f.meta &amp;&amp; f.meta[id];
+      if (meta !== undefined &amp;&amp; meta !== null &amp;&amp; meta !== '') gr.appendChild(sv('text', { class: 'meta', y: -(R + 7) }, String(meta)));
+      svg.appendChild(gr);
+    });
+    host.replaceChildren(svg);
+  };
+
+  /* ---------- panel registry ----------
+     dNN.js files register builders: A211.panels['d01-insertion'] = (root) =&gt; {...}
+     The notebook loader appends &lt;script&gt;A211.start('d01-insertion')&lt;\/script&gt;. */
+  A211.panels = A211.panels || {};
+  A211.start = function (name) {
+    const build = A211.panels[name];
+    const root = document.getElementById(name);
+    if (!root) return;
+    if (!build) { root.insertAdjacentHTML('beforeend', '&lt;div class=&quot;status&quot;&gt;panel not found: ' + A211.esc(name) + '&lt;/div&gt;'); return; }
+    A211.mount(name, build);
+    A211.fitFrame();
+  };
+
+  /* Resize the hosting iframe (srcdoc frames share the notebook's origin). */
+  A211.fitFrame = function () {
+    let fe = null;
+    try { fe = window.frameElement; } catch (e) { return; }
+    if (!fe) return;
+    // measure the body itself: documentElement.scrollHeight is never smaller than the
+    // iframe, so using it made the frame grow by 4px on every resize
+    const fit = () =&gt; {
+      const b = document.body, cs = getComputedStyle(b);
+      const h = b.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+      fe.style.height = Math.ceil(h + 4) + 'px';
+    };
+    fit();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
+  };
+
+  /* ---------- mount ---------- */
+  A211.mount = function (rootId, build) {
+    const root = document.getElementById(rootId);
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    build(root);
+  };
+})();
+
+/* D09 Amortized analysis (CLRS 4e Chapter 16):
+   d09-counter: INCREMENT(A, k) on an 8-bit counter (16.1, Figure 16.2), with the
+   potential Φ(D_i) = b_i = number of 1-bits (16.3): c_i = t_i + 1 (t_i bits reset),
+   ΔΦ ≤ 1 − t_i, ĉ_i = c_i + ΔΦ ≤ 2, and Σ c_i = Σ ĉ_i − Φ(D_n) + Φ(D_0) ≤ 2n − b_n + b_0.
+   Presets: 0 → 16 (Figure 16.2), start 10110111 (b_0 = 6, Φ(D_0) ≠ 0), and
+   start 11111010, which wraps around 11111111 → 00000000 (loop ends with i = k).
+   d09-table: TABLE-INSERT with doubling (16.4.1, Figures 16.3 and 16.4) for 17
+   insertions (sizes 1, 2, 4, 8, 16, 32), Φ(T) = 2(T.num − T.size/2) (16.4),
+   c_i = i when i − 1 is a power of 2, else 1; ĉ_1 = 2 and ĉ_i = 3 for i ≥ 2;
+   and a variant that is NOT in CLRS: the table starts with 4 slots and grows by 4
+   slots (32 insertions), whose total cost is Θ(n²). */
+(function () {
+  'use strict';
+  const A = window.A211;
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  function sv(tag, attrs, text) {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  const MONO = &quot;font-family:'JetBrains Mono',ui-monospace,monospace&quot;;
+  const SERIF = &quot;font-family:Georgia,'Times New Roman',serif;font-style:italic&quot;;
+  const wrapMsgs = (F) =&gt; { F.forEach((f) =&gt; (f.msg = `&lt;span&gt;${f.msg}&lt;/span&gt;`)); return F; };
+  const legendHtml = (items) =&gt; items.map(([sw, t]) =&gt; `&lt;span&gt;${sw}${t}&lt;/span&gt;`).join('');
+  const box = (fill, stroke) =&gt; `&lt;i style=&quot;background:${fill};border-color:${stroke || '#888'}&quot;&gt;&lt;/i&gt;`;
+  const bar = (col, dash) =&gt; `&lt;i style=&quot;background:transparent;border:0;border-top:3px ${dash ? 'dashed' : 'solid'} ${col};height:0;width:1em;vertical-align:3px&quot;&gt;&lt;/i&gt;`;
+  const sub = (t) =&gt; `&lt;sub style=&quot;font-size:.75em;line-height:0&quot;&gt;${t}&lt;/sub&gt;`;
+  const sgn = (x) =&gt; (x &lt; 0 ? '−' + (-x) : x &gt; 0 ? '+' + x : '0');
+  const neg = (x) =&gt; (x &lt; 0 ? '−' + (-x) : String(x));
+  const BLUE = '#aed6f1', TAN = '#fdebd0', YEL = '#f9e79f';
+
+  /* ======================= INCREMENT (CLRS 16.1 / 16.3) ======================= */
+  // verbatim CLRS 4e p. 451
+  const INC_CODE = [
+    'INCREMENT(A, k)',
+    '  i = 0',
+    '  while i &lt; k and A[i] == 1',
+    '      A[i] = 0',
+    '      i = i + 1',
+    '  if i &lt; k',
+    '      A[i] = 1',
+  ];
+  const K = 8;
+  const CNT = {
+    zero: { key: 'zero', start: 0, n: 16 },
+    nz: { key: 'nz', start: 0b10110111, n: 16 },
+    wrap: { key: 'wrap', start: 0b11111010, n: 16 },
+  };
+  const bitsOf = (x) =&gt; Array.from({ length: K }, (_, i) =&gt; (x &gt;&gt; i) &amp; 1);   // A[0..k-1]
+  const ones = (a) =&gt; a.reduce((s, b) =&gt; s + b, 0);
+  const valOf = (a) =&gt; a.reduce((s, b, i) =&gt; s + (b &lt;&lt; i), 0);
+  const bstr = (a) =&gt; a.slice().reverse().join('');
+
+  function counterFrames(P) {
+    const F = [], n = P.n;
+    let bits = bitsOf(P.start);
+    const b0 = ones(bits);
+    const rows = [{ v: P.start, A: bits.slice(), c: null, tot: 0, phi: b0, ch: null, flip: [] }];
+    let tot = 0, am = 0;
+    const snap = (o) =&gt; F.push(Object.assign({ P, n, b0, rows: rows.map((r) =&gt; Object.assign({}, r, { flip: r.flip.slice() })), j: rows.length - 1,
+      bits: bits.slice(), ptr: null, reset: [], set: null, line: [], tot, am, cur: null }, o));
+    snap({ line: 0, msg: P.key === 'zero' ? 'An 8-bit counter A[0 : 7] starting at 0 (Figure 16.2). Potential Φ(D) = number of 1-bits, so Φ(D_0) = 0. Each INCREMENT costs 1 per bit flipped.'.replace('D_0', 'D' + sub(0))
+      : `The counter starts at ${bstr(bits)} = ${P.start}, so Φ(D${sub(0)}) = b${sub(0)} = ${b0} ≠ 0. CLRS 16.3: Σ c${sub('i')} ≤ 2n − b${sub('n')} + b${sub(0)} for any start value.` });
+    for (let j = 1; j &lt;= n; j++) {
+      const old = bits.slice(), phiOld = ones(old);
+      let i = 0;
+      const reset = [];
+      while (i &lt; K &amp;&amp; bits[i] === 1) { bits[i] = 0; reset.push(i); i++; }
+      const t = reset.length;
+      const flip = reset.concat(i &lt; K ? [i] : []);
+      rows[j - 1].flip = flip;   // Figure 16.2 shades the bits that flip to reach the next value
+      snap({ j: j - 1, ptr: i, reset, line: t ? [1, 2, 3, 4] : [1, 2], phase: 'loop',
+        msg: `INCREMENT #${j} on ${bstr(old)}: ` + (t ? `lines 2–4 reset the ${t} low-order 1-bit${t &gt; 1 ? 's' : ''} A[0${t &gt; 1 ? ' : ' + (t - 1) : ''}] to 0 (t${sub(j)} = ${t}) and stop at i = ${i}${i &lt; K ? `, where A[${i}] = 0` : ' = k'}.`
+          : `A[0] = 0, so the while test fails at once: no bit is reset (t${sub(j)} = 0), i = 0.`) });
+      let set = null;
+      if (i &lt; K) { bits[i] = 1; set = i; }
+      const c = t + (set === null ? 0 : 1), phi = ones(bits), dphi = phi - phiOld, ch = c + dphi;
+      tot += c; am += ch;
+      rows.push({ v: valOf(bits), A: bits.slice(), c, tot, phi, ch, flip: [] });
+      const bound = 2 * j - phi + b0;
+      snap({ ptr: i, reset, set, line: set === null ? [5] : [5, 6], phase: 'set', cur: { t, c, phiOld, phi, dphi, ch },
+        msg: (set === null ? `i = k: the counter overflowed, line 6 is skipped and all ${K} bits are 0. c${sub(j)} = t${sub(j)} = ${c}, ΔΦ = ${neg(dphi)}, ĉ${sub(j)} = ${ch}.`
+          : `Line 6 sets A[${i}] = 1: value ${valOf(bits)}. c${sub(j)} = ${t} + 1 = ${c}, ΔΦ = 1 − ${t} = ${neg(dphi)}, ĉ${sub(j)} = ${c} ${dphi &lt; 0 ? '−' : '+'} ${Math.abs(dphi)} = ${ch} ≤ 2.`) +
+          ` Total ${tot} ${tot &lt;= 2 * j ? '≤' : '&gt;'} 2n = ${2 * j}; bound 2n − b${sub('n')} + b${sub(0)} = ${bound}.` });
+    }
+    const phin = ones(bits);
+    snap({ line: [], phase: 'done', done: true,
+      msg: `${n} INCREMENTs: Σ c${sub('i')} = ${tot} = Σ ĉ${sub('i')} − Φ(D${sub('n')}) + Φ(D${sub(0)}) = ${am} − ${phin} + ${b0}` +
+        (P.key === 'zero' ? `, less than 2n = ${2 * n} (Figure 16.2).` : ` ≤ 2n − b${sub('n')} + b${sub(0)} = ${2 * n - phin + b0}${tot &gt; 2 * n ? `: more than 2n = ${2 * n}, because Φ(D${sub(0)}) = ${b0} &gt; 0` : ''}.`) });
+    return wrapMsgs(F);
+  }
+
+  A.panels['d09-counter'] = function (root) {
+    root.style.minHeight = '441px';
+    const lay = A.el('div', { class: 'layout', style: 'grid-template-columns:minmax(0,1fr) 300px;gap:.75rem' });
+    const left = A.el('div', { class: 'panel', style: 'padding:.4rem .55rem' });
+    const inp = A.el('div', { class: 'controls', style: 'margin-top:0' });
+    const pick = A.el('select', { 'aria-label': 'preset', title: 'Figure 16.2 (0 to 16), a nonzero start value, or a start value that wraps around' });
+    pick.append(A.el('option', { value: 'zero' }, 'Fig. 16.2: 0 → 16'), A.el('option', { value: 'nz' }, 'start 10110111'), A.el('option', { value: 'wrap' }, 'wrap-around'));
+    const tBox = A.el('span', { class: 'counter', style: `margin-left:auto;${MONO};font-size:.78em;color:var(--ink);white-space:nowrap` });
+    inp.append(pick, tBox);
+    const tbox = A.el('div', { style: 'margin-top:.2rem' });
+    const keyBox = A.el('div', { class: 'legend', style: 'margin-top:.15rem;gap:.5rem' });
+    keyBox.innerHTML = legendHtml([[box(BLUE, '#2874a6'), 'bits that flip to reach the next value'], [box(YEL, '#d4ac0d'), 'current'],
+      ['', 'Φ = number of 1s']]);
+    left.append(inp, tbox, keyBox);
+    const side = A.el('div', { class: 'side', style: 'gap:.45rem' });
+    const codeBox = A.el('div');
+    const bitCard = A.el('div', { class: 'card', style: 'padding:.3rem .45rem' });
+    const potCard = A.el('div', { class: 'card', style: `padding:.3rem .5rem;${MONO};font-size:.76em;line-height:1.4` });
+    side.append(codeBox, bitCard, potCard);
+    lay.append(left, side);
+    root.appendChild(lay);
+    const st = new A.Stepper(root, {
+      delay: 1000,
+      render: (f) =&gt; {
+        A.codeView(codeBox, INC_CODE, f.line);
+        // Figure 16.2-style table: all rows, future rows blank
+        const tb = A.el('table', { class: 'tbl', style: 'font-size:.67em;margin:.1rem auto' });
+        const cell = (tag, txt, st2, attrs) =&gt; { const c = A.el(tag, attrs, txt); c.style.cssText = 'padding:0 .3rem;line-height:1.17;min-width:1.5em;' + (st2 || ''); return c; };
+        const h = A.el('tr');
+        [['i', ''], ['value', ''], ...Array.from({ length: K }, (_, q) =&gt; [`A[${K - 1 - q}]`, 'font-size:.82em;padding:0 .12rem']), ['c' + sub('i'), ''], ['Σc', ''], ['Φ', ''], ['ĉ' + sub('i'), '']].forEach(([t, s]) =&gt; h.appendChild(cell('th', t, s)));
+        tb.appendChild(h);
+        for (let r = 0; r &lt;= f.n; r++) {
+          const row = f.rows[r], tr = A.el('tr', { 'data-row': r });
+          const isCur = r === f.j &amp;&amp; !f.done;
+          tr.appendChild(cell('th', String(r)));
+          if (!row) {
+            for (let q = 0; q &lt; K + 6 - 1; q++) tr.appendChild(cell('td', '', '', { class: 'empty' }));
+          } else {
+            tr.appendChild(cell('td', String(row.v), isCur ? 'font-weight:700' : '', { class: isCur ? 'cur' : '' }));
+            for (let q = K - 1; q &gt;= 0; q--) {
+              const fl = row.flip.includes(q);
+              tr.appendChild(cell('td', String(row.A[q]), fl ? 'font-weight:700' : row.A[q] ? '' : 'color:#9a9488', { class: fl ? 'dep' : '' }));
+            }
+            const curC = isCur &amp;&amp; r &gt; 0 &amp;&amp; f.phase === 'set';
+            [[row.c, ''], [row.tot, ''], [row.phi, ''], [row.ch, '']].forEach(([v]) =&gt; tr.appendChild(cell('td', v === null ? '' : String(v), '', { class: curC ? 'cur' : '' })));
+          }
+          tb.appendChild(tr);
+        }
+        tbox.replaceChildren(tb);
+        tBox.innerHTML = `n = &lt;b&gt;${f.j}&lt;/b&gt; &amp;nbsp;Σc = &lt;b&gt;${f.tot}&lt;/b&gt; ${f.tot &lt;= 2 * f.j ? '≤' : '&gt;'} 2n = ${2 * f.j}`;
+        // the counter itself, with the loop index i
+        let hb = `&lt;div class=&quot;title&quot; style=&quot;margin-bottom:.15rem&quot;&gt;counter A, k = ${K}${f.ptr !== null ? ` &lt;span style=&quot;color:var(--accent);margin-left:.4rem&quot;&gt;i = ${f.ptr}&lt;/span&gt;` : ''}&lt;/div&gt;`;
+        hb += `&lt;div style=&quot;display:flex;justify-content:center;gap:3px;${MONO}&quot;&gt;`;
+        for (let q = K - 1; q &gt;= 0; q--) {
+          const rs = f.reset.includes(q), se = f.set === q;
+          const bg = se ? BLUE : rs ? BLUE : '#fff', bd = se || rs ? '#2874a6' : '#c9c2b3';
+          hb += `&lt;div style=&quot;display:flex;flex-direction:column;align-items:center;width:30px&quot; data-bit=&quot;${q}&quot; data-v=&quot;${f.bits[q]}&quot;&gt;` +
+            `&lt;div style=&quot;width:28px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1em;background:${bg};border:2px solid ${bd};border-radius:4px&quot;&gt;${f.bits[q]}&lt;/div&gt;` +
+            `&lt;div style=&quot;font-size:.62em;height:1.3em;${f.ptr === q ? 'color:var(--accent);font-weight:700' : 'color:var(--muted)'}&quot;&gt;${f.ptr === q ? '▲ i' : `A[${q}]`}&lt;/div&gt;&lt;/div&gt;`;
+        }
+        hb += '&lt;/div&gt;';
+        bitCard.innerHTML = hb;
+        // potential bookkeeping
+        const c = f.cur;
+        const j = f.j, b0 = f.b0;
+        let pc = '';
+        if (c) {
+          pc += `&lt;div&gt;c${sub(j)} = t${sub(j)}${f.set === null ? '' : ' + 1'} = &lt;b&gt;${c.c}&lt;/b&gt;&lt;/div&gt;` +
+            `&lt;div&gt;Φ: ${c.phiOld} → ${c.phi}, ΔΦ = &lt;b&gt;${neg(c.dphi)}&lt;/b&gt;&lt;/div&gt;` +
+            `&lt;div&gt;ĉ${sub(j)} = c${sub(j)} + ΔΦ = &lt;b style=&quot;color:var(--accent3)&quot;&gt;${c.ch}&lt;/b&gt; ≤ 2&lt;/div&gt;`;
+        } else if (f.phase === 'loop') {
+          pc += `&lt;div&gt;t${sub(j + 1)} = ${f.reset.length} bit${f.reset.length === 1 ? '' : 's'} reset so far&lt;/div&gt;&lt;div&gt;Φ = ${ones(f.bits)} (was ${f.rows[j].phi})&lt;/div&gt;&lt;div style=&quot;color:var(--muted)&quot;&gt;${f.ptr &lt; K ? 'line 6 still to come' : 'i = k: line 6 will be skipped'}&lt;/div&gt;`;
+        } else {
+          pc += `&lt;div&gt;Φ(D${sub(0)}) = b${sub(0)} = ${b0}&lt;/div&gt;&lt;div&gt;ĉ${sub('i')} = c${sub('i')} + Φ(D${sub('i')}) − Φ(D${sub('i−1')})&lt;/div&gt;&lt;div style=&quot;color:var(--muted)&quot;&gt;Σc${sub('i')} = Σĉ${sub('i')} − Φ(D${sub('n')}) + Φ(D${sub(0)})&lt;/div&gt;`;
+        }
+        const bn = f.rows[j].phi;
+        pc += `&lt;div style=&quot;border-top:1px solid var(--card-border);margin-top:.15rem;padding-top:.1rem&quot;&gt;Σc = ${f.tot} ≤ 2n − b${sub('n')} + b${sub(0)} = ${2 * j - bn + b0}&lt;/div&gt;`;
+        potCard.innerHTML = pc;
+      },
+    });
+    const run = (k) =&gt; st.load(counterFrames(CNT[k]));
+    pick.onchange = () =&gt; run(pick.value);
+    st.status.style.minHeight = '4.2em';
+    root._st = st;
+    run('zero');
+  };
+
+  /* ======================= TABLE-INSERT (CLRS 16.4.1) ======================= */
+  // verbatim CLRS 4e p. 462
+  const TI_CODE = [
+    'TABLE-INSERT(T, x)',
+    '  if T.size == 0',
+    '      allocate T.table with 1 slot',
+    '      T.size = 1',
+    '  if T.num == T.size',
+    '      allocate new-table with 2 · T.size slots',
+    '      insert all items in T.table into new-table',
+    '      free T.table',
+    '      T.table = new-table',
+    '      T.size = 2 · T.size',
+    '  insert x into T.table',
+    '  T.num = T.num + 1',
+  ];
+  // the variant (not in CLRS): lines 2, 3, 5 and 9 changed, marked with *
+  const TI4_CODE = TI_CODE.map((l, k) =&gt; (k === 2 ? '      allocate T.table with 4 slots  *' : k === 3 ? '      T.size = 4  *'
+    : k === 5 ? '      allocate new-table with T.size + 4 slots  *' : k === 9 ? '      T.size = T.size + 4  *' : l));
+  const TBL = {
+    dbl: { key: 'dbl', n: 17, first: 1, grow: (s) =&gt; 2 * s },
+    add4: { key: 'add4', n: 32, first: 4, grow: (s) =&gt; s + 4 },
+  };
+  function tableFrames(P) {
+    const F = [], n = P.n, dbl = P.key === 'dbl';
+    let size = 0, num = 0, items = [], nt = null, tot = 0, phiPrev = 0;
+    const c = [], phi = [], ch = [], tots = [];
+    const snap = (o) =&gt; F.push(Object.assign({ P, n, dbl, size, num, items: items.slice(), nt: nt &amp;&amp; { size: nt.size, items: nt.items.slice() },
+      c: c.slice(), phi: phi.slice(), ch: ch.slice(), tots: tots.slice(), tot, i: c.length, line: [], copy: false, fresh: null, freed: false, cur: null }, o));
+    snap({ line: 0, msg: dbl ? `${n} TABLE-INSERTs into an empty table (T.num = T.size = 0). Cost 1 per elementary insertion (lines 6 and 10). Φ(T) = 2·T.num − T.size (16.4) starts at 0.`
+      : `Not CLRS: a table that starts with 4 slots and grows by only 4 slots when full (lines 2, 3, 5, 9 changed, marked *). ${n} insertions.` });
+    for (let i = 1; i &lt;= n; i++) {
+      const x = 'x' + i;
+      let ci = 1, first = false, exp = false;
+      if (size === 0) {
+        size = P.first; first = true;
+        snap({ i: i - 1, line: [1, 2, 3], msg: `TABLE-INSERT(T, ${x}): T.size = 0, so lines 2–3 allocate a table with ${size} slot${size &gt; 1 ? 's' : ''}.` });
+      }
+      if (num === size) {
+        exp = true;
+        const ns = P.grow(size);
+        nt = { size: ns, items: [] };
+        snap({ i: i - 1, line: [1, 4, 5], msg: `TABLE-INSERT(T, ${x}): the table is full (T.num = T.size = ${size}), so line 5 allocates new-table with ${dbl ? `2 · ${size}` : `${size} + 4`} = ${ns} slots.` });
+        nt.items = items.slice();
+        snap({ i: i - 1, line: [6], copy: true, msg: `Line 6 inserts all ${num} items into new-table: ${num} elementary insertions.${dbl ? ` Φ had built up to T.size = ${phiPrev}, enough to pay for them.` : ''}` });
+        ci += num;
+        items = nt.items; size = ns; nt = null;
+        snap({ i: i - 1, line: [7, 8, 9], freed: true, msg: `Lines 7–9: free the old table, T.table = new-table, T.size = ${size}. The load factor is now ${num}/${size}${dbl ? ' = 1/2, so Φ = 0' : ''}.` });
+      }
+      items.push(x); num++;
+      const ph = 2 * num - size, d = ph - phiPrev;
+      c.push(ci); phi.push(ph); ch.push(ci + d); tot += ci; tots.push(tot);
+      const lines = first ? [4, 10, 11] : exp ? [10, 11] : [1, 4, 10, 11];
+      let msg = `${first || exp ? '' : `TABLE-INSERT(T, ${x}): room left (T.num = ${num - 1} &lt; T.size = ${size}), so `}lines 10–11 insert ${x}: c${sub(i)} = ${ci}${exp ? ` = 1 + ${ci - 1} copies` : ''}.`;
+      if (dbl) msg += ` Φ${sub(i)} = 2·${num} − ${size} = ${ph}, ĉ${sub(i)} = ${ci} ${d &lt; 0 ? '−' : '+'} ${Math.abs(d)} = ${ci + d}${i === 1 ? ' (only 2 here: Φ goes 0 → 1)' : ''}.`;
+      msg += ` Σc = ${tot} ${tot &lt;= 3 * i ? '≤' : '&gt;'} 3i = ${3 * i}.`;
+      snap({ line: lines, fresh: x, cur: { ci, ph, d }, msg });
+      phiPrev = ph;
+    }
+    snap({ line: [], done: true, msg: dbl ? `${n} insertions: Σc${sub('i')} = ${tot} ≤ n + Σ 2${'&lt;sup style=&quot;font-size:.75em;line-height:0&quot;&gt;j&lt;/sup&gt;'} &lt; 3n = ${3 * n}. Every ĉ${sub('i')} ≤ 3 and Φ ≥ 0, so the amortized cost per TABLE-INSERT is O(1).`
+      : `${n} insertions: Σc${sub('i')} = ${tot} &gt; 3n = ${3 * n}; copies 4 + 8 + … + ${n - 4} = ${tot - n}. Growing by a constant makes the total Θ(n²), so the average cost grows like n/8.` });
+    return wrapMsgs(F);
+  }
+
+  function drawSlots(svg, f, W) {
+    const PER = 16, CW = 18, CH = 18, GAP = 2, X0 = (W - (PER * (CW + GAP) - GAP)) / 2;
+    const table = (y0, size, items, label, mode) =&gt; {
+      svg.appendChild(sv('text', { x: X0, y: y0 - 4, style: `${MONO};font-size:10px;font-weight:700;fill:${mode === 'freed' ? '#b3b6b7' : 'var(--accent2)'}` }, label));
+      for (let k = 0; k &lt; size; k++) {
+        const x = X0 + (k % PER) * (CW + GAP), y = y0 + Math.floor(k / PER) * (CH + GAP);
+        const it = items[k];
+        let fill = '#fff', stroke = '#c9c2b3';
+        if (it) { fill = TAN; stroke = '#c39b77'; }
+        if (it &amp;&amp; mode === 'copy') { fill = YEL; stroke = '#d4ac0d'; }
+        if (it &amp;&amp; mode === 'src') { fill = YEL; stroke = '#d4ac0d'; }
+        if (it &amp;&amp; it === f.fresh) { fill = BLUE; stroke = '#2874a6'; }
+        const g = sv('g', { class: 'slot', 'data-t': label, 'data-k': k, 'data-item': it || '' });
+        g.appendChild(sv('rect', { x, y, width: CW, height: CH, rx: 3, style: `fill:${fill};stroke:${stroke};stroke-width:1.4;${mode === 'freed' ? 'opacity:.35' : ''}` }));
+        if (it) g.appendChild(sv('text', { x: x + CW / 2, y: y + CH / 2 + 3.5, style: `${MONO};font-size:9px;font-weight:700;text-anchor:middle;fill:var(--ink)` }, it.slice(1)));
+        svg.appendChild(g);
+      }
+    };
+    if (!f.size) {
+      svg.appendChild(sv('text', { x: W / 2, y: 40, style: `${MONO};font-size:11px;text-anchor:middle;fill:var(--muted)` }, 'T.size = 0: no table allocated yet'));
+      return;
+    }
+    const rowsOld = Math.ceil(f.size / PER);
+    table(14, f.size, f.items, `T.table  (size ${f.size}, num ${f.num})`, f.copy ? 'src' : f.nt ? 'old' : '');
+    if (f.nt) {
+      const y1 = 14 + rowsOld * (CH + GAP) + 16;
+      table(y1, f.nt.size, f.nt.items, `new-table  (size ${f.nt.size})${f.copy ? '  ← copies' : ''}`, f.copy ? 'copy' : '');
+    }
+  }
+
+  function drawCharts(svg, f, W, H) {
+    const n = f.n, dbl = f.dbl;
+    const pad = { l: 24, r: 6, t: 21, b: 16 }, gap = 26, cw = (W - gap) / 2;
+    const ymaxL = dbl ? Math.max(...[17, 16]) : n - 3;
+    const totN = dbl ? 48 : n + (n / 4 - 1) * (n / 4) / 2 * 4;   // final totals (17 doubling: 48; 32 add-4: 144)
+    const ymaxR = Math.max(totN, 3 * n);
+    const axes = (x0, title, ymax) =&gt; {
+      const x1 = x0 + cw, y0 = H - pad.b, yt = pad.t;
+      svg.appendChild(sv('path', { d: `M${x0 + pad.l},${yt} L${x0 + pad.l},${y0} L${x1 - pad.r},${y0}`, style: 'stroke:#9a9488;stroke-width:1;fill:none' }));
+      const tt = sv('text', { x: x0 + 2, y: yt - 10, class: 'ctitle', style: `${MONO};font-size:9.5px;font-weight:700;fill:var(--accent2)` });
+      title.split(/(_i)/).forEach((part) =&gt; tt.appendChild(part === '_i' ? sv('tspan', { dy: 2.5, style: 'font-size:7.5px' }, 'i') : sv('tspan', { dy: tt.childNodes.length &amp;&amp; tt.lastChild.textContent === 'i' &amp;&amp; tt.lastChild.getAttribute('dy') === '2.5' ? -2.5 : 0 }, part)));
+      svg.appendChild(tt);
+      svg.appendChild(sv('text', { x: x0 + pad.l - 3, y: yt + 3, style: `${MONO};font-size:8px;text-anchor:end;fill:var(--muted)` }, String(ymax)));
+      svg.appendChild(sv('text', { x: x0 + pad.l - 3, y: y0 + 3, style: `${MONO};font-size:8px;text-anchor:end;fill:var(--muted)` }, '0'));
+      svg.appendChild(sv('text', { x: x1 - pad.r, y: y0 + 11, style: `${MONO};font-size:8px;text-anchor:end;fill:var(--muted)` }, `i = ${n}`));
+      return { XR: (i) =&gt; x0 + pad.l + i * (cw - pad.l - pad.r) / n, X: (i) =&gt; x0 + pad.l + (i - 0.5) * (cw - pad.l - pad.r) / n, Y: (v) =&gt; y0 - v * (y0 - yt) / ymax, bw: (cw - pad.l - pad.r) / n };
+    };
+    const L = axes(0, dbl ? 'c_i (bars), Φ_i (red)' : 'c_i (bars)', ymaxL);
+    f.c.forEach((v, k) =&gt; {
+      const i = k + 1, cur = i === f.i &amp;&amp; f.cur;
+      svg.appendChild(sv('rect', { x: L.X(i) - L.bw * 0.38, y: L.Y(v), width: L.bw * 0.76, height: L.Y(0) - L.Y(v), class: 'cbar', 'data-i': i, 'data-c': v,
+        style: `fill:${cur ? BLUE : v &gt; 1 ? '#f5b7b1' : '#d6dbdf'};stroke:${cur ? '#2874a6' : v &gt; 1 ? 'var(--accent)' : '#aab2b9'};stroke-width:1` }));
+    });
+    if (dbl &amp;&amp; f.phi.length) {
+      const pts = [[0.5, 0]].concat(f.phi.map((v, k) =&gt; [k + 1, v]));
+      svg.appendChild(sv('path', { d: pts.map(([i, v], q) =&gt; `${q ? 'L' : 'M'}${L.X(i)},${L.Y(v)}`).join(' '), style: 'stroke:var(--accent);stroke-width:1.6;fill:none' }));
+      f.phi.forEach((v, k) =&gt; svg.appendChild(sv('circle', { cx: L.X(k + 1), cy: L.Y(v), r: 1.8, style: 'fill:var(--accent)' })));
+    }
+    const R = axes(cw + gap, 'Σc_i (blue) vs 3i (dashed)', ymaxR);
+    svg.appendChild(sv('path', { d: `M${R.XR(0)},${R.Y(0)} L${R.XR(n)},${R.Y(3 * n)}`, style: 'stroke:var(--accent3);stroke-width:1.4;stroke-dasharray:4 3;fill:none' }));
+    if (f.tots.length) {
+      const pts = [[0, 0]].concat(f.tots.map((v, k) =&gt; [k + 1, v]));
+      svg.appendChild(sv('path', { d: pts.map(([i, v], q) =&gt; `${q ? 'L' : 'M'}${R.XR(i)},${R.Y(v)}`).join(' '), class: 'totline', style: 'stroke:#2874a6;stroke-width:2;fill:none' }));
+      const last = f.tots.length;
+      svg.appendChild(sv('circle', { cx: R.XR(last), cy: R.Y(f.tots[last - 1]), r: 2.6, style: 'fill:#2874a6' }));
+    }
+  }
+
+  A.panels['d09-table'] = function (root) {
+    root.style.minHeight = '420px';
+    const lay = A.el('div', { class: 'layout wide-code', style: 'grid-template-columns:minmax(0,1fr) 372px;gap:.65rem' });
+    const left = A.el('div', { class: 'panel', style: 'padding:.4rem .55rem' });
+    const inp = A.el('div', { class: 'controls', style: 'margin-top:0' });
+    const pick = A.el('select', { 'aria-label': 'preset', title: 'CLRS doubling (Figures 16.3 and 16.4), or a table that grows by 4 slots (not in CLRS)' });
+    pick.append(A.el('option', { value: 'dbl' }, 'doubling (CLRS)'), A.el('option', { value: 'add4' }, 'not CLRS: grow by 4'));
+    const sBox = A.el('span', { class: 'counter', style: `margin-left:auto;${MONO};font-size:.78em;color:var(--ink);white-space:nowrap` });
+    inp.append(pick, sBox);
+    const slotBox = A.el('div', { class: 'gcanvas', style: 'margin-top:.2rem;background:transparent;border:0' });
+    const chartBox = A.el('div', { class: 'gcanvas', style: 'margin-top:.15rem;background:#fffdf7' });
+    const keyBox = A.el('div', { class: 'legend', style: 'margin-top:.2rem;gap:.45rem' });
+    keyBox.innerHTML = legendHtml([[box(TAN, '#c39b77'), 'item'], [box(BLUE, '#2874a6'), 'inserted'], [box(YEL, '#d4ac0d'), 'copied'],
+      [box('#f5b7b1', '#c0392b'), 'c' + sub('i') + ' &gt; 1']]);
+    left.append(inp, slotBox, chartBox, keyBox);
+    const side = A.el('div', { class: 'side', style: 'gap:.4rem' });
+    const codeBox = A.el('div', { style: 'font-size:.96em' });
+    const card = A.el('div', { class: 'card', style: `padding:.3rem .5rem;${MONO};font-size:.76em;line-height:1.45` });
+    side.append(codeBox, card);
+    lay.append(left, side);
+    root.appendChild(lay);
+    const W = 330;
+    const st = new A.Stepper(root, {
+      delay: 900,
+      render: (f) =&gt; {
+        A.codeView(codeBox, f.dbl ? TI_CODE : TI4_CODE, f.line);
+        const s1 = sv('svg', { viewBox: `0 0 ${W} 116`, preserveAspectRatio: 'xMidYMid meet' });
+        drawSlots(s1, f, W);
+        slotBox.replaceChildren(s1);
+        const s2 = sv('svg', { viewBox: `0 0 ${W} 112`, preserveAspectRatio: 'xMidYMid meet' });
+        drawCharts(s2, f, W, 112);
+        chartBox.replaceChildren(s2);
+        sBox.innerHTML = `num &lt;b&gt;${f.num}&lt;/b&gt; size &lt;b&gt;${f.size}&lt;/b&gt;`;
+        const i = f.i, cu = f.cur;
+        let h = '';
+        if (f.dbl) {
+          const php = i &gt; 1 ? f.phi[i - 2] : 0;
+          if (cu) h += `&lt;div&gt;c${sub(i)} = &lt;b&gt;${cu.ci}&lt;/b&gt;${cu.ci &gt; 1 ? ` (${cu.ci - 1} copies + 1)` : ''}&lt;/div&gt;&lt;div&gt;Φ${sub(i)} = 2·${f.num} − ${f.size} = &lt;b&gt;${cu.ph}&lt;/b&gt; (was ${php})&lt;/div&gt;` +
+            `&lt;div&gt;ĉ${sub(i)} = c${sub(i)} + ΔΦ = ${cu.ci} ${cu.d &lt; 0 ? '−' : '+'} ${Math.abs(cu.d)} = &lt;b style=&quot;color:var(--accent3)&quot;&gt;${cu.ci + cu.d}&lt;/b&gt;&lt;/div&gt;`;
+          else h += `&lt;div&gt;Φ = ${f.num ? `2·T.num − T.size = &lt;b&gt;${2 * f.num - f.size}&lt;/b&gt;` : '&lt;b&gt;0&lt;/b&gt; (no items yet)'}&lt;/div&gt;&lt;div style=&quot;color:var(--muted)&quot;&gt;${f.size &amp;&amp; f.num === f.size ? 'full: Φ = T.size pays for' : f.nt || f.freed ? `${f.num} items move${f.freed ? 'd' : ''}` : 'ĉ = c + ΔΦ'}&lt;/div&gt;&lt;div style=&quot;color:var(--muted)&quot;&gt;${f.size &amp;&amp; f.num === f.size ? 'the T.size copies' : '&amp;nbsp;'}&lt;/div&gt;`;
+        } else {
+          if (cu) h += `&lt;div&gt;c${sub(i)} = &lt;b&gt;${cu.ci}&lt;/b&gt;${cu.ci &gt; 1 ? ` (${cu.ci - 1} copies + 1)` : ''}&lt;/div&gt;`;
+          else h += `&lt;div style=&quot;color:var(--muted)&quot;&gt;${f.nt || f.freed ? `${f.num} items move${f.freed ? 'd' : ''}` : f.size &amp;&amp; f.num === f.size ? 'full: every item must move' : 'expand every 4 inserts'}&lt;/div&gt;`;
+          h += `&lt;div&gt;average Σc/i = &lt;b&gt;${i ? (f.tot / i).toFixed(2) : '–'}&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;color:var(--muted)&quot;&gt;Φ = 2·num − size is no potential here&lt;/div&gt;`;
+        }
+        h += `&lt;div style=&quot;border-top:1px solid var(--card-border);margin-top:.15rem;padding-top:.1rem&quot;&gt;Σc = ${f.tot} ${f.tot &lt;= 3 * i ? '≤' : '&gt;'} 3i = ${3 * i}&lt;/div&gt;`;
+        card.innerHTML = h;
+      },
+    });
+    const run = (k) =&gt; st.load(tableFrames(TBL[k]));
+    pick.onchange = () =&gt; run(pick.value);
+    st.status.style.minHeight = '4.2em';
+    root._st = st;
+    run('dbl');
+  };
+})();
+&lt;/script&gt;&lt;script&gt;A211.start('d09-counter');&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" style="width:100%;height:505px;border:0;display:block;" title="MATH211 animation d09-counter"></iframe>
 </div>
-</div>
-</div>
-</div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0a84fe11">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Starting-with-a-nonzero-counter">Starting with a nonzero counter<a class="anchor-link" href="#Starting-with-a-nonzero-counter">¶</a></h3><p>If the initial counter contains $b_0$ ones, then (16.3)
-gives
-$$\sum_{i=1}^n c_i\le 2n-b_n+b_0\le 2n+k.$$</p>
-<p>For $n=\Omega(k)$, total actual cost is still $O(n)$.
-An initially full counter may have an expensive first call.</p>
 </div>
 </div>
 </div>
@@ -11872,9 +11791,9 @@ An initially full counter may have an expensive first call.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="5b97b243-9202-4654-8209-d4096a25da4b" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="5e6723cd-a5a2-48c2-a286-9a20dcfe3116" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('5b97b243-9202-4654-8209-d4096a25da4b');
+var element = document.getElementById('5e6723cd-a5a2-48c2-a286-9a20dcfe3116');
 var questionslxkSPGRnXTwI=[{"question": "In the potential method (CLRS 16.3), $\\hat{c}_i = c_i + \\Phi(D_i) - \\Phi(D_{i-1})$. Why must we verify $\\Phi(D_i) \\ge \\Phi(D_0)$ for all $i$ (typically $\\Phi(D_0) = 0, \\Phi(D_i) \\ge 0$)?", "type": "multiple_choice", "answers": [{"answer": "Otherwise the telescoping sum $\\sum_{i=1}^n \\hat{c}_i = \\sum_{i=1}^n c_i + \\Phi(D_n) - \\Phi(D_0)$ fails to hold.", "correct": false, "feedback": "CLRS equation (16.3) telescopes algebraically for any real-valued function $\\Phi$, regardless of whether $\\Phi(D_i) \\ge \\Phi(D_0)$."}, {"answer": "Otherwise $\\Phi(D_n) - \\Phi(D_0)$ could be negative, so total amortized cost would not upper-bound total actual cost.", "correct": true, "feedback": "By equation (16.3), $\\sum_{i=1}^n c_i = \\sum_{i=1}^n \\hat{c}_i - (\\Phi(D_n) - \\Phi(D_0))$. Ensuring $\\Phi(D_i) \\ge \\Phi(D_0)$ guarantees $\\sum_{i=1}^n \\hat{c}_i \\ge \\sum_{i=1}^n c_i$ at every prefix $n$."}, {"answer": "Otherwise an individual operation's amortized cost $\\hat{c}_i$ could be $0$ or negative.", "correct": false, "feedback": "Individual amortized costs may validly be $0$ or negative\u2014for instance, TABLE-DELETE has $\\hat{c}_i = -1$ when $\\alpha \\ge 1/2$ in CLRS 16.4.2."}, {"answer": "Otherwise the potential values could not be stored as attributes inside the data structure.", "correct": false, "feedback": "CLRS Ch. 16 stresses that credits and potentials exist purely for analysis and should never appear in the implementation."}]}];
 
 if (typeof Question === 'undefined') {
@@ -12961,10 +12880,7 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="16.4-Dynamic-tables">16.4 Dynamic tables<a class="anchor-link" href="#16.4-Dynamic-tables">¶</a></h2><p>Store items in a contiguous array of slots.
-When the array is full, allocate a larger block and
-transfer the existing items into it.</p>
-<p>How much extra capacity should we allocate?</p>
+<h2 id="16.4-Dynamic-tables">16.4 Dynamic tables<a class="anchor-link" href="#16.4-Dynamic-tables">¶</a></h2>
 </div>
 </div>
 </div>
@@ -12975,15 +12891,33 @@ transfer the existing items into it.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="16.4.1-Table-expansion">16.4.1 Table expansion<a class="anchor-link" href="#16.4.1-Table-expansion">¶</a></h3><p>T.num counts items and T.size counts slots.
-The load factor is $\alpha=T.num/T.size$,
-defined to be 1 when T.size = 0.</p>
-<p>Double capacity upon inserting into a full table.
-After an insertion the load factor is at least 1/2.</p>
+<h3 id="16.4.1-Table-expansion">16.4.1 Table expansion<a class="anchor-link" href="#16.4.1-Table-expansion">¶</a></h3><p>A program often cannot know in advance how many items a table will hold. When the array of slots fills up, we allocate a larger array and copy every item into it, because a table must occupy contiguous memory. How much larger should it be?</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-039">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Let $T.num$ be the number of items and $T.size$ the number of slots. The <u>load factor</u> $\alpha(T)=T.num/T.size$ measures how full the table is; an empty table with no slots has $\alpha=1$.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-040">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>We <strong>double</strong> the size whenever an item is inserted into a full table. With insertions only, the table is then always at least half full, so at most half its space is wasted.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=181f4c11">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -12994,137 +12928,64 @@ After an insertion the load factor is at least 1/2.</p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8a33ca66">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-042">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Python-translation">Python translation<a class="anchor-link" href="#Python-translation">¶</a></h3><p>Use a list of fixed length to represent allocated slots.
-The next slot has index num (zero-based).
-Copy existing items when allocating a larger list.
-Count elementary insertions, including copies.</p>
+<p>Lines 1–3 allocate one slot for the first item. When the table is full, lines 4–9 move every item into a new table twice as large, and lines 10–11 insert $x$.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=800894e7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Actual-cost-of-insertion">Actual cost of insertion<a class="anchor-link" href="#Actual-cost-of-insertion">¶</a></h3><p>Ordinary insertion costs 1.
-The first insertion also costs 1.</p>
-<p>An expansion on insertion $i$ copies $i-1$ items.
-Its actual cost is $i$.</p>
-<p>Expansions occur when $i-1$ is a power of two.</p>
+<p>We count <u>elementary insertions</u>: one for $x$ in line 10 and one per item copied in line 6. The $i$th insertion costs $c_i=1$ if the table has room or is empty, and $c_i=i$ if it is full, which happens exactly when $i-1$ is a power of 2. Since expansions are rare,
+$$\sum_{i=1}^{n}c_i\ \le\ n+\sum_{j=0}^{\lfloor\lg n\rfloor}2^j\ &lt;\ 3n.$$</p>
 </div>
 </div>
 </div>
-</div>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3aa72e3c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Aggregate-analysis">Aggregate analysis<a class="anchor-link" href="#Aggregate-analysis">¶</a></h3><p>For $n$ insertions, count the $n$ new items and
-all copies from tables of sizes 1, 2, 4, ...</p>
-<p>$$\sum_{i=1}^n c_i\le n+
-\sum_{j=0}^{\lfloor\lg n\rfloor}2^j&lt;3n.$$</p>
-<p>Amortized cost is at most 3.</p>
+<p>So <span style="font-variant:small-caps">Table-Insert</span> has amortized cost at most 3, although one call costs up to $n$.</p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7d91c3b2">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Accounting-intuition">Accounting intuition<a class="anchor-link" href="#Accounting-intuition">¶</a></h3><p>Charge 3 units for each insertion.</p>
-<ul>
-<li>One pays for the new item.</li>
-<li>One reserves a future copy of that item.</li>
-<li>One reserves a future copy of an older item.</li>
-</ul>
-<p>Between expansions, enough credit accumulates
-to copy all existing items at the next expansion.</p>
-</div>
-</div>
-</div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7c6a2e83">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Potential-for-table-expansion">Potential for table expansion<a class="anchor-link" href="#Potential-for-table-expansion">¶</a></h3><p>$$\Phi(T)=2\cdot T.num-T.size.\tag{16.4}$$</p>
-<p>The potential is nonnegative because the table is
-at least half full, and it starts at zero.</p>
-<p>When full, potential equals capacity:
-enough to pay for moving all items.</p>
+<p>For the potential method, $\Phi$ should be 0 when the table is half full and $T.size$, the cost of the next move, when it is full:
+$$\Phi(T)=2\,(T.num-T.size/2)=2\cdot T.num-T.size.\tag{16.4}$$</p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d7a771e3">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Case-1:-first-insertion">Case 1: first insertion<a class="anchor-link" href="#Case-1:-first-insertion">¶</a></h3><p>Initially num = size = 0.
-After insertion num = size = 1.</p>
-<p>$$c_1=1,\quad \Delta\Phi=1,\quad\hat c_1=2.$$</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ed06aefc">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Case-2:-no-expansion">Case 2: no expansion<a class="anchor-link" href="#Case-2:-no-expansion">¶</a></h3><p>For a subsequent insertion with room remaining,
-num increases by one and size stays fixed.</p>
-<p>$$c_i=1,\quad\Delta\Phi=2,\quad\hat c_i=3.$$</p>
-</div>
-</div>
-</div>
-</div></section><section>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1f711ec8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Case-3:-expansion">Case 3: expansion<a class="anchor-link" href="#Case-3:-expansion">¶</a></h3><p>Before insertion $i$, num = size = $i-1$.
-Afterward num = $i$, size = $2(i-1)$.</p>
-<p>$$\Phi_{i-1}=i-1,\quad\Phi_i=2.$$
-$$\hat c_i=i+2-(i-1)=3.$$</p>
+<p>For $i\ge2$, an insertion with room has $c_i=1$ and $\Delta\Phi_i=2$, so $\hat c_i=3$. One that expands a full table of $i-1$ items costs $c_i=i$; the copies leave $\Phi=0$ and the new item adds 2, so $\Phi$ goes from $i-1$ to 2 and $\hat c_i=3$. The first has $\hat c_1=1+1=2$. <code>DynamicTable</code> below traces 12 insertions.</p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=010e0a8a">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Table-expansion-and-potential-(Figure-16.4)">Table expansion and potential (Figure 16.4)<a class="anchor-link" href="#Table-expansion-and-potential-(Figure-16.4)">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d09_table.png" width="800"/>
-<p>Potential drops at expansion. The amortized charge
-is three after the first insertion.</p>
-</div>
-</div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c11d3940">
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c11d3940">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -13203,12 +13064,34 @@ is three after the first insertion.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=be18b0e9">
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=010e0a8a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<img alt="No description has been provided for this image" src="imgs/d09_table.png" width="800"/>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-049">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The trace matches Figure 16.4 (32 insertions): $\Phi$ is 2 after each expansion and $T.size$ just before the next. The animation also shows a 4-slot growth variant; the quiz asks for $c_9$, $\Delta\Phi_9$ and $\hat c_9$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=be18b0e9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">load_anim</span><span class="p">(</span><span class="s2">"d09-table"</span><span class="p">,</span> <span class="mi">505</span><span class="p">)</span>
@@ -13940,7 +13823,7 @@ is three after the first insertion.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"amortized.json"</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
@@ -14185,9 +14068,9 @@ is three after the first insertion.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="b5477dc7-5c3b-47e9-abe5-5f023c4e9b0b" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="0056497f-55d6-4810-a036-8e1143b5eef1" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('b5477dc7-5c3b-47e9-abe5-5f023c4e9b0b');
+var element = document.getElementById('0056497f-55d6-4810-a036-8e1143b5eef1');
 var questionspCiMpkTEOHKe=[{"question": "In TABLE-INSERT doubling (CLRS 16.4.1) with $\\Phi(T) = 2(T.\\text{num} - T.\\text{size}/2)$, a full table has $T.\\text{num} = T.\\text{size} = 8$. On the $9$-th insertion, what are $c_9$, $\\Delta\\Phi_9$, and $\\hat{c}_9$?", "type": "multiple_choice", "answers": [{"answer": "$c_9 = 9$, $\\Delta\\Phi_9 = -6$, and $\\hat{c}_9 = 3$.", "correct": true, "feedback": "Expanding copies $8$ items and inserts the $9$-th ($c_9 = 9$); $\\Phi$ drops from $2(8 - 4) = 8$ to $2(9 - 8) = 2$ ($\\Delta\\Phi_9 = -6$), giving $\\hat{c}_9 = 9 - 6 = 3$."}, {"answer": "$c_9 = 8$, $\\Delta\\Phi_9 = -8$, and $\\hat{c}_9 = 0$.", "correct": false, "feedback": "The $9$-th insertion performs $8$ copies plus $1$ new elementary insertion ($c_9 = 9$), and after inserting into the $16$-slot table, $\\Phi_9 = 2(9 - 8) = 2$, not $0$."}, {"answer": "$c_9 = 9$, $\\Delta\\Phi_9 = -8$, and $\\hat{c}_9 = 1$.", "correct": false, "feedback": "The potential reaches $0$ right after copying the $8$ old items, then rises to $2$ when the $9$-th item is inserted, so $\\Delta\\Phi_9 = 2 - 8 = -6$."}, {"answer": "$c_9 = 16$, $\\Delta\\Phi_9 = -13$, and $\\hat{c}_9 = 3$.", "correct": false, "feedback": "CLRS 16.4.1 measures cost by elementary insertions ($8$ copies plus $1$ new item $= 9$), not the $16$ allocated slots."}]}];
 
 if (typeof Question === 'undefined') {
@@ -15268,88 +15151,34 @@ function try_show() {
 </div>
 </div>
 </div></div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=73e5fee8">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Python-lists">Python lists<a class="anchor-link" href="#Python-lists">¶</a></h3><p>CPython over-allocates list storage.
-For large incremental growth the factor is about 1.125.
-Geometric growth still provides amortized O(1) append.</p>
-<p>sys.getsizeof measures the list object's bytes,
-including its allocated pointer array.</p>
-</div>
-</div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7a3d32ea">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
-
-<span class="n">items</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="n">size</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Length  Bytes"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">81</span><span class="p">):</span>
-    <span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-    <span class="n">current</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">current</span> <span class="o">!=</span> <span class="n">size</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">current</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="n">size</span> <span class="o">=</span> <span class="n">current</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Length  Bytes
-     1     88
-     5    120
-     9    184
-    17    248
-    25    312
-    33    376
-    41    472
-    53    568
-    65    664
-    77    792
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ba122f69">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Pitfall:-fixed-size-growth">Pitfall: fixed-size growth<a class="anchor-link" href="#Pitfall:-fixed-size-growth">¶</a></h3><p>Suppose each expansion adds just 10 slots.
-For $n=10m$ insertions, copies cost</p>
-<p>$$10(0+1+\cdots+(m-1))=5m(m-1)=\Theta(n^2).$$</p>
-<p>Frequent copying makes average insertion cost grow
-linearly with the number of operations.</p>
+<p>Why double instead of adding a fixed number of slots? Suppose each expansion adds just 10 slots. Then $n=10m$ insertions make expansions that copy $0,10,20,\dots,10(m-1)$ items, in total
+$$10\,(0+1+\cdots+(m-1))=5m(m-1)=\Theta(n^2).$$</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eae39c0a">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-050">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The cell below compares the <code>copies</code> of <code>DynamicTable</code> with those of <code>fixed_growth</code>, the 10-slot rule, for $n=100,200,400,800$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eae39c0a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fixed_growth</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
@@ -15398,74 +15227,97 @@ linearly with the number of operations.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="16.4.2-Table-expansion-and-contraction">16.4.2 Table expansion and contraction<a class="anchor-link" href="#16.4.2-Table-expansion-and-contraction">¶</a></h3><p>Double when full. Halve after a deletion leaves $\alpha&lt;1/4$.
-Return to approximately half full, leaving room for changes
-before the next resize. Release storage when empty.</p>
-<p>Shrinking at $\alpha&lt;1/2$ instead causes thrashing:
-from a full table, insert once, then repeatedly delete
-twice and insert twice. Each resize copies a linear number of items.</p>
+<p>With fixed growth the copies are 450, 1900, 7800 and 31600: doubling $n$ roughly quadruples them, as $5m(m-1)$ predicts. With doubling they are 127, 255, 511 and 1023, fewer than $2n$.</p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ad786eec">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-051">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Where-amortization-appears">Where amortization appears<a class="anchor-link" href="#Where-amortization-appears">¶</a></h3><ul>
-<li>Union-find with union by rank and path compression
-(D7): $O(m\alpha(n))$ for $m$ operations.</li>
-<li>Fibonacci heaps reduce Dijkstra and Prim to
-$O(E+V\lg V)$ through amortized heap operations.</li>
-<li>Python list append and hash-table resizing in dict.</li>
-</ul>
-<p>The inverse Ackermann function in union-find is
-different from the table load factor.</p>
+<p>Deletions raise the mirror-image problem (Section 16.4.2). Halving the table once it is less than half full looks natural, but from a full table the operations insert, delete, delete, insert, insert, … alternately expand and contract it, each resize copying every item.</p>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-052">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The fix is to contract only when the table falls below <strong>one quarter</strong> full. Each resize leaves it about half full, so many operations pass before the next one, and every operation keeps $O(1)$ amortized cost.</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eceec716">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><table>
+<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-058">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<table>
 <thead>
 <tr>
 <th>Method</th>
-<th>What to bound or maintain</th>
+<th>Amortized costs</th>
+<th>What we must check</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Aggregate</td>
-<td>Total actual cost $T(n)$</td>
+<td>the same $T(n)/n$ for all</td>
+<td>a bound $T(n)$ for every sequence</td>
 </tr>
 <tr>
 <td>Accounting</td>
-<td>Nonnegative stored credit</td>
+<td>per operation, credit on objects</td>
+<td>credit never negative (16.1)</td>
 </tr>
 <tr>
 <td>Potential</td>
-<td>$\Phi(D_i)\ge\Phi(D_0)$</td>
+<td>$c_i+\Phi(D_i)-\Phi(D_{i-1})$</td>
+<td>$\Phi(D_i)\ge\Phi(D_0)$ for all $i$</td>
 </tr>
 </tbody>
 </table>
-<p>Each method bounds actual cost over every valid
-sequence of operations from the specified initial state.</p>
+<p>All three bound the actual cost of every sequence, with no probability involved.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=49baae2b">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d09r-059">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Doubling gave <span style="font-variant:small-caps">Table-Insert</span> amortized cost at most 3, while $n$ insertions with fixed growth cost $\Theta(n^2)$. The same methods analyze disjoint-set forests (see 19.4 Analysis of union by rank with path compression in Lecture 7), Fibonacci heaps and resizable hash tables. The flashcards review the terms.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=49baae2b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">jupytercards</span><span class="w"> </span><span class="kn">import</span> <span class="n">display_flashcards</span>
@@ -15842,14 +15694,14 @@ sequence of operations from the specified initial state.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div style="height:40px"></div><div class="flip-container" data-known-widgets="true" data-local-storage="false" data-topics="[]" id="QyvnepyEAgQs" style="outline:none;" tabindex="0"></div><div style="height:40px"></div><div class="next" id="QyvnepyEAgQs-next" onclick="window.checkFlip('QyvnepyEAgQs')"> </div> <div style="height:40px"></div>
+<div style="height:40px"></div><div class="flip-container" data-known-widgets="true" data-local-storage="false" data-topics="[]" id="bEyglLoOWRdV" style="outline:none;" tabindex="0"></div><div style="height:40px"></div><div class="next" id="bEyglLoOWRdV-next" onclick="window.checkFlip('bEyglLoOWRdV')"> </div> <div style="height:40px"></div>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="c9d0e00b-4f67-4647-9ba0-547216d7d9d6" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="f086a4df-5ca9-4606-876d-15abae120551" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('c9d0e00b-4f67-4647-9ba0-547216d7d9d6');
+var element = document.getElementById('f086a4df-5ca9-4606-876d-15abae120551');
 /*!
  * swiped-events.js - v1.1.4
  * Pure JavaScript swipe events
@@ -16646,7 +16498,7 @@ window.setTopics = function(idOrElem, topics) {
 
 (function() {
     var observer = new MutationObserver(function(mutations, obs) {
-        var el = document.getElementById("QyvnepyEAgQs");
+        var el = document.getElementById("bEyglLoOWRdV");
         if (el) {
             el.dataset.url = "";
             el.dataset.cards = JSON.stringify([{"front": "Amortized analysis vs. average-case analysis (CLRS Ch. 16)", "back": "Amortized analysis averages cost over a worst-case sequence of operations with no probability involved, guaranteeing average performance per operation in the worst case. Average-case analysis averages over an assumed probability distribution on inputs.", "seqNum": 0}, {"front": "Aggregate analysis (CLRS 16.1)", "back": "Shows that any sequence of $n$ operations takes $T(n)$ total worst-case time, assigning every operation the same amortized cost $T(n)/n$ regardless of operation type.", "seqNum": 1}, {"front": "Stack with MULTIPOP(S, k) (CLRS 16.1)", "back": "Pops $\\min(s, k)$ items in $\\Theta(\\min(s, k))$ time. Since each item can be popped at most once per push, $n$ PUSH/POP/MULTIPOP calls on an empty stack cost $O(n)$ total, or $O(1)$ amortized.", "seqNum": 2}, {"front": "Binary counter INCREMENT(A, k) (CLRS 16.1)", "back": "On an initially zero $k$-bit array $A[0 : k - 1]$, bit $A[i]$ flips $\\lfloor n/2^i \\rfloor$ times in $n$ calls. Total flips $< n \\sum_{i=0}^{\\infty} 2^{-i} = 2n$, giving $O(1)$ amortized cost.", "seqNum": 3}, {"front": "Why adding DECREMENT breaks counter amortization (CLRS Ex. 16.1-2)", "back": "Alternating INCREMENT and DECREMENT between $2^{k-1}-1$ ($011\\dots1$) and $2^{k-1}$ ($100\\dots0$) flips all $k$ bits on every step, causing $n$ operations to take $\\Theta(nk)$ time.", "seqNum": 4}, {"front": "Accounting method & credit invariant (CLRS 16.2, eq. 16.1)", "back": "Assigns possibly differing amortized costs $\\hat{c}_i$ to operations, storing overcharges as credit on specific objects. Total credit $\\sum_{i=1}^n \\hat{c}_i - \\sum_{i=1}^n c_i$ must remain nonnegative at all times.", "seqNum": 5}, {"front": "Accounting charges for stack and binary counter (CLRS 16.2)", "back": "Stack: charge $2$ for PUSH ($1$ actual, $1$ credit on item) and $0$ for POP/MULTIPOP. Counter: charge $2$ to set a $0$-bit to $1$ ($1$ actual, $1$ credit to later reset it to $0$).", "seqNum": 6}, {"front": "Potential method & amortized cost (CLRS 16.3, eq. 16.2)", "back": "Maps each data-structure state $D_i$ to a real potential $\\Phi(D_i)$ representing prepaid work for the whole structure. The $i$-th amortized cost is $\\hat{c}_i = c_i + \\Phi(D_i) - \\Phi(D_{i-1})$.", "seqNum": 7}, {"front": "Potential telescoping sum (CLRS 16.3, eq. 16.3)", "back": "Summing equation (16.2) telescopes to $\\sum_{i=1}^n \\hat{c}_i = \\sum_{i=1}^n c_i + \\Phi(D_n) - \\Phi(D_0)$. Requiring $\\Phi(D_i) \\ge \\Phi(D_0)$ for all $i$ (usually $\\Phi(D_0)=0, \\Phi(D_i)\\ge 0$) ensures total amortized cost upper-bounds actual cost.", "seqNum": 8}, {"front": "Potential functions for stack and binary counter (CLRS 16.3)", "back": "Stack: $\\Phi(D_i) =$ number of items on the stack (PUSH $\\hat{c}=2$, POP/MULTIPOP $\\hat{c}=0$). Binary counter: $\\Phi(D_i) = b_i$, the number of $1$-bits (INCREMENT $\\hat{c} \\le 2$).", "seqNum": 9}, {"front": "Dynamic table & load factor $\\alpha(T)$ (CLRS 16.4)", "back": "A table resizing its backing array on demand. Load factor $\\alpha(T) = T.\\text{num}/T.\\text{size}$ for nonempty tables (and $\\alpha(T) = 1$ when $T.\\text{size} = 0$). Bounding $\\alpha$ below by a constant limits wasted space.", "seqNum": 10}, {"front": "TABLE-INSERT(T, x) doubling analysis (CLRS 16.4.1)", "back": "Doubles $T.\\text{size}$ when $T.\\text{num} = T.\\text{size}$, keeping $\\alpha(T) \\ge 1/2$. Expansion occurs only when $i - 1$ is a power of $2$, so $n$ insertions cost $< n + 2n = 3n$, giving amortized cost $3 = O(1)$.", "seqNum": 11}, {"front": "Accounting analysis of TABLE-INSERT (CLRS 16.4.1)", "back": "Charge $3$ per insertion: $1$ pays the immediate elementary insertion, $1$ sits on the new item for its next copy, and $1$ sits on an older item present after the last expansion.", "seqNum": 12}, {"front": "Potential function for TABLE-INSERT (CLRS 16.4.1, eq. 16.4)", "back": "$\\Phi(T) = 2(T.\\text{num} - T.\\text{size}/2) = 2 \\cdot T.\\text{num} - T.\\text{size}$. Equals $0$ right after doubling ($\\alpha=1/2$), reaches $T.\\text{size}$ when full ($\\alpha=1$), stays $\\ge 0$, and gives $\\hat{c}_i = 3$ for every insertion after the first ($\\hat{c}_1 = 2$), so each costs at most 3 amortized.", "seqNum": 13}, {"front": "Python list.append amortized complexity", "back": "CPython lists are dynamic arrays that grow geometrically on overflow (overallocation), giving $O(1)$ amortized time per append (and $O(n)$ worst-case time on a resizing call), just like TABLE-INSERT doubling.", "seqNum": 14}, {"front": "Dynamic table contraction & $1/4$ threshold (CLRS 16.4.2, eq. 16.5)", "back": "Halving at $\\alpha < 1/2$ causes $\\Theta(n^2)$ thrashing on alternating inserts/deletes. Halving only when $\\alpha < 1/4$ keeps $\\alpha \\ge 1/4$ and yields $O(1)$ amortized cost using $\\Phi = T.\\text{size}/2 - T.\\text{num}$ when $\\alpha < 1/2$.", "seqNum": 15}]);
@@ -16658,7 +16510,7 @@ window.setTopics = function(idOrElem, topics) {
             el.dataset.shuffleCards = false;
             el.dataset.title = "";
             el.dataset.subject = "";
-            createCards("QyvnepyEAgQs");
+            createCards("bEyglLoOWRdV");
             obs.disconnect();
         }
     });
