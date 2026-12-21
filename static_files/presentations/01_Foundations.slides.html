@@ -7543,7 +7543,18 @@ main {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="The-Course-at-a-Glance">The Course at a Glance<a class="anchor-link" href="#The-Course-at-a-Glance">¶</a></h2><table>
+<h2 id="The-Course-at-a-Glance">The Course at a Glance<a class="anchor-link" href="#The-Course-at-a-Glance">¶</a></h2>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<table>
 <thead>
 <tr>
 <th>Weeks</th>
@@ -7589,71 +7600,82 @@ main {
 </tr>
 </tbody>
 </table>
-<p>Each week: lecture notebook (this deck) · exercises <code>ChN.ipynb</code> · self-study site (Chinese) · the reference library <code>algo211</code></p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=270af78f">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-002">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="How-the-pieces-fit">How the pieces fit<a class="anchor-link" href="#How-the-pieces-fit">¶</a></h3><ul>
-<li><strong>Pseudocode</strong> in the CLRS 4th-edition style: arrays are <strong>1-indexed</strong>, <code>A[i : j]</code> means $A[i], A[i+1], \ldots, A[j]$</li>
-<li><strong>Python</strong> for running and testing: lists are <strong>0-indexed</strong>; every algorithm gets a side-by-side translation</li>
-<li><code>algo211</code>: tested Python versions of the CLRS procedures (adapted from the official CLRS Python code), used as a reference to check our own code</li>
-<li>Exams: write pseudocode in CLRS style; correct Python is also accepted</li>
-<li>Grading: midterm 35% · final 35% · 3 programming homeworks 20% · attendance + 2 take-home quizzes 10%</li>
-</ul>
+<p>Week 7 has no lecture. The midterm covers weeks 1–6 and the final weeks 9–15. Grades: midterm 35%, final 35%, three programming homeworks 20%, attendance and two take-home quizzes 10%.</p>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=04381928">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.1-Algorithms">1.1 Algorithms<a class="anchor-link" href="#1.1-Algorithms">¶</a></h2><p>An <strong>algorithm</strong> is any well-defined computational procedure that takes some value, or set of values, as <strong>input</strong> and produces some value, or set of values, as <strong>output</strong> in a finite amount of time.</p>
-<p><strong>The sorting problem</strong></p>
-<ul>
-<li><strong>Input:</strong> a sequence of $n$ numbers $\langle a_1, a_2, \ldots, a_n \rangle$</li>
-<li><strong>Output:</strong> a permutation (reordering) $\langle a'_1, a'_2, \ldots, a'_n \rangle$ of the input sequence such that $a'_1 \le a'_2 \le \cdots \le a'_n$</li>
-</ul>
-<p>An <strong>instance</strong> of a problem is one particular input, e.g. $\langle 31, 41, 59, 26, 41, 58 \rangle$.</p>
+<h2 id="1.1-Algorithms">1.1 Algorithms<a class="anchor-link" href="#1.1-Algorithms">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-004">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Informally, an <u>algorithm</u> is a well-defined computational procedure that turns an <strong>input</strong> into an <strong>output</strong> in a finite number of steps. It solves a computational problem, whose statement fixes the required relationship between input and output.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ad34feee">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Correct-algorithms">Correct algorithms<a class="anchor-link" href="#Correct-algorithms">¶</a></h3><ul>
-<li>An algorithm is <strong>correct</strong> if, for every input instance, it halts with the correct output. It <strong>solves</strong> the problem.</li>
-<li>An incorrect algorithm might not halt on some inputs, or might halt with an incorrect answer.</li>
-<li>Two questions for every algorithm in this course:<ol>
-<li><strong>Correctness:</strong> why does it always produce the right answer? (proofs: loop invariants, induction, exchange arguments, …)</li>
-<li><strong>Efficiency:</strong> how much time (and space) does it use as the input grows?</li>
-</ol>
-</li>
-</ul>
+<p>For the sorting problem, the input is a sequence $\langle a_1,\dots,a_n\rangle$ of $n$ numbers, and the output must be a permutation $\langle a'_1,\dots,a'_n\rangle$ with $a'_1\le\cdots\le a'_n$. One particular input, such as $\langle 31,41,59,26,41,58\rangle$, is an <u>instance</u> of the problem.</p>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-005">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>An algorithm is <u>correct</u> if it halts with the correct output on <strong>every</strong> instance. So for every algorithm we ask two questions: why is it correct, and how do its time and space grow with the input?</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f144cdae">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.2-Algorithms-as-a-Technology">1.2 Algorithms as a Technology<a class="anchor-link" href="#1.2-Algorithms-as-a-Technology">¶</a></h2><p>CLRS 1.2: computer A runs insertion sort, computer B runs merge sort, $n = 10^7$ numbers.</p>
+<h2 id="1.2-Algorithms-as-a-Technology">1.2 Algorithms as a Technology<a class="anchor-link" href="#1.2-Algorithms-as-a-Technology">¶</a></h2>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-009">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <table>
 <thead>
 <tr>
@@ -7666,7 +7688,7 @@ main {
 <tr>
 <td>speed</td>
 <td>$10^{10}$ instructions/s</td>
-<td>$10^{7}$ instructions/s (1000× slower)</td>
+<td>$10^{7}$ instructions/s ($1000\times$ slower)</td>
 </tr>
 <tr>
 <td>program</td>
@@ -7678,7 +7700,30 @@ main {
 </div>
 </div>
 </div>
-</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7498874a">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-010">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Does a fast computer make algorithms unimportant? CLRS stages a contest. To sort $n=10^7$ numbers, dividing instructions by speed, with $\lg n=\log_2n$, gives</p>
+<p>$$\text{A: }\frac{2\cdot(10^7)^2}{10^{10}}=20{,}000\text{ s},\qquad \text{B: }\frac{50\cdot10^7\lg10^7}{10^7}\approx1163\text{ s}.$$</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-011">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The fast computer needs more than 5.5 hours, the slow one less than 20 minutes. The cell below evaluates both formulas for $n=10^6$, $10^7$ and $10^8$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7498874a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7717,40 +7762,101 @@ n = 100,000,000   A:   2,000,000 s   B:  13,288 s
 </div>
 </div>
 </div>
-</div></div></section><section>
+</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6ea01553">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<ul>
-<li>$n = 10^7$: A needs 20,000 s (more than 5.5 hours), B needs about 1163 s (under 20 minutes)</li>
-<li>$n = 10^8$: A needs more than 23 days, B under 4 hours</li>
-<li>A faster algorithm beats faster hardware once $n$ is large: algorithms are a <strong>technology</strong></li>
-</ul>
+<p>At $n=10^6$ computer A needs 200 seconds and computer B 100, so the slow machine already wins by a factor of 2. At $10^7$ the factor exceeds 17, and at $10^8$ computer A needs 2,000,000 seconds, more than 23 days, against 13,288 seconds, under four hours, for computer B.</p>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-012">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The reason is the growth rate. Writing the times as $2n\cdot n$ and $50n\cdot\lg n$, the contest is between the factors $n$ and $\lg n$, and $\lg n$ is only about 20 when $n$ is a million. Algorithms are a <strong>technology</strong>: system performance depends on them as much as on hardware.</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-016">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="2.1-Insertion-Sort">2.1 Insertion Sort<a class="anchor-link" href="#2.1-Insertion-Sort">¶</a></h2>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-017">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><u>Insertion sort</u> works the way many people sort a hand of cards. Each new card is compared with the cards in hand from right to left and goes just right of the first card that is not larger, or to the far left. So the hand is always sorted.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-018">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Let us sort $\langle5,2,4,6,1,3\rangle$, as in CLRS Figure 2.2. Key 2 moves in front of 5, key 4 passes 5 only, and key 6 stays, giving $\langle2,4,5,6,1,3\rangle$. Key 1 passes all four sorted keys, and key 3 passes 6, 5 and 4, so the array becomes $\langle1,2,3,4,5,6\rangle$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4322e198">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.1-Insertion-Sort">2.1 Insertion Sort<a class="anchor-link" href="#2.1-Insertion-Sort">¶</a></h2><p>Like sorting a hand of playing cards: take the cards one at a time and insert each into its correct place among the cards already in your left hand.</p>
 <div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.92em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Insertion-Sort</span>(A, n)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span><b>for</b> i = 2 <b>to</b> n</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">2</span>    key = A[i]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">3</span>    <span style="color:#8a8578;font-style:italic">// Insert A[i] into the sorted subarray A[1 : i - 1].</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">4</span>    j = i - 1</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">5</span>    <b>while</b> j &gt; 0 <b>and</b> A[j] &gt; key</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">6</span>        A[j + 1] = A[j]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">7</span>        j = j - 1</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">8</span>    A[j + 1] = key</div></div>
 <p>It sorts <strong>in place</strong>: it rearranges the numbers within $A$, using only a constant amount of extra storage.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=47851287">
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-020">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Line 1 takes the keys $A[2],\dots,A[n]$ in turn, and line 2 saves the current one in <code>key</code>, freeing position $i$. The <strong>while</strong> loop of lines 5–7 shifts each element larger than <code>key</code> one place right, moving $j$ leftward. It stops when $j=0$ or $A[j]\le$ <code>key</code>, and line 8 drops the key into position $j+1$.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-021">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Since only strictly larger elements shift, equal keys keep their order. The animation runs the pseudocode on $\langle5,2,4,6,1,3\rangle$, highlights the current line and shows the loop invariant beside the array; you can also load your own input.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=47851287">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">load_anim</span><span class="p">(</span><span class="s2">"d01-insertion"</span><span class="p">)</span>
@@ -8320,7 +8426,7 @@ n = 100,000,000   A:   2,000,000 s   B:  13,288 s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="From-pseudocode-(1-indexed)-to-Python-(0-indexed)">From pseudocode (1-indexed) to Python (0-indexed)<a class="anchor-link" href="#From-pseudocode-(1-indexed)-to-Python-(0-indexed)">¶</a></h3><table>
+<table>
 <thead>
 <tr>
 <th>CLRS pseudocode</th>
@@ -8350,16 +8456,37 @@ n = 100,000,000   A:   2,000,000 s   B:  13,288 s
 </tr>
 </tbody>
 </table>
-<p>Rule of thumb: CLRS index $k$ is Python index $k - 1$; a loop bound "$&gt; 0$" becomes "$\ge 0$".</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8b09c48a">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-024">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>CLRS ranges and subarrays include their right end, Python's <code>range</code> and slices exclude it, and each Python index is one less. So "<strong>for</strong> $i=2$ <strong>to</strong> $n$" becomes <code>range(1, n)</code>, the same keys, and the sorted prefix $A[1:i-1]$, the first $i-1$ keys, becomes <code>A[0:i]</code>, because Python's <code>i</code> is one less. Since the left end is 0, "$j&gt;0$" becomes <code>j &gt;= 0</code>.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-025">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The first cell defines <code>insertion_sort</code>, which computes <code>n = len(A)</code> and sorts in place; the second runs it on 1000 random lists.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8b09c48a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">insertion_sort</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
@@ -8400,7 +8527,7 @@ n = 100,000,000   A:   2,000,000 s   B:  13,288 s
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
@@ -8432,22 +8559,33 @@ n = 100,000,000   A:   2,000,000 s   B:  13,288 s
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-026">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The first cell prints $\langle26,31,41,41,58,59\rangle$, the sorted instance from Section 1.1. The second compares 1000 random lists, of lengths 0 to 30 with many repeated values, against Python's <code>sorted</code>, and every test passes.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=756bee2c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="It-runs,-but-it-is-wrong">It runs, but it is wrong<a class="anchor-link" href="#It-runs,-but-it-is-wrong">¶</a></h3><p>Copying the CLRS loop test <strong>literally</strong> into 0-indexed Python:</p>
+<p>Tests catch many mistakes, but never all. Here is an easy one to make: copy the CLRS test <code>j &gt; 0</code> into 0-indexed Python unchanged. What does <code>insertion_sort_bug</code> print for $\langle5,2,4,6,1,3\rangle$?</p>
 </div>
 </div>
 </div>
-</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=53a897cf">
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=53a897cf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">insertion_sort_bug</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
@@ -8480,83 +8618,104 @@ n = 100,000,000   A:   2,000,000 s   B:  13,288 s
 </div>
 </div>
 </div>
-</div></div><div class="fragment">
+</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7b805553">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<ul>
-<li><code>A[0]</code> is never compared, so the smallest key cannot reach position 0.</li>
-<li>No exception is raised: only <strong>testing</strong> or a <strong>proof</strong> catches this kind of bug.</li>
-</ul>
+<p>It prints <code>[5, 1, 2, 3, 4, 6]</code> and raises no exception. The loop stops at $j=0$ without comparing <code>A[0]</code>, so the 5 there never moves and the 1 cannot pass it. Only testing or a proof catches such a bug.</p>
 </div>
 </div>
 </div>
-</div></div></section><section>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b104548d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Loop-invariants-and-the-correctness-of-insertion-sort">Loop invariants and the correctness of insertion sort<a class="anchor-link" href="#Loop-invariants-and-the-correctness-of-insertion-sort">¶</a></h3><p><strong>Loop invariant</strong> for the <strong>for</strong> loop of lines 1–8:</p>
+<p>Why is the correct version right? The card picture gives a <u>loop invariant</u> for the <strong>for</strong> loop of lines 1–8:</p>
 <blockquote>
-<p>At the start of each iteration of the <strong>for</strong> loop of lines 1–8, the subarray $A[1 : i-1]$ consists of the elements originally in $A[1 : i-1]$, but in sorted order.</p>
+<p>Before each iteration, $A[1:i-1]$ holds exactly the elements originally in $A[1:i-1]$, in sorted order.</p>
 </blockquote>
-<p>To use a loop invariant, show three things:</p>
-<ul>
-<li><strong>Initialization:</strong> it is true prior to the first iteration of the loop.</li>
-<li><strong>Maintenance:</strong> if it is true before an iteration of the loop, it remains true before the next iteration.</li>
-<li><strong>Termination:</strong> the loop terminates, and when it terminates, the invariant (usually along with the reason that the loop terminated) gives a useful property that helps show that the algorithm is correct.</li>
-</ul>
-<p>Initialization + maintenance work like the base case and inductive step of mathematical induction.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-027">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>We show <strong>initialization</strong> (it holds before the first iteration), <strong>maintenance</strong> (each iteration preserves it) and <strong>termination</strong> (at the end it gives correctness). The first two work like the base case and inductive step of induction.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f4327835">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Proof-for-INSERTION-SORT">Proof for INSERTION-SORT<a class="anchor-link" href="#Proof-for-INSERTION-SORT">¶</a></h3><ul>
-<li><strong>Initialization.</strong> Before the first iteration, $i = 2$. The subarray $A[1 : 1]$ is the single element $A[1]$, which is the original element and is trivially sorted.</li>
-<li><strong>Maintenance.</strong> The body moves $A[i-1], A[i-2], \ldots$ one position to the right until it finds the proper position for $A[i]$ (lines 4–7), then inserts $A[i]$ there (line 8). Now $A[1 : i]$ consists of the elements originally in $A[1 : i]$, in sorted order. Incrementing $i$ preserves the invariant.</li>
-<li><strong>Termination.</strong> The loop variable $i$ starts at 2 and increases by 1 each iteration, so the loop ends when $i = n + 1$. Substituting $n + 1$ for $i$: $A[1 : n]$ consists of the elements originally in $A[1 : n]$, in sorted order. Hence the whole array is sorted.</li>
-</ul>
-<p>(A fully formal maintenance step would also state and prove a loop invariant for the <strong>while</strong> loop of lines 5–7; CLRS Problem 2-2(b)–(c) does this for bubble sort.)</p>
+<p>Before the first iteration $i=2$, and the single element $A[1]$ is sorted. In each iteration, lines 4–7 shift $A[i-1],A[i-2],\dots$ right until the key's position opens, and line 8 places the key, so $A[1:i]$ is sorted; incrementing $i$ restores the invariant.</p>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-028">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The loop ends with $i=n+1$, so the invariant now says that $A[1:n]$ holds the original elements in sorted order. The skipped cells make the maintenance step formal with an invariant for the inner loop.</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1f24434c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.2-Analyzing-Algorithms">2.2 Analyzing Algorithms<a class="anchor-link" href="#2.2-Analyzing-Algorithms">¶</a></h2><p><strong>The RAM model</strong> (random-access machine):</p>
-<ul>
-<li>Instructions execute <strong>one after another</strong>, with no concurrent operations</li>
-<li>Each instruction (arithmetic, data movement, control) and each data access takes a <strong>constant</strong> amount of time</li>
-<li>Integers and floating-point numbers occupy a word of $c \lg n$ bits for some constant $c \ge 1$, so a word can hold the value $n$ but cannot grow arbitrarily</li>
-<li>No memory hierarchy (caches, virtual memory) is modeled</li>
-</ul>
-<p><strong>Running time</strong> of an algorithm on an input: the number of instructions and data accesses executed, as a function of the <strong>input size</strong> $n$.</p>
+<h2 id="2.2-Analyzing-Algorithms">2.2 Analyzing Algorithms<a class="anchor-link" href="#2.2-Analyzing-Algorithms">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-033">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>How long does insertion sort take? Timing one run describes one program, computer and input, and says little about the next. Instead we count steps in the <u>random-access machine (RAM)</u> model: instructions run one after another, and each instruction or data access, even indexing into an array, takes constant time.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-034">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The <u>running time</u> on an input is the number of instructions and data accesses executed, a function of the <u>input size</u> $n$. As in CLRS, each execution of line $k$ costs a constant $c_k$, and $t_i$ counts how often the line-5 test runs for a given $i$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5994c03d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Running-time-of-INSERTION-SORT">Running time of INSERTION-SORT<a class="anchor-link" href="#Running-time-of-INSERTION-SORT">¶</a></h3><p>Let $t_i$ be the number of times the <strong>while</strong> loop test in line 5 is executed for that value of $i$.</p>
 <table>
 <thead>
 <tr>
@@ -8608,35 +8767,61 @@ n = 100,000,000   A:   2,000,000 s   B:  13,288 s
 </tr>
 </tbody>
 </table>
-<p>The running time is the sum of cost × times over all lines:</p>
-<p>$$\begin{aligned} T(n) = {} &amp; c_1 n + c_2(n-1) + c_4(n-1) + c_5 \textstyle\sum_{i=2}^{n} t_i \\ &amp; + c_6 \textstyle\sum_{i=2}^{n} (t_i-1) + c_7 \sum_{i=2}^{n} (t_i-1) + c_8(n-1) \end{aligned}$$</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-037">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Summing cost times count over all lines gives the running time on $n$ values:</p>
+<p>$$\begin{aligned} T(n) = {} &amp; c_1 n + c_2(n-1) + c_4(n-1) + c_5 \textstyle\sum_{i=2}^{n} t_i \\ &amp; + c_6 \textstyle\sum_{i=2}^{n} (t_i-1) + c_7 \sum_{i=2}^{n} (t_i-1) + c_8(n-1). \end{aligned}$$</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b945fc23">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Best-case-and-worst-case">Best case and worst case<a class="anchor-link" href="#Best-case-and-worst-case">¶</a></h3><ul>
-<li><strong>Best case</strong> (already sorted): the test in line 5 fails at once, $t_i = 1$, so
-$T(n) = (c_1+c_2+c_4+c_5+c_8)n - (c_2+c_4+c_5+c_8) = an + b$: a <strong>linear</strong> function of $n$.</li>
-<li><strong>Worst case</strong> (reverse sorted): each $A[i]$ is compared with every element of $A[1 : i-1]$, so $t_i = i$. Using
-$\sum_{i=2}^{n} i = \frac{n(n+1)}{2} - 1$ and $\sum_{i=2}^{n} (i-1) = \frac{n(n-1)}{2}$,
-$T(n) = an^2 + bn + c$: a <strong>quadratic</strong> function of $n$.</li>
-<li>We usually concentrate on the <strong>worst-case running time</strong>: it is an upper bound for every input, it occurs often, and the average case is often roughly as bad (here $t_i \approx i/2$ on average, still quadratic).</li>
-</ul>
+<p>In the <u>best case</u>, a sorted array, every line-5 test fails at once, so $t_i=1$ and $T(n)$ is a linear function of $n$.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=abb4bbcb">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-038">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Substituting $t_i=1$ into $T(n)$ gives</p>
+<p>$$T(n)=(c_1+c_2+c_4+c_5+c_8)n-(c_2+c_4+c_5+c_8)=an+b\qquad\text{(2.1)}$$</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-039">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In the <u>worst case</u>, a reversed array, each key passes the whole prefix, so $t_i=i$. Since $\sum_{i=2}^n i=n(n+1)/2-1$, we get $T(n)=an^2+bn+c$ (2.2), a quadratic. The cell below counts $\sum t_i$ on sorted, random and reversed lists; predict two of the columns.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=abb4bbcb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">count_tests</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
@@ -8682,27 +8867,35 @@ $T(n) = an^2 + bn + c$: a <strong>quadratic</strong> function of $n$.</li>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-041">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Sorted input gives 7, 63 and 511 tests, that is, $n-1$. Reversed input gives exactly $n(n+1)/2-1$, and random input about half of that, since a random key passes about half of the prefix. We usually study the <u>worst-case running time</u>, which <strong>guarantees</strong> that no input takes longer.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=546b6a96">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Order-of-growth">Order of growth<a class="anchor-link" href="#Order-of-growth">¶</a></h3><ul>
-<li>Keep only the <strong>leading term</strong> ($an^2$) and ignore its <strong>constant coefficient</strong>: the worst-case running time of insertion sort is $\Theta(n^2)$ ("theta of $n$-squared").</li>
-<li>One algorithm is more efficient than another if its worst-case running time has a lower order of growth.</li>
-</ul>
+<p>For growth, only the leading term $an^2$ matters, and even its constant is unimportant for large $n$. This <u>order of growth</u> is what $\Theta$ records: insertion sort has worst-case running time $\Theta(n^2)$ and best-case running time $\Theta(n)$. An algorithm with a lower worst-case order of growth is faster in the worst case for all large enough input sizes.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b3e057ea">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="The-RAM-model-applied-to-Python">The RAM model applied to Python<a class="anchor-link" href="#The-RAM-model-applied-to-Python">¶</a></h3><p><strong>The RAM model applied to Python:</strong> many one-line operations are <strong>not</strong> constant time.</p>
+<p>Counting lines works in Python only if each line really costs a constant.</p>
 <table>
 <thead>
 <tr>
@@ -8732,12 +8925,23 @@ $T(n) = an^2 + bn + c$: a <strong>quadratic</strong> function of $n$.</li>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6f68bdab">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-044">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The cell below builds a list of length $n$ with <code>insert(0, x)</code> and with <code>append(x)</code>. What does doubling $n$ do to each time?</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6f68bdab">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">timeit</span><span class="w"> </span><span class="kn">import</span> <span class="n">timeit</span>
@@ -8768,22 +8972,33 @@ $T(n) = an^2 + bn + c$: a <strong>quadratic</strong> function of $n$.</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>n =  10000: insert(0, x) 0.005 s, append 0.0001 s
-n =  20000: insert(0, x) 0.022 s, append 0.0002 s
-n =  40000: insert(0, x) 0.089 s, append 0.0004 s
+<pre>n =  10000: insert(0, x) 0.006 s, append 0.0001 s
+n =  20000: insert(0, x) 0.027 s, append 0.0003 s
+n =  40000: insert(0, x) 0.104 s, append 0.0005 s
 </pre>
 </div>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ec5b6716">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Doubling $n$ roughly quadruples the <code>insert(0, x)</code> loop (quadratic total) but only doubles the <code>append</code> loop (linear total): the code runs fine, it is just slow.</p>
+<p>Doubling $n$ roughly quadruples the <code>insert(0, x)</code> time, while the <code>append</code> times stay tiny, too close to the timer's resolution to show a clean ratio. Each insertion at the front shifts the whole list, like line 6 of insertion sort, so the first loop shifts $0+1+\dots+(n-1)=n(n-1)/2$ elements in total. The seconds vary from run to run; the quadratic trend does not.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-045">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Both programs are correct; one is simply slow. Two quizzes follow: count the shifts of insertion sort on $\langle4,2,5,1\rangle$, and count the line-5 tests on a sorted array.</p>
 </div>
 </div>
 </div>
@@ -8792,7 +9007,7 @@ n =  40000: insert(0, x) 0.089 s, append 0.0004 s
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"ram_insertion.json"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
@@ -9037,9 +9252,9 @@ n =  40000: insert(0, x) 0.089 s, append 0.0004 s
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="e5ce4711-1493-4d7b-b8a0-deaec43b8f95" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="c63037eb-e148-4b66-92a8-df23f6918200" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('e5ce4711-1493-4d7b-b8a0-deaec43b8f95');
+var element = document.getElementById('c63037eb-e148-4b66-92a8-df23f6918200');
 var questionsLSLrHjAgbQME=[{"question": "Trace INSERTION-SORT(A, 4) on $A = [4, 2, 5, 1]$. How many element shifts (A[j + 1] = A[j]) occur in total?", "type": "multiple_choice", "answers": [{"answer": "3 shifts", "correct": false, "feedback": "Element 2 shifts past 4 (1 shift) and element 1 shifts past 5, 4, and 2 (3 shifts), totaling more than 3."}, {"answer": "6 shifts", "correct": false, "feedback": "Six shifts is the worst-case maximum $4(3)/2$ for a reverse-sorted array, whereas $A$ already has 5 in place."}, {"answer": "4 shifts", "correct": true, "feedback": "Iteration $i=2$ shifts 4 once, $i=3$ performs 0 shifts, and $i=4$ shifts 5, 4, and 2, giving $1+0+3=4$ shifts."}, {"answer": "5 shifts", "correct": false, "feedback": "Element 5 requires zero shifts because $4 > 5$ is false immediately, so only 4 elements are shifted overall."}]}];
 
 if (typeof Question === 'undefined') {
@@ -10124,7 +10339,7 @@ function try_show() {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"ram_insertion.json"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
@@ -10369,9 +10584,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="d962259a-4124-4a9c-9710-104c332dc8c4" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="08cd278f-4111-4078-80c1-df8652ff74e2" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('d962259a-4124-4a9c-9710-104c332dc8c4');
+var element = document.getElementById('08cd278f-4111-4078-80c1-df8652ff74e2');
 var questionsWseOJGDZcqKR=[{"question": "INSERTION-SORT(A, n) runs on an already sorted array of $n$ distinct keys. How many times is the while loop condition evaluated?", "type": "multiple_choice", "answers": [{"answer": "$n - 1$ times", "correct": true, "feedback": "For each $i$ from $2$ to $n$, the condition $A[j] > \\text{key}$ fails on the first check, so $t_i = 1$ and $\\sum_{i=2}^{n} 1 = n - 1$."}, {"answer": "$0$ times", "correct": false, "feedback": "The outer loop still runs $n - 1$ iterations, and each iteration must evaluate the while condition once to see it is false."}, {"answer": "$n(n - 1)/2$ times", "correct": false, "feedback": "$n(n-1)/2$ is the worst-case number of shifts (lines 6\u20137). The line-5 test runs $\\sum_{i=2}^{n} t_i$ times: $n(n+1)/2 - 1$ in the worst case, and only $n - 1$ when the array is already sorted."}, {"answer": "$n \\lg n$ times", "correct": false, "feedback": "Insertion sort scans linearly backward rather than using binary splits, so its best-case check count is linear, not $n \\lg n$."}]}];
 
 if (typeof Question === 'undefined') {
@@ -11458,29 +11673,51 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.3-Designing-Algorithms">2.3 Designing Algorithms<a class="anchor-link" href="#2.3-Designing-Algorithms">¶</a></h2><p>Insertion sort is <strong>incremental</strong>. Merge sort uses <strong>divide-and-conquer</strong>: a problem is solved recursively, by applying three steps at each level of recursion.</p>
-<ul>
-<li><strong>Divide</strong> the problem into one or more subproblems that are smaller instances of the same problem.</li>
-<li><strong>Conquer</strong> the subproblems by solving them recursively.</li>
-<li><strong>Combine</strong> the subproblem solutions to form a solution to the original problem.</li>
-</ul>
-<p>For merge sort on $A[p : r]$:</p>
-<ul>
-<li><strong>Divide:</strong> split at the midpoint $q$ into $A[p : q]$ and $A[q+1 : r]$</li>
-<li><strong>Conquer:</strong> sort each subarray recursively with merge sort</li>
-<li><strong>Combine:</strong> merge the two sorted subarrays back into $A[p : r]$ with <code>MERGE(A, p, q, r)</code></li>
-</ul>
+<h2 id="2.3-Designing-Algorithms">2.3 Designing Algorithms<a class="anchor-link" href="#2.3-Designing-Algorithms">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-047">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Insertion sort is <u>incremental</u>: it grows a sorted prefix one element at a time. <u>Divide-and-conquer</u> instead solves small instances directly and larger ones in three steps: <strong>divide</strong> into smaller instances of the same problem, <strong>conquer</strong> them recursively, and <strong>combine</strong> their solutions.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-048">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><u>Merge sort</u> divides $A[p:r]$ at its midpoint $q$, sorts $A[p:q]$ and $A[q+1:r]$ recursively, and combines them with <span style="font-variant:small-caps">Merge</span>$(A,p,q,r)$. A subarray of one element is already sorted, so that is the base case.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-049">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Merging is like combining two sorted face-up piles of cards: repeatedly move the smaller top card to the output, and when one pile runs out, move the rest of the other.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=348c3927">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="The-MERGE-procedure-(lines-1%E2%80%9311)">The MERGE procedure (lines 1–11)<a class="anchor-link" href="#The-MERGE-procedure-(lines-1%E2%80%9311)">¶</a></h3><div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.8em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Merge</span>(A, p, q, r)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span>nL = q - p + 1           <span style="color:#8a8578;font-style:italic">// length of A[p : q]</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">2</span>nR = r - q               <span style="color:#8a8578;font-style:italic">// length of A[q + 1 : r]</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">3</span><b>let</b> L[0 : nL - 1] <b>and</b> R[0 : nR - 1] <b>be</b> <b>new</b> arrays</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">4</span><b>for</b> i = 0 <b>to</b> nL - 1      <span style="color:#8a8578;font-style:italic">// copy A[p : q] into L[0 : nL - 1]</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">5</span>    L[i] = A[p + i]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">6</span><b>for</b> j = 0 <b>to</b> nR - 1      <span style="color:#8a8578;font-style:italic">// copy A[q + 1 : r] into R[0 : nR - 1]</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">7</span>    R[j] = A[q + j + 1]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">8</span>i = 0                    <span style="color:#8a8578;font-style:italic">// i indexes the smallest remaining element in L</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">9</span>j = 0                    <span style="color:#8a8578;font-style:italic">// j indexes the smallest remaining element in R</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">10</span>k = p                    <span style="color:#8a8578;font-style:italic">// k indexes the location in A to fill</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">11</span><span style="color:#8a8578;font-style:italic">// As long as each of the arrays L and R contains an unmerged element,</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em"></span><span style="color:#8a8578;font-style:italic">// copy the smallest unmerged element back into A[p : r].</span></div></div>
+<div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.8em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Merge</span>(A, p, q, r)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span>nL = q - p + 1           <span style="color:#8a8578;font-style:italic">// length of A[p : q]</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">2</span>nR = r - q               <span style="color:#8a8578;font-style:italic">// length of A[q + 1 : r]</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">3</span><b>let</b> L[0 : nL - 1] <b>and</b> R[0 : nR - 1] <b>be</b> <b>new</b> arrays</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">4</span><b>for</b> i = 0 <b>to</b> nL - 1      <span style="color:#8a8578;font-style:italic">// copy A[p : q] into L[0 : nL - 1]</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">5</span>    L[i] = A[p + i]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">6</span><b>for</b> j = 0 <b>to</b> nR - 1      <span style="color:#8a8578;font-style:italic">// copy A[q + 1 : r] into R[0 : nR - 1]</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">7</span>    R[j] = A[q + j + 1]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">8</span>i = 0                    <span style="color:#8a8578;font-style:italic">// i indexes the smallest remaining element in L</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">9</span>j = 0                    <span style="color:#8a8578;font-style:italic">// j indexes the smallest remaining element in R</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">10</span>k = p                    <span style="color:#8a8578;font-style:italic">// k indexes the location in A to fill</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">11</span><span style="color:#8a8578;font-style:italic">// As long as each of the arrays L and R contains an unmerged element,</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em"></span><span style="color:#8a8578;font-style:italic">// copy the smallest unmerged element back into A[p : r].</span></div></div>
 <p>Note that the temporary arrays $L$ and $R$ are indexed from 0 in CLRS 4e.</p>
 </div>
 </div>
@@ -11492,30 +11729,107 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="The-MERGE-procedure-(lines-12%E2%80%9327)">The MERGE procedure (lines 12–27)<a class="anchor-link" href="#The-MERGE-procedure-(lines-12%E2%80%9327)">¶</a></h3><div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.8em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">12</span><b>while</b> i &lt; nL <b>and</b> j &lt; nR</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">13</span>    <b>if</b> L[i] ≤ R[j]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">14</span>        A[k] = L[i]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">15</span>        i = i + 1</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">16</span>    <b>else</b> A[k] = R[j]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">17</span>        j = j + 1</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">18</span>    k = k + 1</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">19</span><span style="color:#8a8578;font-style:italic">// Having gone through one of L and R entirely, copy the</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em"></span><span style="color:#8a8578;font-style:italic">// remainder of the other to the end of A[p : r].</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">20</span><b>while</b> i &lt; nL</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">21</span>    A[k] = L[i]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">22</span>    i = i + 1</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">23</span>    k = k + 1</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">24</span><b>while</b> j &lt; nR</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">25</span>    A[k] = R[j]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">26</span>    j = j + 1</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">27</span>    k = k + 1</div></div>
+<div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.8em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">12</span><b>while</b> i &lt; nL <b>and</b> j &lt; nR</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">13</span>    <b>if</b> L[i] ≤ R[j]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">14</span>        A[k] = L[i]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">15</span>        i = i + 1</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">16</span>    <b>else</b> A[k] = R[j]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">17</span>        j = j + 1</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">18</span>    k = k + 1</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">19</span><span style="color:#8a8578;font-style:italic">// Having gone through one of L and R entirely, copy the</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em"></span><span style="color:#8a8578;font-style:italic">// remainder of the other to the end of A[p : r].</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">20</span><b>while</b> i &lt; nL</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">21</span>    A[k] = L[i]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">22</span>    i = i + 1</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">23</span>    k = k + 1</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">24</span><b>while</b> j &lt; nR</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">25</span>    A[k] = R[j]</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">26</span>    j = j + 1</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">27</span>    k = k + 1</div></div>
 <p>MERGE runs in $\Theta(n)$ time, where $n = r - p + 1$.</p>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-050">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Lines 1–7 copy $A[p:q]$ into $L$ and $A[q+1:r]$ into $R$, and lines 8–10 start the indices: $i$ and $j$ mark the smallest element of $L$ and of $R$ not yet copied back, and $k$ marks the next position of $A$ to fill. The loop of lines 12–18 copies the smaller of $L[i]$ and $R[j]$ into $A[k]$.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-051">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>On a tie, line 13 takes the element of $L$, so equal keys keep their order. When one array is used up, lines 20–23 or 24–27 copy the rest of the other; one of these loops always runs zero times.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-053">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In CLRS Figure 2.3, <span style="font-variant:small-caps">Merge</span>$(A,9,12,16)$ gets $L=\langle2,4,6,7\rangle$ and $R=\langle1,2,3,5\rangle$. The first comparison copies 1 from $R$; the tie 2 against 2 then copies the 2 of $L$. Four more steps copy 2, 3, 4 and 5, $R$ runs out, and lines 20–23 append 6 and 7.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-054">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Each iteration of the three <strong>while</strong> loops copies one element back into $A$, and every element is copied back once. With $n=r-p+1$, they make $n$ iterations in all, and the copy loops another $n$, each step in constant time, so <span style="font-variant:small-caps">Merge</span> takes $\Theta(n)$ time.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7821b9d7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="MERGE-SORT">MERGE-SORT<a class="anchor-link" href="#MERGE-SORT">¶</a></h3><div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.92em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Merge-Sort</span>(A, p, r)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span><b>if</b> p ≥ r                        <span style="color:#8a8578;font-style:italic">// zero or one element?</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">2</span>    <b>return</b></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">3</span>q = ⌊(p + r)/2⌋           <span style="color:#8a8578;font-style:italic">// midpoint of A[p : r]</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">4</span><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Merge-Sort</span>(A, p, q)              <span style="color:#8a8578;font-style:italic">// recursively sort A[p : q]</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">5</span><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Merge-Sort</span>(A, q + 1, r)          <span style="color:#8a8578;font-style:italic">// recursively sort A[q + 1 : r]</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">6</span><span style="color:#8a8578;font-style:italic">// Merge A[p : q] and A[q + 1 : r] into A[p : r].</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">7</span><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Merge</span>(A, p, q, r)</div></div>
+<div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.92em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Merge-Sort</span>(A, p, r)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span><b>if</b> p ≥ r                        <span style="color:#8a8578;font-style:italic">// zero or one element?</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">2</span>    <b>return</b></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">3</span>q = ⌊(p + r)/2⌋           <span style="color:#8a8578;font-style:italic">// midpoint of A[p : r]</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">4</span><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Merge-Sort</span>(A, p, q)              <span style="color:#8a8578;font-style:italic">// recursively sort A[p : q]</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">5</span><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Merge-Sort</span>(A, q + 1, r)          <span style="color:#8a8578;font-style:italic">// recursively sort A[q + 1 : r]</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">6</span><span style="color:#8a8578;font-style:italic">// Merge A[p : q] and A[q + 1 : r] into A[p : r].</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">7</span><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Merge</span>(A, p, q, r)</div></div>
 <p>The initial call <code>MERGE-SORT(A, 1, n)</code> sorts the entire array $A[1 : n]$.</p>
 <p><strong>Loop invariant for MERGE</strong> (CLRS Exercise 2.3-3): at the start of each iteration of the <strong>while</strong> loop of lines 12–18, $A[p : k-1]$ contains the $k - p = i + j$ smallest elements of $L$ and $R$ in sorted order, namely $L[0 : i-1]$ and $R[0 : j-1]$; and if $i &lt; n_L$ (resp. $j &lt; n_R$), then $L[i]$ (resp. $R[j]$) is the smallest element of its array not yet copied back into $A$.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e2bfe6e9">
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-056">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><span style="font-variant:small-caps">Merge-Sort</span> returns at once if $A[p:r]$ has at most one element (line 1). Otherwise line 3 picks $q=\lfloor(p+r)/2\rfloor$, which gives halves of $\lceil n/2\rceil$ and $\lfloor n/2\rfloor$ elements, lines 4–5 sort them, and line 7 merges.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-057">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The invariant under the pseudocode shows why <span style="font-variant:small-caps">Merge</span> is correct: each step copies the smallest uncopied element, so the filled prefix $A[p:k-1]$ stays sorted and holds the smallest elements. The proof (CLRS Exercise 2.3-3) is in the skipped cells.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-058">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The cells below define <code>merge</code> and <code>merge_sort</code>, with inclusive 0-indexed bounds, and sort CLRS's Figure 2.4 input $\langle12,3,7,9,14,6,11,2\rangle$ by the call <code>merge_sort(A, 0, len(A) - 1)</code>.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e2bfe6e9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">merge</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
@@ -11543,7 +11857,7 @@ function try_show() {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">merge_sort</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
@@ -11583,16 +11897,16 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="A-midpoint-that-never-shrinks">A midpoint that never shrinks<a class="anchor-link" href="#A-midpoint-that-never-shrinks">¶</a></h3><p>Rounding the midpoint <strong>up</strong>: when $r = p + 1$ it gives $q = r$, so <code>merge_sort(A, p, q)</code> repeats the same call. Every recursive call must be on a <strong>strictly smaller</strong> subproblem.</p>
+<p>The output $\langle2,3,6,7,9,11,12,14\rangle$ is the last row of CLRS Figure 2.4. Now a small change: what if line 3 rounded <strong>up</strong>, $q=\lceil(p+r)/2\rceil$? When $r=p+1$ this gives $q=r$, so line 4 repeats the same call on a subarray that did not shrink. Watch what the cell below raises on $\langle2,1\rangle$.</p>
 </div>
 </div>
 </div>
-</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_raises-exception" id="cell-id=84d525cd">
+</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_raises-exception" id="cell-id=84d525cd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">merge_sort_bug</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
@@ -11628,80 +11942,91 @@ function try_show() {
 </div>
 </div>
 </div>
-</div></div></section><section>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-066">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Python raises <code>RecursionError</code>: <code>merge_sort_bug(A, 0, 1)</code> calls itself with the same arguments until the stack overflows. Every recursive call must be on a <strong>strictly smaller</strong> subproblem, and rounding down guarantees that.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=85075d5b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Analyzing-merge-sort">Analyzing merge sort<a class="anchor-link" href="#Analyzing-merge-sort">¶</a></h3><p>Let $T(n)$ be the worst-case running time on $n$ elements. Dividing takes $\Theta(1)$, conquering two subproblems of size $n/2$ takes $2T(n/2)$, merging takes $\Theta(n)$:</p>
-<p>$$T(n) = \begin{cases} \Theta(1) &amp; \text{if } n = 1, \\ 2T(n/2) + \Theta(n) &amp; \text{if } n &gt; 1. \end{cases}$$</p>
-<p><strong>Recursion tree</strong> (CLRS Figure 2.5): assume $n$ is an exact power of 2, $T(1) = c_1$, and dividing plus merging $n$ elements costs $c_2 n$:</p>
-<table>
-<thead>
-<tr>
-<th>level</th>
-<th>subproblems</th>
-<th>size of each</th>
-<th>cost of the level</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0</td>
-<td>1</td>
-<td>$n$</td>
-<td>$c_2 n$</td>
-</tr>
-<tr>
-<td>1</td>
-<td>2</td>
-<td>$n/2$</td>
-<td>$c_2 n$</td>
-</tr>
-<tr>
-<td>$\vdots$</td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>$\lg n - 1$</td>
-<td>$n/2$</td>
-<td>2</td>
-<td>$c_2 n$</td>
-</tr>
-<tr>
-<td>$\lg n$ (leaves)</td>
-<td>$n$</td>
-<td>1</td>
-<td>$c_1 n$</td>
-</tr>
-</tbody>
-</table>
-<p>$\lg n$ internal levels cost $c_2 n$ each and the leaves cost $c_1 n$: $T(n) = c_2 n \lg n + c_1 n = \Theta(n \lg n)$. (Week 2 makes this rigorous.)</p>
+<p>The halving also gives the running time. Let $T(n)$ be the worst case on $n$ elements: dividing takes $\Theta(1)$, the two halves $2T(n/2)$, and merging $\Theta(n)$, so we get the <u>recurrence</u></p>
+<p>$$T(n)=2T(n/2)+\Theta(n)\qquad\text{(2.3)}$$</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-067">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>To solve it, let $n$ be a power of 2, $T(1)=c_1$, and divide-plus-merge cost $c_2n$. In the <u>recursion tree</u> of CLRS Figure 2.5, level $i$ has $2^i$ nodes costing $c_2n/2^i$ each, so every level above the leaves costs $c_2n$, and the $n$ leaves cost $c_1$ each.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-068">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>With $\lg n$ levels above the leaves, the total is</p>
+<p>$$T(n)=c_2n\lg n+c_1n=\Theta(n\lg n).$$</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-069">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Merge sort trades insertion sort's factor $n$ for a factor $\lg n$, a good trade; Lecture 2 makes this rigorous.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=39ad0078">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Insertion-sort-vs.-merge-sort-in-practice">Insertion sort vs. merge sort in practice<a class="anchor-link" href="#Insertion-sort-vs.-merge-sort-in-practice">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d01_comparisons.png" width="560"/>
-<p>Key comparisons on random input (script: <code>tools/figs/d01.py</code>). At $n = 1000$: about 250,000 for insertion sort ($\approx n^2/4$) versus about 8,700 for merge sort ($\approx n \lg n$).</p>
+<img alt="No description has been provided for this image" src="imgs/d01_comparisons.png" width="560"/>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2fb5ac97">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-072">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Key comparisons on random input: at $n=1000$, insertion sort makes 249,578, close to $n^2/4$, and merge sort 8,757. Two quizzes follow, on the invariants of insertion sort and of <span style="font-variant:small-caps">Merge</span>.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2fb5ac97">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"loop_invariant.json"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
@@ -11946,9 +12271,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="e60d7baf-4e8f-400f-bad6-a465cbfe7380" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="6c41c707-a0de-4290-a6f8-058bc7b01a42" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('e60d7baf-4e8f-400f-bad6-a465cbfe7380');
+var element = document.getElementById('6c41c707-a0de-4290-a6f8-058bc7b01a42');
 var questionsdZFuCJeGNfIG=[{"question": "Suppose we state INSERTION-SORT's loop invariant as only: \"At iteration $i$, $A[1 : i - 1]$ is sorted.\" Why is this insufficient?", "type": "multiple_choice", "answers": [{"answer": "It fails initialization because $A[1 : 1]$ is not sorted.", "correct": false, "feedback": "A single-element subarray $A[1 : 1]$ is trivially sorted, so initialization still holds."}, {"answer": "It omits that $A[1 : i - 1]$ must contain the elements originally in $A[1 : i - 1]$.", "correct": true, "feedback": "Without preserving the original elements, an algorithm that overwrote $A[1 : n]$ with zeros would satisfy the invariant yet fail to sort."}, {"answer": "It fails maintenance whenever key is smaller than $A[1]$.", "correct": false, "feedback": "Inserting key at position 1 still leaves $A[1 : i]$ sorted, so maintenance of the weaker claim still holds."}, {"answer": "It cannot be used with 1-indexed arrays in CLRS pseudocode.", "correct": false, "feedback": "Indexing convention has nothing to do with the missing permutation requirement."}]}];
 
 if (typeof Question === 'undefined') {
@@ -13033,7 +13358,7 @@ function try_show() {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"loop_invariant.json"</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
@@ -13278,9 +13603,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="f6bf1d1c-feb0-4296-b2dd-9f6aef524d92" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="1e298e92-e2a0-4019-a66a-94704c3b4a3a" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('f6bf1d1c-feb0-4296-b2dd-9f6aef524d92');
+var element = document.getElementById('1e298e92-e2a0-4019-a66a-94704c3b4a3a');
 var questionsabnLEesanNLe=[{"question": "In MERGE(A, p, q, r), what does the main while loop invariant assert about $A[p : k - 1]$ before each iteration?", "type": "multiple_choice", "answers": [{"answer": "$A[p : k - 1]$ contains all elements of $L$ followed by all elements of $R$.", "correct": false, "feedback": "Elements from $L$ and $R$ are interleaved by value, not concatenated in separate blocks."}, {"answer": "Subarrays $L$ and $R$ have the same number of uncopied elements remaining.", "correct": false, "feedback": "Elements may be drawn repeatedly from one subarray, so remaining lengths can differ arbitrarily."}, {"answer": "$A[p : k - 1]$ holds the $k - p$ smallest elements of $L$ and $R$ in sorted order.", "correct": true, "feedback": "Together with $L[i]$ and $R[j]$ being the smallest uncopied elements of $L$ and $R$, this ensures the next chosen element extends the sorted prefix."}, {"answer": "The entire subarray $A[p : r]$ is already sorted before the loop starts.", "correct": false, "feedback": "Only the two halves $A[p : q]$ and $A[q + 1 : r]$ are individually sorted beforehand."}]}];
 
 if (typeof Question === 'undefined') {
@@ -14367,57 +14692,150 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.1-O-notation,-%CE%A9-notation,-and-%CE%98-notation">3.1 O-notation, Ω-notation, and Θ-notation<a class="anchor-link" href="#3.1-O-notation,-%CE%A9-notation,-and-%CE%98-notation">¶</a></h2><p>Asymptotic notation characterizes how a running time grows, ignoring constant factors and lower-order terms. Informally:</p>
-<ul>
-<li><strong>O-notation</strong> gives an asymptotic <strong>upper bound</strong>: $7n^3 + 100n^2 - 20n + 6$ is $O(n^3)$ (and also $O(n^4)$, $O(n^5)$, …)</li>
-<li><strong>Ω-notation</strong> gives an asymptotic <strong>lower bound</strong>: the same function is $\Omega(n^3)$ (and also $\Omega(n^2)$, $\Omega(n)$, …)</li>
-<li><strong>Θ-notation</strong> gives an asymptotically <strong>tight bound</strong>: the function is $\Theta(n^3)$, because it is both $O(n^3)$ and $\Omega(n^3)$</li>
-</ul>
-<p><strong>Insertion sort:</strong> every input takes $O(n^2)$ time; the worst case takes $\Omega(n^2)$ time; so the <strong>worst-case</strong> running time is $\Theta(n^2)$. The best case is $\Theta(n)$, so it is <strong>not</strong> correct to say "insertion sort runs in $\Theta(n^2)$ time" for every input.</p>
+<h2 id="3.1-O-notation,-%CE%A9-notation,-and-%CE%98-notation">3.1 O-notation, Ω-notation, and Θ-notation<a class="anchor-link" href="#3.1-O-notation,-%CE%A9-notation,-and-%CE%98-notation">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-074">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><u>Asymptotic notation</u> makes precise how Chapter 2 reduced $an^2+bn+c$ to $\Theta(n^2)$. For $f(n)=7n^3+100n^2-20n+6$, <u>$O$</u> gives an <strong>upper bound</strong>, $f(n)=O(n^3)$, and also $O(n^4)$; <u>$\Omega$</u> gives a <strong>lower bound</strong>, $f(n)=\Omega(n^3)$, and also $\Omega(n^2)$.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-075">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><u>$\Theta$</u> gives a <strong>tight bound</strong>, both at once: $f(n)=\Theta(n^3)$. Insertion sort makes $n-1$ outer iterations of fewer than $n$ inner ones, so it is $O(n^2)$ on every input.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-076">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>A worst-case $\Omega(n^2)$ bound needs one bad input per size: if the $n/3$ largest values come first, each must cross the middle third: at least $n^2/9$ shifts (CLRS Figure 3.1). So the <strong>worst case</strong> is $\Theta(n^2)$; sorted input takes $\Theta(n)$.</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3e931c58">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.2-Asymptotic-Notation:-Formal-Definitions">3.2 Asymptotic Notation: Formal Definitions<a class="anchor-link" href="#3.2-Asymptotic-Notation:-Formal-Definitions">¶</a></h2><p>$O(g(n)) = \{ f(n) :$ there exist positive constants $c$ and $n_0$ such that $0 \le f(n) \le c\,g(n)$ for all $n \ge n_0 \}$</p>
-<p>$\Omega(g(n)) = \{ f(n) :$ there exist positive constants $c$ and $n_0$ such that $0 \le c\,g(n) \le f(n)$ for all $n \ge n_0 \}$</p>
-<p>$\Theta(g(n)) = \{ f(n) :$ there exist positive constants $c_1$, $c_2$, and $n_0$ such that $0 \le c_1 g(n) \le f(n) \le c_2 g(n)$ for all $n \ge n_0 \}$</p>
-<img alt="No description has been provided for this image" src="imgs/d01_theta.png" width="400"/>
-<p><strong>Theorem 3.1.</strong> For any two functions $f(n)$ and $g(n)$, we have $f(n) = \Theta(g(n))$ if and only if $f(n) = O(g(n))$ and $f(n) = \Omega(g(n))$.</p>
+<h2 id="3.2-Asymptotic-Notation:-Formal-Definitions">3.2 Asymptotic Notation: Formal Definitions<a class="anchor-link" href="#3.2-Asymptotic-Notation:-Formal-Definitions">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-080">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Formally, each notation is a <strong>set</strong> of functions. In the definitions below, $c$, $c_1$, $c_2$ and $n_0$ are positive constants, and each inequality needs to hold only from $n_0$ on.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-081">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>$$O(g(n))=\{f(n):\ \exists\,c,n_0 \text{ with } 0\le f(n)\le c\,g(n) \text{ for all } n\ge n_0\},$$</p>
+<p>$$\Omega(g(n))=\{f(n):\ \exists\,c,n_0 \text{ with } 0\le c\,g(n)\le f(n) \text{ for all } n\ge n_0\},$$</p>
+<p>$$\Theta(g(n))=\{f(n):\ \exists\,c_1,c_2,n_0 \text{ with } 0\le c_1g(n)\le f(n)\le c_2g(n) \text{ for all } n\ge n_0\}.$$</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-082">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Before $n_0$ anything may happen. We write $f(n)=O(g(n))$ to mean membership. <strong>Theorem 3.1:</strong> $f(n)=\Theta(g(n))$ if and only if $f(n)=O(g(n))$ and $f(n)=\Omega(g(n))$; so we may prove the two bounds separately, with different constants.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-084">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<img alt="No description has been provided for this image" src="imgs/d01_theta.png" width="400"/>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-085">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The picture shows $f(n)=\Theta(g(n))$: from $n_0$ on, $f$ stays between $c_1g(n)$ and $c_2g(n)$, while to the left of $n_0$ it may cross either bound.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=12b4e2ca">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Using-the-definitions">Using the definitions<a class="anchor-link" href="#Using-the-definitions">¶</a></h3><p><strong>Claim:</strong> $3n^2 + 100n = \Theta(n^2)$.</p>
-<ul>
-<li>Lower bound: $3n^2 \le 3n^2 + 100n$ for all $n \ge 1$, so take $c_1 = 3$.</li>
-<li>Upper bound: $3n^2 + 100n \le 4n^2 \iff 100n \le n^2 \iff n \ge 100$, so take $c_2 = 4$, $n_0 = 100$.</li>
-</ul>
-<p><strong>Claim:</strong> $n^3 \ne O(n^2)$.</p>
-<ul>
-<li>Suppose $n^3 \le c\,n^2$ for all $n \ge n_0$. Dividing by $n^2$ gives $n \le c$ for all $n \ge n_0$, which is impossible for $n &gt; \max(c, n_0)$.</li>
-</ul>
-<p>A numerical check is <strong>not</strong> a proof, but it helps catch wrong constants:</p>
+<p>Let us prove $3n^2+100n=\Theta(n^2)$. The lower bound $3n^2\le3n^2+100n$ holds for all $n\ge1$, so $c_1=3$. For the upper bound with $c_2=4$ we need $100n\le n^2$, which holds exactly when $n\ge100$; so $n_0=100$ works.</p>
 </div>
 </div>
 </div>
-</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1ea96212">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-086">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Not every function fits under $n^2$. If $n^3\le cn^2$ for all $n\ge n_0$, then $n\le c$ for all $n\ge n_0$, which fails for $n&gt;\max(c,n_0)$; so $n^3\ne O(n^2)$.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-087">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>A numerical check is not a proof, but it catches wrong constants quickly. The cell tests our constants for $100\le n&lt;100{,}000$ and finds the last $n$ below 200 where $4n^2$ fails.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1ea96212">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">n</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">n</span>
@@ -14444,6 +14862,28 @@ last n that fails: 99
 </div>
 </div>
 </div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-088">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The bounds hold on the whole range, and the last failure is at $n=99$, so $n_0=100$ is the smallest threshold for $c_2=4$. Only the algebra covers every $n\ge100$, but a failure would have exposed wrong constants at once.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-089">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>State running times precisely without overstating them. Insertion sort's <strong>worst-case</strong> running time is $\Theta(n^2)$, but "insertion sort runs in $\Theta(n^2)$ time" is <strong>wrong</strong>, because sorted input takes $\Theta(n)$. "It runs in $O(n^2)$ time" is correct, and merge sort runs in $\Theta(n\lg n)$ time on every input.</p>
+</div>
+</div>
+</div>
 </div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1c6ee84b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -14451,9 +14891,7 @@ last n that fails: 99
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="o-notation-and-%CF%89-notation">o-notation and ω-notation<a class="anchor-link" href="#o-notation-and-%CF%89-notation">¶</a></h3><p>$o(g(n)) = \{ f(n) :$ for <strong>any</strong> positive constant $c &gt; 0$, there exists a constant $n_0 &gt; 0$ such that $0 \le f(n) &lt; c\,g(n)$ for all $n \ge n_0 \}$</p>
-<p>$\omega(g(n)) = \{ f(n) :$ for <strong>any</strong> positive constant $c &gt; 0$, there exists a constant $n_0 &gt; 0$ such that $0 \le c\,g(n) &lt; f(n)$ for all $n \ge n_0 \}$</p>
-<p>Equivalently (when the limit exists): $f(n) = o(g(n)) \iff \lim_{n \to \infty} \frac{f(n)}{g(n)} = 0$ and $f(n) = \omega(g(n)) \iff \lim_{n \to \infty} \frac{f(n)}{g(n)} = \infty$.</p>
+<h3 id="o-notation-and-%CF%89-notation">o-notation and ω-notation<a class="anchor-link" href="#o-notation-and-%CF%89-notation">¶</a></h3><p>$2n^2=O(n^2)$ is tight, but $2n=O(n^2)$ is not. <u>$o$-notation</u> marks non-tight upper bounds: $f(n)=o(g(n))$ if for <strong>every</strong> $c&gt;0$, not just some, $0\le f(n)&lt;cg(n)$ from some $n_0$ on. So $2n=o(n^2)$ but $2n^2\ne o(n^2)$. Symmetrically, <u>$\omega$-notation</u> requires $0\le cg(n)&lt;f(n)$ for every $c&gt;0$: $n^2/2=\omega(n)$, but $n^2/2\ne\omega(n^2)$.</p>
 <table>
 <thead>
 <tr>
@@ -14476,45 +14914,171 @@ last n that fails: 99
 </tr>
 </tbody>
 </table>
-<p>Unlike real numbers, not all functions are asymptotically comparable: $n$ and $n^{1 + \sin n}$ are neither $O$ nor $\Omega$ of each other.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-093">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>For asymptotically positive $f$ and $g$, $f=o(g)$ is equivalent to $\lim_{n\to\infty}f(n)/g(n)=0$, and $f=\omega(g)$ to $\lim_{n\to\infty}f(n)/g(n)=\infty$. Unlike numbers, $n$ and $n^{1+\sin n}$ are not comparable at all.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c4cd4995">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Common-mistakes">Common mistakes<a class="anchor-link" href="#Common-mistakes">¶</a></h3><ol>
-<li>"$O$ means worst case." No: $O$, $\Omega$, $\Theta$ bound <strong>functions</strong>. The worst-case, best-case, and average-case running times are three different functions, and each can be bounded with any notation.</li>
-<li>"$2^{n+1} = \Theta(2^n)$, so $2^{2n} = \Theta(2^n)$." No: $2^{n+1} = 2 \cdot 2^n$, but $2^{2n} / 2^n = 2^n \to \infty$. Constants in an <strong>exponent</strong> matter.</li>
-<li>"$\log_2 n$ and $\log_{10} n$ have different growth." No: $\log_b n = \frac{\lg n}{\lg b}$, so the base is just a constant factor and we write $\lg n$ or $O(\log n)$.</li>
-<li>"$O(n) = O(n^2)$, so $O(n^2) = O(n)$." The equal sign means <strong>membership</strong> (or inclusion), read left to right only.</li>
-</ol>
+<h3 id="Common-mistakes">Common mistakes<a class="anchor-link" href="#Common-mistakes">¶</a></h3><p><strong>"$O$ means worst case."</strong> No: $O$, $\Omega$ and $\Theta$ bound <strong>functions</strong>, and the worst, best and average cases are three functions, each boundable by any notation.</p>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-096">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>"$2^{n+1}=\Theta(2^n)$, so $2^{2n}=\Theta(2^n)$."</strong> The first holds, since $2^{n+1}=2\cdot2^n$, but $2^{2n}/2^n=2^n\to\infty$: a constant factor in the <strong>exponent</strong> matters.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-097">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>"$\log_2n$ and $\log_{10}n$ grow differently."</strong> No: $\log_bn=\lg n/\lg b$, so the base is only a constant factor, and we write $\lg n$.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-098">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>"$O(n)=O(n^2)$, so $O(n^2)=O(n)$."</strong> The equal sign means membership or inclusion and reads left to right only.</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=496b70d4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.3-Standard-Notations-and-Common-Functions">3.3 Standard Notations and Common Functions<a class="anchor-link" href="#3.3-Standard-Notations-and-Common-Functions">¶</a></h2><img alt="No description has been provided for this image" src="imgs/d01_growth.png" width="640"/>
+<h2 id="3.3-Standard-Notations-and-Common-Functions">3.3 Standard Notations and Common Functions<a class="anchor-link" href="#3.3-Standard-Notations-and-Common-Functions">¶</a></h2>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-099">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Running times are built from a few standard functions. A <u>polynomial</u> of degree $d$ with positive leading coefficient is $\Theta(n^d)$. Exponentials beat polynomials, and polynomials beat polylogarithms.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-100">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>For real constants $a&gt;1$ and $b$, and then for any $a&gt;0$,</p>
+<p>$$n^b=o(a^n)\quad\text{(3.13)},\qquad \lg^bn=o(n^a)\quad\text{(3.24)}.$$</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-101">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Changing the base of a logarithm changes it only by a constant factor, $\log_ba=\log_ca/\log_cb$ (3.19), and floors and ceilings satisfy $x-1&lt;\lfloor x\rfloor\le x\le\lceil x\rceil&lt;x+1$ (3.2).</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-104">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<img alt="No description has been provided for this image" src="imgs/d01_growth.png" width="640"/>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-105">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Five common running times on a logarithmic scale up to $n=40$: already there $2^n$ exceeds $10^{12}$, while $n^2$ is only 1600.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-106">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Finally, $n!\le n^n$, and <u>Stirling's approximation</u> $n!=\sqrt{2\pi n}\,(n/e)^n(1+\Theta(1/n))$ (3.25) gives $\lg(n!)=\Theta(n\lg n)$ (3.28), which returns in the lower bound for comparison sorting.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-107">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Together, each function below is $o$ of the next:</p>
 <p>$$1 \;&lt;\; \lg \lg n \;&lt;\; \lg n \;&lt;\; \lg^2 n \;&lt;\; \sqrt{n} \;&lt;\; n \;&lt;\; n \lg n \;&lt;\; n^2 \;&lt;\; n^3 \;&lt;\; 2^n \;&lt;\; n! \;&lt;\; n^n$$</p>
-<p>(each function is $o$ of the next). Two facts used all semester: $\lg(n!) = \Theta(n \lg n)$ (from Stirling's approximation), and $n^b = o(a^n)$ for any constants $a &gt; 1$, $b$.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8e0ad975">
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-108">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The two quizzes target the "$O$ means worst case" misconception and the placement of $n^{\lg\lg n}=2^{\lg n\cdot\lg\lg n}$ in such a chain.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8e0ad975">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"asymptotic.json"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
@@ -14759,9 +15323,9 @@ last n that fails: 99
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="8152634c-c6e7-487d-a7b8-9867f88ed1ab" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="e249b301-e159-4302-b62d-cb3bb720e112" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('8152634c-c6e7-487d-a7b8-9867f88ed1ab');
+var element = document.getElementById('e249b301-e159-4302-b62d-cb3bb720e112');
 var questionsSOJVHfaZszVJ=[{"question": "A student claims: \"Merge sort is $O(n \\lg n)$, and $O$ always means worst-case running time.\" What is wrong with this claim?", "type": "multiple_choice", "answers": [{"answer": "$O$ always refers to best-case running time, while $\\Omega$ refers to worst-case.", "correct": false, "feedback": "Neither $O$ nor $\\Omega$ is tied to best-case or worst-case inputs; both bound arbitrary functions asymptotically."}, {"answer": "Merge sort's worst-case running time is $\\Theta(n^2)$, not $O(n \\lg n)$.", "correct": false, "feedback": "Merge sort runs in $\\Theta(n \\lg n)$ time in all cases, including the worst case."}, {"answer": "$O$ denotes an asymptotic upper bound on any function (best, average, or worst case), not specifically worst case.", "correct": true, "feedback": "For instance, insertion sort's best-case time is $O(n)$ and its worst-case time is $\\Omega(n^2)$; upper/lower bounds are orthogonal to input cases."}, {"answer": "Asymptotic notation cannot be applied to worst-case running time at all.", "correct": false, "feedback": "We routinely express worst-case running times using $O$, $\\Omega$, and $\\Theta$."}]}];
 
 if (typeof Question === 'undefined') {
@@ -15846,7 +16410,7 @@ function try_show() {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"asymptotic.json"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
@@ -16091,9 +16655,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="9868f074-3380-4417-9d97-48d06c560aa5" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="4b2cfd9b-9747-486d-8add-a285c20b0191" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('9868f074-3380-4417-9d97-48d06c560aa5');
+var element = document.getElementById('4b2cfd9b-9747-486d-8add-a285c20b0191');
 var questionsnedYMyxlGcef=[{"question": "Which ordering lists the functions strictly from slowest to fastest growth, so each function is $o$ of the next?", "type": "multiple_choice", "answers": [{"answer": "$\\sqrt{n},\\; \\lg^2 n,\\; n^2,\\; n^{\\lg \\lg n},\\; 2^n$", "correct": false, "feedback": "Any positive power of $n$ grows faster than any polylogarithmic function, so $\\lg^2 n = o(\\sqrt{n})$."}, {"answer": "$\\lg^2 n,\\; \\sqrt{n},\\; n^{\\lg \\lg n},\\; n^2,\\; 2^n$", "correct": false, "feedback": "Since $\\lg \\lg n \\to \\infty$, $n^{\\lg \\lg n}$ eventually exceeds $n^2$ and every fixed polynomial."}, {"answer": "$\\lg^2 n,\\; \\sqrt{n},\\; n^2,\\; 2^n,\\; n^{\\lg \\lg n}$", "correct": false, "feedback": "Taking $\\lg$ gives $(\\lg n)(\\lg \\lg n)$ versus $n$, so $n^{\\lg \\lg n} = o(2^n)$."}, {"answer": "$\\lg^2 n,\\; \\sqrt{n},\\; n^2,\\; n^{\\lg \\lg n},\\; 2^n$", "correct": true, "feedback": "Polylogarithmic $<$ polynomial $<$ superpolynomial $n^{\\lg \\lg n}$ $<$ exponential $2^n$, with every consecutive ratio going to 0."}]}];
 
 if (typeof Question === 'undefined') {
@@ -17180,13 +17744,7 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="25.2-The-Stable-Marriage-Problem">25.2 The Stable-Marriage Problem<a class="anchor-link" href="#25.2-The-Stable-Marriage-Problem">¶</a></h2><p>$n$ women and $n$ men; each person ranks everyone of the other group. A <strong>matching</strong> pairs each woman with exactly one man.</p>
-<ul>
-<li>A <strong>blocking pair</strong> is a woman $w$ and a man $m$ who are <strong>not</strong> matched to each other, but $w$ prefers $m$ to her partner and $m$ prefers $w$ to his partner.</li>
-<li>A <strong>stable matching</strong> is a matching that has no blocking pair.</li>
-</ul>
-<p>Applications: the National Resident Matching Program (doctors and hospitals), school admissions (KT 1.1 tells it as companies and applicants).</p>
-<p><strong>Questions:</strong> Does a stable matching always exist? How do we find one efficiently?</p>
+<h2 id="25.2-The-Stable-Marriage-Problem">25.2 The Stable-Marriage Problem<a class="anchor-link" href="#25.2-The-Stable-Marriage-Problem">¶</a></h2>
 </div>
 </div>
 </div>
@@ -17197,7 +17755,29 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="The-CLRS-example">The CLRS example<a class="anchor-link" href="#The-CLRS-example">¶</a></h3><table>
+<p>Our last problem asks for a fair pairing. In the <u>stable-marriage problem</u> (CLRS 25.2; KT 1.1), $n$ women and $n$ men each rank everyone on the other side. A <u>matching</u> is a one-to-one pairing of the $n$ women with the $n$ men. A woman $w$ and a man $m$ not matched to each other form a <u>blocking pair</u> if each prefers the other to their own partner.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-110">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>A <u>stable matching</u> has no blocking pair. The National Resident Matching Program solves a version of this problem for doctors and hospitals. Does a stable matching always exist, and can we find one without trying all $n!$ matchings?</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-111">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<table>
 <thead>
 <tr>
 <th></th>
@@ -17233,31 +17813,104 @@ function try_show() {
 </tr>
 </tbody>
 </table>
-<ul>
-<li>Stable (and here unique): Lacey–Brent, Wanda–Hank, Karen–Davis, Emma–Oscar</li>
-<li>Replace the last two pairs by Emma–Davis and Karen–Oscar: then <strong>Karen and Davis</strong> block it (Karen prefers Davis to Oscar, Davis prefers Karen to Emma)</li>
-</ul>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-112">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Lacey–Brent, Wanda–Hank, Karen–Davis, Emma–Oscar is stable: Karen prefers Brent and Hank to Davis, but they prefer their own partners.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-113">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Gale and Shapley's idea: a free woman proposes to the best man she has not yet asked. A free man accepts; an engaged man trades up if he prefers her, freeing his partner. Women move down their lists, while men only improve.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b0b81e00">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="The-Gale%E2%80%93Shapley-algorithm-(woman-oriented)">The Gale–Shapley algorithm (woman-oriented)<a class="anchor-link" href="#The-Gale%E2%80%93Shapley-algorithm-(woman-oriented)">¶</a></h3><div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.78em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Gale-Shapley</span>(men, women, rankings)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span>assign <b>each</b> woman <b>and</b> man as free</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">2</span><b>while</b> some woman w is free</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">3</span>    <b>let</b> m <b>be</b> the first man on w's ranked list <b>to</b> whom she has <b>not</b> proposed</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">4</span>    <b>if</b> m is free</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">5</span>        w <b>and</b> m become engaged <b>to</b> <b>each</b> other (<b>and</b> <b>not</b> free)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">6</span>    <b>elseif</b> m ranks w higher than the woman w' he is currently engaged <b>to</b></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">7</span>        m breaks the engagement <b>to</b> w', who becomes free</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">8</span>        w <b>and</b> m become engaged <b>to</b> <b>each</b> other (<b>and</b> <b>not</b> free)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">9</span>    <b>else</b> m rejects w, with w remaining free</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">10</span><b>return</b> the stable matching consisting of the engaged pairs</div></div>
+<div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.78em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Gale-Shapley</span>(men, women, rankings)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span>assign <b>each</b> woman <b>and</b> man as free</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">2</span><b>while</b> some woman w is free</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">3</span>    <b>let</b> m <b>be</b> the first man on w's ranked list <b>to</b> whom she has <b>not</b> proposed</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">4</span>    <b>if</b> m is free</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">5</span>        w <b>and</b> m become engaged <b>to</b> <b>each</b> other (<b>and</b> <b>not</b> free)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">6</span>    <b>elseif</b> m ranks w higher than the woman w' he is currently engaged <b>to</b></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">7</span>        m breaks the engagement <b>to</b> w', who becomes free</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">8</span>        w <b>and</b> m become engaged <b>to</b> <b>each</b> other (<b>and</b> <b>not</b> free)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">9</span>    <b>else</b> m rejects w, with w remaining free</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">10</span><b>return</b> the stable matching consisting of the engaged pairs</div></div>
 <p>Any free woman may be chosen in line 2. The man-oriented version reverses the roles (KT 1.1 presents that version).</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=75f4e6e0">
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-115">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Line 1 makes everyone free. While some woman $w$ is free (line 2), she proposes to the first man $m$ on her list she has not asked (line 3). A free $m$ accepts (lines 4–5). If $m$ prefers $w$ to his partner $w'$, he frees $w'$ and takes $w$ (lines 6–8); otherwise he rejects $w$ (line 9).</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-116">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Line 10 returns the engaged pairs. Line 2 may pick <strong>any</strong> free woman, so many executions are possible; we will see that they all return the same matching.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-117">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In the execution CLRS lists, Wanda gets Brent and Emma gets Davis. Brent then trades Wanda for Lacey and rejects Karen, who gets Hank until Hank trades her for Wanda.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-118">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Karen takes Davis from Emma, who ends with Oscar: nine proposals. The animation replays this, then a second instance with each side proposing.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-119">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Our Python version precomputes <code>rank[m][w]</code>, the position of $w$ on the list of $m$, so line 6 takes constant time; a <code>deque</code> holds the free women. The second cell runs it and checks for blocking pairs by brute force.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=75f4e6e0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">load_anim</span><span class="p">(</span><span class="s2">"d01-gs"</span><span class="p">)</span>
@@ -17825,7 +18478,7 @@ function try_show() {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
@@ -17857,7 +18510,7 @@ function try_show() {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">women</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Wanda"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Brent"</span><span class="p">,</span> <span class="s2">"Hank"</span><span class="p">,</span> <span class="s2">"Oscar"</span><span class="p">,</span> <span class="s2">"Davis"</span><span class="p">],</span>
@@ -17899,37 +18552,66 @@ blocking pairs: []
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-122">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The program prints the CLRS matching, and <code>blocking_pairs</code> finds no blocking pair. Its deque, however, lets Wanda reach Hank before Karen does, so its execution differs from the CLRS trace, yet it also makes nine proposals and returns the same matching.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-123">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Each woman proposes to each man at most once, so there are at most $n^2$ iterations. Building the rank table takes $\Theta(n^2)$ time once, and with it each iteration takes $O(1)$ time, which proves <strong>Corollary 25.10</strong>: Gale-Shapley runs in $O(n^2)$ time. Without the table, line 6 would scan a list in $O(n)$ time.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=612bea58">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Theorem-25.9:-GALE-SHAPLEY-always-terminates-and-returns-a-stable-matching">Theorem 25.9: GALE-SHAPLEY always terminates and returns a stable matching<a class="anchor-link" href="#Theorem-25.9:-GALE-SHAPLEY-always-terminates-and-returns-a-stable-matching">¶</a></h3><ul>
-<li><strong>Termination.</strong> Each of the $n$ women goes through her ranking of the $n$ men in order, so there are at most $n^2$ iterations. If some woman stayed free, she would have been rejected by every man; a man rejects only when engaged, and once engaged a man stays engaged, so all $n$ men, hence all $n$ women, would be engaged: a contradiction.</li>
-<li><strong>Stability.</strong> Once a man is engaged he stays engaged, and he breaks an engagement only for a woman he prefers. Suppose $w$ is matched with $m$ but prefers $m'$. Then $w$ proposed to $m'$ before $m$, and $m'$ either rejected her or later broke the engagement, each time for a woman he prefers to $w$. So $m'$ prefers his final partner to $w$, and $(w, m')$ is not a blocking pair.</li>
-</ul>
-<p><strong>Running time:</strong> $O(n^2)$ with a precomputed rank table (as in <code>rank[m][w]</code> above) so each comparison in line 6 is $O(1)$.</p>
+<h3 id="Correctness">Correctness<a class="anchor-link" href="#Correctness">¶</a></h3><p><strong>Theorem 25.9.</strong> <span style="font-variant:small-caps">Gale-Shapley</span> terminates and returns a stable matching. A free woman never runs out of men to ask: if all $n$ men had rejected her, all would be engaged, since only engaged men reject and they stay engaged, and then no woman would be free.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-126">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>For stability, suppose $w$ ends with $m$ but prefers $m'$. She asked $m'$ earlier and he turned her down for someone he prefers. Men only trade up, so $m'$ ends with a woman he prefers to $w$.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2751c448">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Stable-matchings-need-not-be-unique">Stable matchings need not be unique<a class="anchor-link" href="#Stable-matchings-need-not-be-unique">¶</a></h3><p>CLRS example: Monica, Phoebe, Rachel and Chandler, Joey, Ross have <strong>three</strong> stable matchings. The woman-oriented algorithm gives every woman her first choice; the man-oriented one gives every man his first choice.</p>
+<p>Stable matchings need not be unique: CLRS's example with Monica, Phoebe and Rachel has three. The cell lets the women propose, then the men.</p>
 </div>
 </div>
 </div>
-</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0feb414d">
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0feb414d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">women3</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Monica"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Chandler"</span><span class="p">,</span> <span class="s2">"Joey"</span><span class="p">,</span> <span class="s2">"Ross"</span><span class="p">],</span>
@@ -17963,14 +18645,36 @@ men propose:   Monica-Ross, Phoebe-Chandler, Rachel-Joey
 </div>
 </div>
 </div>
-</div></div><div class="fragment">
+</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c752a41a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>In fact the proposing side always gets its <strong>best</strong> possible partner among all stable matchings, and the other side its <strong>worst</strong> (KT 1.1).</p>
+<p>With the women proposing, each woman gets her first choice; with the men proposing, each man does. The third stable matching, where everyone gets the second choice, comes from neither run.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-129">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Theorem 25.11:</strong> in every execution, each woman gets her best partner among all stable matchings. <strong>Corollary 25.13:</strong> each man gets his worst. So the proposing side has the advantage, and some stable matchings are never returned (Corollary 25.12).</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-130">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Two quizzes follow: find the blocking pair in a small unstable matching, and explain the key step of the stability proof.</p>
 </div>
 </div>
 </div>
@@ -17979,7 +18683,7 @@ men propose:   Monica-Ross, Phoebe-Chandler, Rachel-Joey
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"stable_matching.json"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
@@ -18224,9 +18928,9 @@ men propose:   Monica-Ross, Phoebe-Chandler, Rachel-Joey
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="2043a9b8-b71e-48ce-846a-5f9b1de6a2e1" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="15f48bc3-e0f7-4d1d-8d68-32cb69401aa7" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('2043a9b8-b71e-48ce-846a-5f9b1de6a2e1');
+var element = document.getElementById('15f48bc3-e0f7-4d1d-8d68-32cb69401aa7');
 var questionsiAGcYFmfsnSZ=[{"question": "Preferences: $m_1: w_1 > w_2$, $m_2: w_1 > w_2$; $w_1: m_2 > m_1$, $w_2: m_1 > m_2$. Why is $M = \\{(m_1, w_1), (m_2, w_2)\\}$ unstable?", "type": "multiple_choice", "answers": [{"answer": "$(m_1, w_2)$ is a blocking pair because $w_2$ prefers $m_1$ to $m_2$.", "correct": false, "feedback": "Although $w_2$ prefers $m_1$, $m_1$ prefers his current partner $w_1$ to $w_2$, so $(m_1, w_2)$ is not blocking."}, {"answer": "$(m_2, w_1)$ is a blocking pair because $m_2$ prefers $w_1$ to $w_2$ and $w_1$ prefers $m_2$ to $m_1$.", "correct": true, "feedback": "Both $m_2$ and $w_1$ strictly prefer each other over their assigned partners in $M$, which is the exact definition of a blocking pair."}, {"answer": "It is unstable simply because $m_2$ received his second choice.", "correct": false, "feedback": "Receiving a lower-ranked partner does not create instability unless a mutually preferred partner also wants to switch."}, {"answer": "$M$ is actually stable because every participant is matched.", "correct": false, "feedback": "Being a perfect matching is necessary for stability, but it still fails when a blocking pair exists."}]}];
 
 if (typeof Question === 'undefined') {
@@ -19311,7 +20015,7 @@ function try_show() {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [32]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"stable_matching.json"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
@@ -19556,9 +20260,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="8a64394d-fc22-4fe5-86b5-f0f727707a30" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="d17f3faf-0e5c-46b1-a7ba-9e73136d6113" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('8a64394d-fc22-4fe5-86b5-f0f727707a30');
+var element = document.getElementById('d17f3faf-0e5c-46b1-a7ba-9e73136d6113');
 var questionsIwwvCZRWzJPJ=[{"question": "In the stability proof for Gale\u2013Shapley, suppose proposer $m$ prefers $w$ to his final partner $w'$. Why is $(m, w)$ not a blocking pair?", "type": "multiple_choice", "answers": [{"answer": "Because receivers never reject any proposal once they are engaged.", "correct": false, "feedback": "Receivers frequently reject proposals whenever they prefer their current partner over the new proposer."}, {"answer": "Because $m$ never proposes to any receiver ranked above $w'$.", "correct": false, "feedback": "Proposers propose in strictly decreasing order of preference, so $m$ must have proposed to $w$ before proposing to $w'$."}, {"answer": "Because Gale\u2013Shapley guarantees every proposer receives their first choice.", "correct": false, "feedback": "Two proposers can share the same first choice, so not all proposers can receive their top-ranked receiver."}, {"answer": "Because $m$ proposed to $w$ earlier, so $w$ rejected or left $m$ for someone she strictly prefers, and her partner only improves.", "correct": true, "feedback": "Since a receiver's partner monotonically improves, $w$'s final partner is strictly better than $m$ on $w$'s list."}]}];
 
 if (typeof Question === 'undefined') {
@@ -20645,24 +21349,49 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><ul>
-<li>An algorithm must be <strong>correct</strong> for every instance and <strong>efficient</strong> as $n$ grows; a better order of growth beats faster hardware.</li>
-<li><strong>Loop invariants</strong>: initialization, maintenance, termination.</li>
-<li><strong>RAM model</strong> and counting: insertion sort is $\Theta(n)$ in the best case and $\Theta(n^2)$ in the worst case; watch the hidden costs of Python operations.</li>
-<li><strong>Divide and conquer</strong>: merge sort satisfies $T(n) = 2T(n/2) + \Theta(n)$, so $T(n) = \Theta(n \lg n)$.</li>
-<li><strong>Asymptotic notation</strong>: $O, \Omega, \Theta, o, \omega$ bound functions, not "cases".</li>
-<li><strong>Gale–Shapley</strong> finds a stable matching in $O(n^2)$ time, so one always exists.</li>
-</ul>
-<p><strong>Next week:</strong> solving recurrences (substitution, recursion trees, master theorem) and more divide-and-conquer (CLRS Chapter 4).</p>
+<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=69e3defa">
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-135">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>An algorithm must be <strong>correct</strong> on every instance and <strong>efficient</strong> as $n$ grows; a better order of growth beats faster hardware. <strong>Loop invariants</strong> prove correctness by initialization, maintenance and termination. In the <strong>RAM model</strong>, insertion sort takes $\Theta(n)$ time in the best case and $\Theta(n^2)$ in the worst.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-136">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Divide-and-conquer</strong> gave merge sort, with $T(n)=2T(n/2)+\Theta(n)=\Theta(n\lg n)$. The notations $O$, $\Omega$, $\Theta$, $o$ and $\omega$ bound functions, not cases. <strong>Gale-Shapley</strong> finds a stable matching in $O(n^2)$ time, so one always exists.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d01r-137">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Next week:</strong> recurrences, by substitution, recursion trees and the master method, and more divide-and-conquer (CLRS Chapter 4). The flashcards review this lecture's terms.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=69e3defa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [33]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">jupytercards</span><span class="w"> </span><span class="kn">import</span> <span class="n">display_flashcards</span>
@@ -21044,9 +21773,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="d994687d-9924-4f0d-9602-18ac237c086b" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="48ac42ca-6e65-4050-88c1-50572c504929" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('d994687d-9924-4f0d-9602-18ac237c086b');
+var element = document.getElementById('48ac42ca-6e65-4050-88c1-50572c504929');
 /*!
  * swiped-events.js - v1.1.4
  * Pure JavaScript swipe events
