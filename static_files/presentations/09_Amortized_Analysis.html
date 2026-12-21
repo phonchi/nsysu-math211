@@ -8833,9 +8833,9 @@ $$\sum_{i=0}^{k-1}\left\lfloor\frac{n}{2^i}\right\rfloor&lt; n\sum_{i=0}^{\infty
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="e1cfbc5d-377f-48df-a44d-0fac02887057" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="fe4da5a4-4c09-4dc7-b61c-e2bba47927df" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('e1cfbc5d-377f-48df-a44d-0fac02887057');
+var element = document.getElementById('fe4da5a4-4c09-4dc7-b61c-e2bba47927df');
 var questionsKwVpbuOJPNvK=[{"question": "A student says: \"Python's list.append takes $O(1)$ amortized time, so its average-case time over random inputs is $O(1)$, though a worst-case sequence could take $\\Theta(n^2)$.\" What is wrong?", "type": "multiple_choice", "answers": [{"answer": "Amortized analysis guarantees worst-case $O(1)$ time for every single list.append call, never $\\Theta(n)$.", "correct": false, "feedback": "Individual resizing calls still take $\\Theta(n)$ actual time; amortized analysis bounds the average cost over a sequence, not each individual call."}, {"answer": "list.append actually has $\\Theta(n)$ amortized time because table resizing copies every element.", "correct": false, "feedback": "Geometric resizing copies items only rarely, spreading the copying work across insertions so $n$ appends take $O(n)$ total time."}, {"answer": "Amortized analysis uses no probability; it bounds the average cost per operation in any worst-case sequence, so $n$ appends take $O(n)$.", "correct": true, "feedback": "CLRS Ch. 16 emphasizes that amortized analysis is deterministic and guarantees worst-case average performance per operation across any sequence of $n$ operations."}, {"answer": "Average-case and amortized analysis are identical whenever the data structure itself is deterministic.", "correct": false, "feedback": "Average-case analysis averages over an assumed probability distribution on inputs, whereas amortized analysis averages over all operations in a worst-case sequence."}]}];
 
 if (typeof Question === 'undefined') {
@@ -10402,9 +10402,9 @@ $$\sum_{i=1}^{n}\hat c_i\ \ge\ \sum_{i=1}^{n}c_i.\tag{16.1}$$</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="82831fe0-abf0-44ed-b7a9-278613a0345f" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="6469a23b-a96d-48b8-9534-8ca808fade73" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('82831fe0-abf0-44ed-b7a9-278613a0345f');
+var element = document.getElementById('6469a23b-a96d-48b8-9534-8ca808fade73');
 var questionsZLRPiATBMQMO=[{"question": "For a stack with PUSH, POP, and MULTIPOP, a student charges $1$ for PUSH, $1$ for POP, and $0$ for MULTIPOP. Why does this accounting proof fail?", "type": "multiple_choice", "answers": [{"answer": "Because the accounting method requires every operation type to receive the same amortized cost.", "correct": false, "feedback": "Aggregate analysis assigns one uniform cost, whereas the accounting method explicitly allows different amortized costs for different operation types."}, {"answer": "Because MULTIPOP cannot be assigned an amortized cost of $0$ under any valid accounting scheme.", "correct": false, "feedback": "CLRS 16.2 validly assigns amortized costs of $2$ to PUSH, $0$ to POP, and $0$ to MULTIPOP."}, {"answer": "Because PUSH cannot store credit unless the stack starts nonempty.", "correct": false, "feedback": "Starting with an empty stack ($0$ credit) is standard; PUSH deposits credit whenever its amortized charge exceeds its actual cost of $1$."}, {"answer": "Because total credit becomes negative on PUSH followed by MULTIPOP(S, 1), violating CLRS inequality (16.1).", "correct": true, "feedback": "Charging $1$ for PUSH leaves $0$ credit on the item, so MULTIPOP(S, 1) incurs actual cost $1$ with amortized cost $0$, driving total credit to $-1 < 0$."}]}];
 
 if (typeof Question === 'undefined') {
@@ -12706,9 +12706,9 @@ So the actual cost is $O(n)$ as soon as $k=O(n)$, that is, when at least $n=\Ome
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="2c97f4dd-2dd2-47c7-ad79-da2b14c3777d" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="3a0a4d7f-e4dc-41a0-944d-3235fbda4fb4" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('2c97f4dd-2dd2-47c7-ad79-da2b14c3777d');
+var element = document.getElementById('3a0a4d7f-e4dc-41a0-944d-3235fbda4fb4');
 var questionslxkSPGRnXTwI=[{"question": "In the potential method (CLRS 16.3), $\\hat{c}_i = c_i + \\Phi(D_i) - \\Phi(D_{i-1})$. Why must we verify $\\Phi(D_i) \\ge \\Phi(D_0)$ for all $i$ (typically $\\Phi(D_0) = 0, \\Phi(D_i) \\ge 0$)?", "type": "multiple_choice", "answers": [{"answer": "Otherwise the telescoping sum $\\sum_{i=1}^n \\hat{c}_i = \\sum_{i=1}^n c_i + \\Phi(D_n) - \\Phi(D_0)$ fails to hold.", "correct": false, "feedback": "CLRS equation (16.3) telescopes algebraically for any real-valued function $\\Phi$, regardless of whether $\\Phi(D_i) \\ge \\Phi(D_0)$."}, {"answer": "Otherwise $\\Phi(D_n) - \\Phi(D_0)$ could be negative, so total amortized cost would not upper-bound total actual cost.", "correct": true, "feedback": "By equation (16.3), $\\sum_{i=1}^n c_i = \\sum_{i=1}^n \\hat{c}_i - (\\Phi(D_n) - \\Phi(D_0))$. Ensuring $\\Phi(D_i) \\ge \\Phi(D_0)$ guarantees $\\sum_{i=1}^n \\hat{c}_i \\ge \\sum_{i=1}^n c_i$ at every prefix $n$."}, {"answer": "Otherwise an individual operation's amortized cost $\\hat{c}_i$ could be $0$ or negative.", "correct": false, "feedback": "Individual amortized costs may validly be $0$ or negative\u2014for instance, TABLE-DELETE has $\\hat{c}_i = -1$ when $\\alpha \\ge 1/2$ in CLRS 16.4.2."}, {"answer": "Otherwise the potential values could not be stored as attributes inside the data structure.", "correct": false, "feedback": "CLRS Ch. 16 stresses that credits and potentials exist purely for analysis and should never appear in the implementation."}]}];
 
 if (typeof Question === 'undefined') {
@@ -14245,7 +14245,7 @@ last ratios: [1.125, 1.125, 1.125]
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The trace matches Figure 16.4 (32 insertions): $\Phi$ is 2 after each expansion and $T.size$ just before the next. The animation also shows a 4-slot growth variant; the quiz asks for $c_9$, $\Delta\Phi_9$ and $\hat c_9$.</p>
+<p>The trace matches the first 12 insertions of Figure 16.4: $\Phi$ is 2 after each expansion and $T.size$ just before the next. The animation also shows a 4-slot growth variant; the quiz asks for $c_9$, $\Delta\Phi_9$ and $\hat c_9$.</p>
 </div>
 </div>
 </div>
@@ -15231,9 +15231,9 @@ last ratios: [1.125, 1.125, 1.125]
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="58cbf7e7-0ec4-41ad-a14b-b128ec774dd9" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="372acb2d-a5d7-4bfd-8e3b-b7497cb353cc" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('58cbf7e7-0ec4-41ad-a14b-b128ec774dd9');
+var element = document.getElementById('372acb2d-a5d7-4bfd-8e3b-b7497cb353cc');
 var questionspCiMpkTEOHKe=[{"question": "In TABLE-INSERT doubling (CLRS 16.4.1) with $\\Phi(T) = 2(T.\\text{num} - T.\\text{size}/2)$, a full table has $T.\\text{num} = T.\\text{size} = 8$. On the $9$-th insertion, what are $c_9$, $\\Delta\\Phi_9$, and $\\hat{c}_9$?", "type": "multiple_choice", "answers": [{"answer": "$c_9 = 9$, $\\Delta\\Phi_9 = -6$, and $\\hat{c}_9 = 3$.", "correct": true, "feedback": "Expanding copies $8$ items and inserts the $9$-th ($c_9 = 9$); $\\Phi$ drops from $2(8 - 4) = 8$ to $2(9 - 8) = 2$ ($\\Delta\\Phi_9 = -6$), giving $\\hat{c}_9 = 9 - 6 = 3$."}, {"answer": "$c_9 = 8$, $\\Delta\\Phi_9 = -8$, and $\\hat{c}_9 = 0$.", "correct": false, "feedback": "The $9$-th insertion performs $8$ copies plus $1$ new elementary insertion ($c_9 = 9$), and after inserting into the $16$-slot table, $\\Phi_9 = 2(9 - 8) = 2$, not $0$."}, {"answer": "$c_9 = 9$, $\\Delta\\Phi_9 = -8$, and $\\hat{c}_9 = 1$.", "correct": false, "feedback": "The potential reaches $0$ right after copying the $8$ old items, then rises to $2$ when the $9$-th item is inserted, so $\\Delta\\Phi_9 = 2 - 8 = -6$."}, {"answer": "$c_9 = 16$, $\\Delta\\Phi_9 = -13$, and $\\hat{c}_9 = 3$.", "correct": false, "feedback": "CLRS 16.4.1 measures cost by elementary insertions ($8$ copies plus $1$ new item $= 9$), not the $16$ allocated slots."}]}];
 
 if (typeof Question === 'undefined') {
@@ -16546,7 +16546,7 @@ The empty table has potential 0, and $\Phi$ is never negative.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The scenario costs 33471 elementary operations when the table halves below 1/2 full, and 1023 under the 1/4 rule, where it never contracts at all: the deletions never bring 257 items below one quarter of 512 slots. Since $\Phi\ge0$ and $\Phi_0=0$, the bound $\hat c_i\le3$ also gives the total cost bound $3n$ that the random runs check.</p>
+<p>The scenario costs 33471 elementary operations when the table halves below 1/2 full, and 1023 under the 1/4 rule, where it never contracts at all: the item count never drops below 255, far above one quarter of the 512 slots. Since $\Phi\ge0$ and $\Phi_0=0$, the bound $\hat c_i\le3$ also gives the total cost bound $3n$ that the random runs check.</p>
 </div>
 </div>
 </div>
@@ -17007,9 +17007,9 @@ The empty table has potential 0, and $\Phi$ is never negative.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="2fbc4804-5fe1-4849-8ee5-5d8f78e4577d" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="abbbaf87-c36e-4fa7-a90a-8170ede76ed9" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('2fbc4804-5fe1-4849-8ee5-5d8f78e4577d');
+var element = document.getElementById('abbbaf87-c36e-4fa7-a90a-8170ede76ed9');
 /*!
  * swiped-events.js - v1.1.4
  * Pure JavaScript swipe events
