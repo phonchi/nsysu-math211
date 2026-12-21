@@ -7518,7 +7518,7 @@ main {
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e539b5b9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7536,115 +7536,170 @@ main {
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6abfe739">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.1-The-Hiring-Problem">5.1 The Hiring Problem<a class="anchor-link" href="#5.1-The-Hiring-Problem">¶</a></h2><p>Interview $n$ candidates in order. Hire a candidate whenever they are better
-than everyone interviewed so far.</p>
-<ul>
-<li>Best-first order: one hire.</li>
-<li>Increasing quality: $n$ hires.</li>
-<li>Uniformly random order: how many hires do we expect?</li>
-</ul>
+<h2 id="5.1-The-Hiring-Problem">5.1 The Hiring Problem<a class="anchor-link" href="#5.1-The-Hiring-Problem">¶</a></h2>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Quicksort, bucket sort and selection all rely on probability, and CLRS introduces its main tool through the <u>hiring problem</u>. Candidates arrive one per day, and you hire each one who is better than everyone seen so far. <span style="font-variant:small-caps">Hire-Assistant</span> does exactly this, starting from a dummy candidate 0 who is worse than all the others.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-002">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>With interview cost $c_i$, hiring cost $c_h$ and $m$ hires, the total cost is $O(c_i n+c_h m)$. If quality increases along the way, all $n$ candidates are hired, which is the worst case.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-003">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>What happens on a typical input? A <u>probabilistic analysis</u> assumes that the candidates' quality ranks form a <u>uniform random permutation</u>, all $n!$ orders being equally likely, and computes an <u>average-case</u> cost over the inputs.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-004">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>A <u>randomized algorithm</u> instead makes random choices itself, for example by choosing at random whom to interview next. No input is then bad in itself, and averaging over the random choices gives its <u>expected</u> cost; randomized quicksort in Section 7.3 is the main example.</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=334989f9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.2-Indicator-Random-Variables">5.2 Indicator Random Variables<a class="anchor-link" href="#5.2-Indicator-Random-Variables">¶</a></h2><p>Define $X_A=I\{A\}$, equal to 1 if event $A$ occurs and 0 otherwise.</p>
-<p><strong>Lemma 5.1.</strong></p>
-<p>$$E[X_A]=1\Pr\{A\}+0\Pr\{\bar A\}=\Pr\{A\}.$$</p>
-<p>Linearity of expectation gives $E[\sum_i X_i]=\sum_i E[X_i]$,
-even for dependent indicators.</p>
+<h2 id="5.2-Indicator-Random-Variables">5.2 Indicator Random Variables<a class="anchor-link" href="#5.2-Indicator-Random-Variables">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-009">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>How many hires should we expect? The definition $E[X]=\sum_x x\Pr\{X=x\}$ needs the whole distribution of $X$, which is messy. Instead we split $X$ into simple pieces. For an event $A$, the <u>indicator random variable</u> $I\{A\}$ equals 1 if $A$ occurs and 0 otherwise, so</p>
+<p>$$E[I\{A\}]=1\cdot\Pr\{A\}+0\cdot\Pr\{\overline{A}\}=\Pr\{A\}.$$</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-010">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>This is <strong>Lemma 5.1</strong>: the expected value of an indicator is the probability of its event. For one flip of a fair coin, the indicator of heads has expected value $1/2$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cfaaf68c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Expected-hires">Expected hires<a class="anchor-link" href="#Expected-hires">¶</a></h3><p>Let $X_i$ indicate that candidate $i$ is hired. In a random permutation,
-each of the first $i$ candidates is equally likely to be the best.</p>
-<p>$$\Pr\{X_i=1\}=1/i.$$</p>
-<p>$$E[X]=\sum_{i=1}^n E[X_i]=\sum_{i=1}^n\frac1i
-=H_n=\ln n+O(1).$$</p>
-<p>The hiring decisions need not be independent.</p>
+<p>Let $X_i=I\{\text{candidate } i \text{ is hired}\}$, so $X=X_1+\dots+X_n$ counts the hires. Candidate $i$ is hired exactly when it is the best of the first $i$ candidates, and in a random order each of them is equally likely to be the best, so $E[X_i]=1/i$. <u>Linearity of expectation</u>, which holds even for dependent variables, gives</p>
+<p>$$E[X]=\sum_{i=1}^{n}E[X_i]=\sum_{i=1}^{n}\frac1i=H_n=\ln n+O(1).$$</p>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-013">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The sum $H_n$ is the $n$th <u>harmonic number</u>. So we hire only about $\ln n$ of the $n$ candidates, and <strong>Lemma 5.2</strong> states that the average-case hiring cost is $O(c_h\ln n)$, far below the worst case.</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=73db88cf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="6.1-Heaps">6.1 Heaps<a class="anchor-link" href="#6.1-Heaps">¶</a></h2><p>A binary heap is a nearly complete binary tree stored in an array.</p>
-<ul>
-<li>Max-heap: every parent's key is at least its children's keys.</li>
-<li>Root holds the maximum.</li>
-<li>Active heap size can be smaller than the array length.</li>
-<li>Height is $\lfloor\lg n\rfloor$ for $n&gt;0$.</li>
-</ul>
+<h2 id="6.1-Heaps">6.1 Heaps<a class="anchor-link" href="#6.1-Heaps">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-017">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Chapter 6 introduces <u>heapsort</u>. Like merge sort it runs in $O(n\lg n)$ time, and like insertion sort it sorts <strong>in place</strong>, keeping only a constant number of elements outside the array. Its engine is the <u>binary heap</u>: an array $A$ viewed as a nearly complete binary tree, filled level by level from the left, whose heap part is $A[1:A.\text{heap-size}]$.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-018">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In a <u>max-heap</u>, every node $i$ other than the root satisfies $A[\text{PARENT}(i)]\ge A[i]$, so the largest element sits at the root. The array $16,14,10,8,7,9,3,2,4,1$ of CLRS Figure 6.1 is a max-heap: for example, node 2 holds 14, and its children, nodes 4 and 5, hold 8 and 7.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d5cda47f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Array-indices">Array indices<a class="anchor-link" href="#Array-indices">¶</a></h3><div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.92em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:0;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Parent</span>(i)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span><b>return</b> ⌊i/2⌋</div></div> <div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.92em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:0;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Left</span>(i)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span><b>return</b> 2i</div></div> <div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.92em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:0;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Right</span>(i)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span><b>return</b> 2i + 1</div></div>
+<div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.92em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:0;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Parent</span>(i)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span><b>return</b> ⌊i/2⌋</div></div> <div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.92em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:0;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Left</span>(i)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span><b>return</b> 2i</div></div> <div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.92em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:0;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Right</span>(i)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span><b>return</b> 2i + 1</div></div>
 </div>
 </div>
 </div>
 </div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fd967fa4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-021">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Index-translation">Index translation<a class="anchor-link" href="#Index-translation">¶</a></h3><table>
-<thead>
-<tr>
-<th>CLRS (1-indexed)</th>
-<th>Python (0-indexed)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Parent: $\lfloor i/2\rfloor$</td>
-<td><code>(i-1)//2</code></td>
-</tr>
-<tr>
-<td>Left: $2i$</td>
-<td><code>2*i+1</code></td>
-</tr>
-<tr>
-<td>Right: $2i+1$</td>
-<td><code>2*i+2</code></td>
-</tr>
-<tr>
-<td>Last active index: heap-size</td>
-<td><code>size-1</code></td>
-</tr>
-</tbody>
-</table>
+<p>With 1-based indices node $i$ has children $2i$ and $2i+1$ and parent $\lfloor i/2\rfloor$, each an $O(1)$ bit shift (plus setting the low bit for $2i+1$). The height $\lfloor\lg n\rfloor$ bounds each basic heap operation.</p>
 </div>
 </div>
 </div>
@@ -7655,14 +7710,33 @@ each of the first $i$ candidates is equally likely to be the best.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="6.2-Maintaining-the-Heap-Property">6.2 Maintaining the Heap Property<a class="anchor-link" href="#6.2-Maintaining-the-Heap-Property">¶</a></h2><p>Assume both child subtrees are max-heaps, but the root may be too small.
-Exchange the root with its largest child if necessary, then repair that
-child's subtree. Each recursion moves down one level, taking $O(h)$ time
-for a node of height $h$.</p>
+<h2 id="6.2-Maintaining-the-Heap-Property">6.2 Maintaining the Heap Property<a class="anchor-link" href="#6.2-Maintaining-the-Heap-Property">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-022">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Suppose the subtrees rooted at the two children of node $i$ are max-heaps, but $A[i]$ may be smaller than its children. <span style="font-variant:small-caps">Max-Heapify</span> lets $A[i]$ float down: it swaps $A[i]$ with its larger child and repeats one level lower, where the swap may have created a new violation, until the value stops at a node whose children are both smaller.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-023">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In Figure 6.2, node 2 of the array $16,4,10,14,7,9,3,2,8,1$ holds 4, below its children 14 and 7. The 4 is swapped with 14 and moves to node 4, then it is swapped with 8 and moves to node 9, a leaf. The result is the max-heap $16,14,10,8,7,9,3,2,4,1$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3df9bf83">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7673,12 +7747,45 @@ for a node of height $h$.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b002ea77">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-024">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Lines 1–7 store in $largest$ the index of the largest of $A[i]$, $A[l]$ and $A[r]$, testing first that each child lies inside the heap. If $largest\ne i$, lines 9–10 swap and recurse on that child.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-025">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>This is the first pseudocode we translate, so let us do it carefully. Python lists start at index 0, so the root is <code>A[0]</code>, the children of node <code>i</code> are <code>2*i + 1</code> and <code>2*i + 2</code>, and its parent is <code>(i - 1) // 2</code>. The attribute $A.\text{heap-size}$ becomes an explicit argument <code>size</code>, and the heap occupies <code>A[0:size]</code>, so the test $l\le A.\text{heap-size}$ becomes <code>l &lt; size</code>.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-026">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The code sets <code>largest = i</code> before comparing with the children, which merges lines 3–5. Each level costs $\Theta(1)$ and a child's subtree has at most $2n/3$ nodes, so $T(n)\le T(2n/3)+\Theta(1)$, giving $T(n)=O(\lg n)$, or $O(h)$ on a node of height $h$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b002ea77">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">max_heapify</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">size</span><span class="p">):</span>
@@ -7703,12 +7810,33 @@ for a node of height $h$.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="6.3-Building-a-Heap">6.3 Building a Heap<a class="anchor-link" href="#6.3-Building-a-Heap">¶</a></h2><p>Leaves already satisfy the heap property. Process internal nodes in
-reverse array order so both child subtrees are heaps when visited.</p>
+<h2 id="6.3-Building-a-Heap">6.3 Building a Heap<a class="anchor-link" href="#6.3-Building-a-Heap">¶</a></h2>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-030">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>To turn an unordered array into a max-heap, note that the nodes $\lfloor n/2\rfloor+1,\dots,n$ are leaves (since $2i&gt;n$), each a one-node heap. <span style="font-variant:small-caps">Build-Max-Heap</span> calls <span style="font-variant:small-caps">Max-Heapify</span> on the other nodes, from $\lfloor n/2\rfloor$ down to 1. Its loop invariant: at the start of each iteration, the nodes $i+1,\dots,n$ are roots of max-heaps.</p>
 </div>
 </div>
 </div>
 </div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1c626b96">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The children of node $i$ have larger indices, so they are heaps when <span style="font-variant:small-caps">Max-Heapify</span>$(A,i)$ runs, as it requires. Is the cost $O(n\lg n)$, $\lfloor n/2\rfloor$ calls at $O(\lg n)$ each? Most calls are cheap: at most $\lceil n/2^{h+1}\rceil$ nodes have height $h$, a call there costs $O(h)$, and $\sum_h h/2^h=2$, so the total is <strong>$O(n)$</strong>.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bcd2a37b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7719,12 +7847,23 @@ reverse array order so both child subtrees are heaps when visited.</p>
 </div>
 </div>
 </div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-031">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In Python, <code>range(len(A)//2 - 1, -1, -1)</code> visits the 0-based indices $\lfloor n/2\rfloor-1$ down to 0, the same nodes. The cell builds a heap from the input of Figure 6.3.</p>
+</div>
+</div>
+</div>
 </div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=98de4b7a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">build_max_heap</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
@@ -7753,38 +7892,51 @@ reverse array order so both child subtrees are heaps when visited.</p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1c626b96">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-032">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Why-building-a-heap-is-linear">Why building a heap is linear<a class="anchor-link" href="#Why-building-a-heap-is-linear">¶</a></h3><p>There are at most $\lceil n/2^{h+1}\rceil$ nodes of height $h$.
-The repair cost grows with height, but most nodes are near the leaves.</p>
-<p>$$\sum_{h=0}^{\lfloor\lg n\rfloor}
-\left\lceil\frac{n}{2^{h+1}}\right\rceil O(h)
-=O\left(n\sum_{h=0}^{\infty}\frac{h}{2^h}\right)=O(n).$$</p>
-<p>The ceiling can be absorbed into a constant factor for these heights.
-The infinite series equals 2.</p>
+<p>The printed array is the max-heap of Figure 6.3(f), and the assertion checks the max-heap property <code>A[(i-1)//2] &gt;= A[i]</code> for every node except the root.</p>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=474597ef">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="6.4-The-Heapsort-Algorithm">6.4 The Heapsort Algorithm<a class="anchor-link" href="#6.4-The-Heapsort-Algorithm">¶</a></h2><p>Build a max-heap, then repeatedly move the root to the end of the active
-heap, shrink the heap, and restore its property.</p>
-<p>Build: $O(n)$. Each of $n-1$ removals: $O(\lg n)$.
-Overall worst case: $O(n\lg n)$.</p>
+<h2 id="6.4-The-Heapsort-Algorithm">6.4 The Heapsort Algorithm<a class="anchor-link" href="#6.4-The-Heapsort-Algorithm">¶</a></h2>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-037">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><span style="font-variant:small-caps">Heapsort</span> puts the heap to work. After <span style="font-variant:small-caps">Build-Max-Heap</span> the maximum is at $A[1]$, so we exchange it with $A[n]$, its final position, and shrink the heap by one. The children of the root are still max-heaps, so a single call <span style="font-variant:small-caps">Max-Heapify</span>$(A,1)$ repairs the heap, and we repeat with heaps of size $n-1$ down to 2.</p>
 </div>
 </div>
 </div>
 </div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-038">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The build costs $O(n)$ and each of the $n-1$ calls to <span style="font-variant:small-caps">Max-Heapify</span> costs $O(\lg n)$, so heapsort runs in $O(n\lg n)$ time. It keeps only a constant number of elements outside $A$, plus $O(\lg n)$ stack for the recursive <span style="font-variant:small-caps">Max-Heapify</span>, or $O(1)$ if written as a loop (CLRS Exercise 6.2-6).</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=89ff9f1f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7795,12 +7947,23 @@ Overall worst case: $O(n\lg n)$.</p>
 </div>
 </div>
 </div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-039">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In Python the loop variable <code>i</code> doubles as the new heap size: <code>max_heapify(A, 0, i)</code> sees only <code>A[0:i]</code>. The cell sorts 100 random lists, and the animation replays Figures 6.3 and 6.4.</p>
+</div>
+</div>
+</div>
 </div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3a75b69a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">heapsort</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
@@ -7840,7 +8003,7 @@ Overall worst case: $O(n\lg n)$.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">load_anim</span><span class="p">(</span><span class="s2">"d03-heapify"</span><span class="p">,</span> <span class="mi">505</span><span class="p">)</span>
@@ -8735,19 +8898,38 @@ Overall worst case: $O(n\lg n)$.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="6.5-Priority-Queues">6.5 Priority Queues<a class="anchor-link" href="#6.5-Priority-Queues">¶</a></h2><p>Store items with priorities. A max-priority queue supports insertion,
-maximum, extraction of the maximum, and increasing a key.
-A heap implements these operations efficiently.</p>
-<p>Python's <code>heapq</code> interface defaults to a <strong>min-heap</strong>.</p>
+<h2 id="6.5-Priority-Queues">6.5 Priority Queues<a class="anchor-link" href="#6.5-Priority-Queues">¶</a></h2>
 </div>
 </div>
 </div>
-</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=728f70a4">
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-043">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>A heap also makes an efficient <u>priority queue</u>, a set $S$ of keyed elements with the operations <span style="font-variant:small-caps">Insert</span>, <span style="font-variant:small-caps">Maximum</span>, <span style="font-variant:small-caps">Extract-Max</span> and <span style="font-variant:small-caps">Increase-Key</span>, for instance to schedule jobs on a shared computer. In a max-heap <span style="font-variant:small-caps">Maximum</span> reads $A[1]$ in $\Theta(1)$ time. Extracting the maximum is one heapsort iteration, an increased key moves up toward the root, and an insertion appends a leaf and moves it up the same way, each in $O(\lg n)$ time.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-044">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Python's <code>heapq</code> module is a <strong>min-heap</strong>. The cell heapifies $4,1,3,2$ and pops 1, the minimum; negating the keys makes the pop return the maximum 4. The quiz recalls why <span style="font-variant:small-caps">Build-Max-Heap</span> takes linear time.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=728f70a4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">heapq</span>
@@ -8777,12 +8959,12 @@ correct maximum: 4
 </div>
 </div>
 </div>
-</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c013d302">
+</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c013d302">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"heap_lower_bound.json"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
@@ -9027,9 +9209,9 @@ correct maximum: 4
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="c69e9423-0a6f-44d4-9bb1-259b9a302c28" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="8e0f207e-a66c-4439-8935-a01d49613f9e" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('c69e9423-0a6f-44d4-9bb1-259b9a302c28');
+var element = document.getElementById('8e0f207e-a66c-4439-8935-a01d49613f9e');
 var questionsYMMUwIiVpxWq=[{"question": "BUILD-MAX-HEAP(A, n) calls MAX-HEAPIFY $\\lfloor n/2 \\rfloor$ times, and MAX-HEAPIFY is $O(\\lg n)$. Why does BUILD-MAX-HEAP run in $O(n)$ time, a tighter bound than the simple $O(n \\lg n)$?", "type": "multiple_choice", "answers": [{"answer": "Most nodes have small height (at most $\\lceil n / 2^{h+1} \\rceil$ nodes have height $h$), so $\\sum_{h=0}^{\\lfloor \\lg n \\rfloor} \\lceil n / 2^{h+1} \\rceil ch \\le cn \\sum_{h=0}^{\\lfloor \\lg n \\rfloor} h / 2^h = O(n)$.", "correct": true, "feedback": "MAX-HEAPIFY takes $O(h)$ time at height $h$, $\\lceil n / 2^{h+1} \\rceil \\le n / 2^h$ for $0 \\le h \\le \\lfloor \\lg n \\rfloor$, and the series $\\sum_{h=0}^{\\infty} h / 2^h = 2$ (equation (A.11) with $x = 1/2$) converges to a constant."}, {"answer": "MAX-HEAPIFY always runs in $O(1)$ time when called inside BUILD-MAX-HEAP.", "correct": false, "feedback": "Near the root, MAX-HEAPIFY can still sift down $\\Theta(\\lg n)$ levels; only the average cost across all nodes is $O(1)$."}, {"answer": "BUILD-MAX-HEAP only calls MAX-HEAPIFY on the top $\\lg n$ nodes.", "correct": false, "feedback": "It calls MAX-HEAPIFY on all $\\lfloor n/2 \\rfloor$ non-leaf nodes, from $\\lfloor n/2 \\rfloor$ down to $1$."}, {"answer": "Because a binary heap is already nearly sorted before BUILD-MAX-HEAP begins.", "correct": false, "feedback": "The input array $A$ is completely arbitrary; the $O(n)$ bound holds in the worst case for every input."}]}];
 
 if (typeof Question === 'undefined') {
@@ -10116,12 +10298,33 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="7.1-Description-of-Quicksort">7.1 Description of Quicksort<a class="anchor-link" href="#7.1-Description-of-Quicksort">¶</a></h2><p>Partition around a pivot, recursively sort the two sides, and combine
-implicitly in the same array. The pivot is already at its final position.</p>
+<h2 id="7.1-Description-of-Quicksort">7.1 Description of Quicksort<a class="anchor-link" href="#7.1-Description-of-Quicksort">¶</a></h2>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-048">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Quicksort uses divide-and-conquer like merge sort (see 2.3 Designing Algorithms in Lecture 1), but it does its work before the recursive calls instead of after them. To <strong>divide</strong>, it rearranges $A[p:r]$ around a <u>pivot</u> $A[q]$: the <u>low side</u> $A[p:q-1]$ gets elements at most $A[q]$, and the <u>high side</u> $A[q+1:r]$ gets elements at least $A[q]$.</p>
 </div>
 </div>
 </div>
 </div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-049">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>To <strong>conquer</strong>, it sorts both sides recursively. To <strong>combine</strong>, it does nothing at all: a sorted low side, then the pivot, then a sorted high side already form a sorted subarray. To sort all of $A[1:n]$ we call <span style="font-variant:small-caps">Quicksort</span>$(A,1,n)$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2314ca0d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -10129,6 +10332,17 @@ implicitly in the same array. The pivot is already at its final position.</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div class="clrs-pseudo" style="font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:0.76em;line-height:1.45;background:#fbf8f1;color:#1a1a2e;border:1px solid #e8e2d6;border-left:4px solid #2c3e7a;border-radius:6px;padding:0.45em 0.9em;margin:0.4em 0;display:inline-block;text-align:left;min-width:55%;"><div><span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Quicksort</span>(A, p, r)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">1</span><b>if</b> p &lt; r</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">2</span>    <span style="color:#8a8578;font-style:italic">// Partition the subarray around the pivot, which ends up in A[q].</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">3</span>    q = <span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Partition</span>(A, p, r)</div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">4</span>    <span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Quicksort</span>(A, p, q - 1) <span style="color:#8a8578;font-style:italic">// recursively sort the low side</span></div><div><span style="display:inline-block;width:1.7em;color:#8a8578;text-align:right;margin-right:0.8em">5</span>    <span style="font-variant:small-caps;font-weight:600;letter-spacing:0.02em">Quicksort</span>(A, q + 1, r) <span style="color:#8a8578;font-style:italic">// recursively sort the high side</span></div></div>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-050">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Line 1 stops on subarrays with fewer than two elements. Line 3 partitions and returns the final index $q$ of the pivot, which lines 4 and 5 leave out of both recursive calls.</p>
 </div>
 </div>
 </div>
@@ -10143,14 +10357,24 @@ implicitly in the same array. The pivot is already at its final position.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-051">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><span style="font-variant:small-caps">Partition</span> always takes $x=A[r]$ as the pivot. Index $i$ marks the right end of the low side, and $j$ scans the other elements from left to right, one comparison each.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aa78347a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="The-four-regions-(Figure-7.2)">The four regions (Figure 7.2)<a class="anchor-link" href="#The-four-regions-(Figure-7.2)">¶</a></h3><p>At the start of iteration $j$:</p>
 <table>
 <thead>
 <tr>
@@ -10169,31 +10393,58 @@ implicitly in the same array. The pivot is already at its final position.</p>
 </tr>
 <tr>
 <td>$A[j:r-1]$</td>
-<td>Unexamined</td>
+<td>not yet examined</td>
 </tr>
 <tr>
 <td>$A[r]$</td>
-<td>Pivot $x$</td>
+<td>the pivot $x$</td>
 </tr>
 </tbody>
 </table>
-<p>Initially the first two regions are empty. When $A[j]\le x$, extend
-the low side by one and exchange. Otherwise extend the high side.</p>
 </div>
 </div>
 </div>
 </div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4c340156">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-052">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Termination-of-PARTITION">Termination of PARTITION<a class="anchor-link" href="#Termination-of-PARTITION">¶</a></h3><p>When $j=r$, the unexamined region is empty.
-Exchange $A[i+1]$ with $A[r]$. The pivot now separates the low and
-high sides.</p>
-<p>The loop makes exactly $r-p$ key comparisons.
-For a subarray of size $n$, partitioning costs $\Theta(n)$.</p>
+<p>During the scan the subarray consists of the four regions of Figure 7.2, and the table is the loop invariant at the start of each iteration. If $A[j]\le x$, lines 5–6 grow the low side by one and swap $A[j]$ into it; otherwise only $j$ advances, and the high side grows by itself.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-055">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Figure 7.1 runs <span style="font-variant:small-caps">Partition</span> on $2,8,7,1,3,5,6,4$ with pivot 4. The 2 joins the low side, swapped with itself, and 8 and 7 join the high side. Then 1 is swapped with 8, giving $2,1,7,8,3,5,6,4$, and 3 is swapped with 7, giving $2,1,3,8,7,5,6,4$.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-056">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The 5 and the 6 stay on the high side, and line 7 swaps the pivot with 8: the result is $2,1,3,4,7,5,6,8$ with $q=4$. The loop made $r-p=7$ comparisons, and in general partitioning $n$ elements takes $\Theta(n)$ time.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-057">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The Python code comes next, then an animation of Figure 7.1 and of random arrays, and a quiz that traces <span style="font-variant:small-caps">Partition</span> on a new array.</p>
 </div>
 </div>
 </div>
@@ -10202,7 +10453,7 @@ For a subarray of size $n$, partitioning costs $\Theta(n)$.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">partition</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
@@ -10225,25 +10476,12 @@ For a subarray of size $n$, partitioning costs $\Theta(n)$.</p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=927f752d">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="From-CLRS-to-Python">From CLRS to Python<a class="anchor-link" href="#From-CLRS-to-Python">¶</a></h3><p>Both endpoints are inclusive. Call <code>quicksort(A, 0, len(A)-1)</code>.
-The CLRS loop from p to r-1 becomes <code>range(p, r)</code>.
-The returned pivot index is zero-based.</p>
-</div>
-</div>
-</div>
 </div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f3e1bb8d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">load_anim</span><span class="p">(</span><span class="s2">"d03-partition"</span><span class="p">,</span> <span class="mi">505</span><span class="p">)</span>
@@ -11136,7 +11374,7 @@ The returned pivot index is zero-based.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"quicksort.json"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
@@ -11381,9 +11619,9 @@ The returned pivot index is zero-based.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="c156ee8b-eb99-441d-92ba-25b79ab13bc3" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="f436f59d-fd53-4672-9573-fea27fb94354" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('c156ee8b-eb99-441d-92ba-25b79ab13bc3');
+var element = document.getElementById('f436f59d-fd53-4672-9573-fea27fb94354');
 var questionssSODzRMRQmwD=[{"question": "Trace CLRS Lomuto PARTITION(A, 1, 5) on $A = [3, 7, 2, 6, 4]$ (1-indexed, pivot $A[5] = 4$). What are the resulting array and returned pivot index $q$?", "type": "multiple_choice", "answers": [{"answer": "$[2, 3, 4, 6, 7]$ and $q = 3$", "correct": false, "feedback": "Lomuto partition does not sort the left side; 3 stays at index 1 and 2 swaps into index 2, giving $[3, 2, \\dots]$."}, {"answer": "$[3, 2, 4, 7, 6]$ and $q = 3$", "correct": false, "feedback": "At the final step, pivot 4 swaps with $A[3] = 7$, placing 7 at index 5 after 6, not before 6."}, {"answer": "$[3, 2, 4, 6, 7]$ and $q = 3$", "correct": true, "feedback": "At $j=1$, 3 stays at index 1; at $j=3$, 2 swaps with 7 to give $[3, 2, 7, 6, 4]$; finally 4 swaps with $A[3]=7$, returning $q = 3$."}, {"answer": "$[3, 2, 7, 6, 4]$ and $q = 5$", "correct": false, "feedback": "You forgot the final swap of $A[i + 1]$ ($A[3] = 7$) with the pivot $A[5] = 4$."}]}];
 
 if (typeof Question === 'undefined') {
@@ -12470,40 +12708,89 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="7.2-Performance-of-Quicksort">7.2 Performance of Quicksort<a class="anchor-link" href="#7.2-Performance-of-Quicksort">¶</a></h2><p>Worst case: the pivot repeatedly separates an empty side and a side of
-size $n-1$.</p>
-<p>$$T(n)=T(n-1)+\Theta(n)=\Theta(n^2).$$</p>
-<p>Best case: the two sides have almost equal size.</p>
-<p>$$T(n)=2T(n/2)+\Theta(n)=\Theta(n\lg n).$$</p>
+<h2 id="7.2-Performance-of-Quicksort">7.2 Performance of Quicksort<a class="anchor-link" href="#7.2-Performance-of-Quicksort">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-060">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The running time depends on how balanced the partitions are. In the worst case every split leaves $n-1$ elements on one side and none on the other, as on already sorted input, where insertion sort needs only $O(n)$. In the best case each side gets at most $n/2$ elements. The two recurrences solve to</p>
+<p>$$T(n)=T(n-1)+\Theta(n)=\Theta(n^2),\qquad T(n)=2T(n/2)+\Theta(n)=\Theta(n\lg n).$$</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-061">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>On random input, good and bad splits mix. A bad split followed by a good one costs $\Theta(n)$ and leaves pieces no larger than one good split would, so the average stays $O(n\lg n)$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ccee1c38">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Balanced-partitioning-(9-to-1-split)">Balanced partitioning (9-to-1 split)<a class="anchor-link" href="#Balanced-partitioning-(9-to-1-split)">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d03_split.png" width="650"/>
-<p>Even a fixed 9-to-1 split has logarithmic depth. Each level costs at
-most $cn$, and the full levels alone contribute $\Omega(n\lg n)$.</p>
+<img alt="No description has been provided for this image" src="imgs/d03_split.png" width="650"/>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-064">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Figure 7.4 shows that even a fixed 9-to-1 split is fine: every level of the recursion tree costs at most $cn$, and the depth is $\log_{10/9}n=\Theta(\lg n)$, so the time is $O(n\lg n)$.</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c0d51bc1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="7.3-A-Randomized-Version-of-Quicksort">7.3 A Randomized Version of Quicksort<a class="anchor-link" href="#7.3-A-Randomized-Version-of-Quicksort">¶</a></h2><p>Select a uniformly random pivot from the active subarray. Move it to
-the last position and reuse PARTITION.</p>
+<h2 id="7.3-A-Randomized-Version-of-Quicksort">7.3 A Randomized Version of Quicksort<a class="anchor-link" href="#7.3-A-Randomized-Version-of-Quicksort">¶</a></h2>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-066">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The average-case argument assumed that all input orders are equally likely, but real inputs are often nearly sorted, which is exactly the bad case for a last-element pivot. As in Section 5.1, we make the algorithm itself randomized: the pivot is chosen uniformly at random from $A[p:r]$. Now no particular input is bad, only unlucky random choices are, and we analyze the expected running time over those choices.</p>
 </div>
 </div>
 </div>
 </div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-067">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The change is small. <span style="font-variant:small-caps">Randomized-Partition</span> exchanges a random element into position $r$ and then calls the unchanged <span style="font-variant:small-caps">Partition</span>, and <span style="font-variant:small-caps">Randomized-Quicksort</span> calls <span style="font-variant:small-caps">Randomized-Partition</span> in its place.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2b221e7a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -12514,7 +12801,18 @@ the last position and reuse PARTITION.</p>
 </div>
 </div>
 </div>
-</div></div><div class="fragment">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-069">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><span style="font-variant:small-caps">Random</span>$(p,r)$, like <code>random.randint(p, r)</code> in the code below, returns each index from $p$ to $r$ with equal probability, so every element of $A[p:r]$ is equally likely to become the pivot.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e478989f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -12525,12 +12823,23 @@ the last position and reuse PARTITION.</p>
 </div>
 </div>
 </div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-070">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><span style="font-variant:small-caps">Randomized-Quicksort</span> is <span style="font-variant:small-caps">Quicksort</span> with one change: line 2 calls <span style="font-variant:small-caps">Randomized-Partition</span> where <span style="font-variant:small-caps">Quicksort</span> calls <span style="font-variant:small-caps">Partition</span>. The code implements both procedures.</p>
+</div>
+</div>
+</div>
 </div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=94361d8b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">randomized_partition</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
@@ -12548,19 +12857,6 @@ the last position and reuse PARTITION.</p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8c9220cc">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Python-translation">Python translation<a class="anchor-link" href="#Python-translation">¶</a></h3><p><code>random.randint(p, r)</code> includes both endpoints, as RANDOM does in CLRS.
-The recursive ranges exclude the pivot. With equal keys, Lomuto
-partitioning can still produce very unbalanced splits.</p>
-</div>
-</div>
-</div>
 </div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=42358b88">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -12568,103 +12864,83 @@ partitioning can still produce very unbalanced splits.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="7.4-Analysis-of-Quicksort">7.4 Analysis of Quicksort<a class="anchor-link" href="#7.4-Analysis-of-Quicksort">¶</a></h2><p><strong>7.4.2 Expected running time</strong></p>
-<p>Assume all $n$ keys are distinct.</p>
-<p><strong>Lemma 7.1.</strong> QUICKSORT takes $O(n+X)$ time, where $X$ counts
-comparisons of array elements.</p>
-<p>Every partition removes one pivot from future calls. There are at most
-$n$ partition calls, each with constant overhead and one comparison per
-loop iteration.</p>
+<h2 id="7.4-Analysis-of-Quicksort">7.4 Analysis of Quicksort<a class="anchor-link" href="#7.4-Analysis-of-Quicksort">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-071">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>We now make the intuition rigorous. Substituting the guess $T(n)\le cn^2$ into the worst-case recurrence $T(n)=\max_{0\le q\le n-1}\{T(q)+T(n-1-q)\}+\Theta(n)$ shows $T(n)=O(n^2)$, so the worst case of both versions is $\Theta(n^2)$. For the expected time of <span style="font-variant:small-caps">Randomized-Quicksort</span> we assume distinct keys and count comparisons of array elements.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f8433085">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Lemma-7.2:-when-do-two-keys-meet?">Lemma 7.2: when do two keys meet?<a class="anchor-link" href="#Lemma-7.2:-when-do-two-keys-meet?">¶</a></h3><p>Write the keys in sorted order $z_1&lt;\cdots&lt;z_n$ and define
-$Z_{ij}=\{z_i,z_{i+1},\ldots,z_j\}$.</p>
-<p>For $i&lt;j$, the keys $z_i,z_j$ are compared exactly when one of them
-is the first pivot selected from $Z_{ij}$.</p>
-<p>An interior pivot separates them forever. An endpoint pivot compares
-them and then leaves the recursion. No pair is compared twice.</p>
+<p><strong>Lemma 7.1.</strong> On $n$ elements, <span style="font-variant:small-caps">Quicksort</span> runs in $O(n+X)$ time, where $X$ is the number of element comparisons, all made in line 4 of <span style="font-variant:small-caps">Partition</span>. There are at most $n$ calls to <span style="font-variant:small-caps">Partition</span>, since each fixes a pivot that never takes part again.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=286d8c2a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Example-from-CLRS">Example from CLRS<a class="anchor-link" href="#Example-from-CLRS">¶</a></h3><p>Keys 1 through 10, first pivot 7.</p>
-<ul>
-<li>7 is compared with every other key.</li>
-<li>Keys 1–6 go left and 8–10 go right.</li>
-<li>2 and 9 never meet: pivot 7 separates them.</li>
-<li>7 and 9 meet: 7 is the first pivot from $Z_{7,9}$.</li>
-</ul>
+<p>When are two keys compared? Name the keys in sorted order, $z_1&lt;z_2&lt;\dots&lt;z_n$, and let $Z_{ij}=\{z_i,\dots,z_j\}$. <strong>Lemma 7.2.</strong> $z_i$ and $z_j$ are compared exactly when the first pivot chosen from $Z_{ij}$ is $z_i$ or $z_j$, and no pair is ever compared twice. A pivot strictly between them separates them for good; a pivot equal to one of them meets the other once and then retires.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-074">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>For the keys 1 to 10 with first pivot 7, keys 7 and 9 are compared, but 2 and 9 never meet, because 7 is the first pivot from $Z_{2,9}$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=51954f26">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Lemma-7.3:-probability-of-comparison">Lemma 7.3: probability of comparison<a class="anchor-link" href="#Lemma-7.3:-probability-of-comparison">¶</a></h3><p>All keys in $Z_{ij}$ stay together until a pivot from that set is chosen.
-The first such pivot is uniformly distributed within $Z_{ij}$.</p>
-<p>Two of the $j-i+1$ possible choices yield the comparison.</p>
-<p>$$\Pr\{z_i\text{ is compared with }z_j\}
-=\frac{2}{j-i+1}.$$</p>
+<p><strong>Lemma 7.3.</strong> The first pivot from $Z_{ij}$ is uniform over its $j-i+1$ elements, so $z_i$ and $z_j$ are compared with probability $2/(j-i+1)$. With $X_{ij}=I\{z_i\text{ is compared with }z_j\}$, Lemma 5.1 and linearity give <strong>Theorem 7.4</strong>:</p>
+<p>$$E[X]=\sum_{i=1}^{n-1}\sum_{j=i+1}^{n}\frac{2}{j-i+1}&lt;\sum_{i=1}^{n-1}\sum_{k=1}^{n}\frac{2}{k}=O(n\lg n).$$</p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20bd88c6">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-076">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Theorem-7.4:-count-with-indicators">Theorem 7.4: count with indicators<a class="anchor-link" href="#Theorem-7.4:-count-with-indicators">¶</a></h3><p>Let $X_{ij}=I\{z_i\text{ is compared with }z_j\}$.</p>
-<p>$$X=\sum_{i=1}^{n-1}\sum_{j=i+1}^n X_{ij}.$$</p>
-<p>By linearity and Lemmas 5.1 and 7.3,</p>
-<p>$$E[X]=\sum_{i=1}^{n-1}\sum_{j=i+1}^n E[X_{ij}]
-=\sum_{i=1}^{n-1}\sum_{j=i+1}^n\frac{2}{j-i+1}.$$</p>
+<p>With Lemma 7.1, the expected running time of <span style="font-variant:small-caps">Randomized-Quicksort</span> is $O(n\lg n)$. Evaluating the sum exactly gives $E[X]=2(n+1)H_n-4n$, whose leading term is $2n\ln n$, so the bound is tight: the expected time is $\Theta(n\lg n)$.</p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=abfbc420">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Harmonic-sum">Harmonic sum<a class="anchor-link" href="#Harmonic-sum">¶</a></h3><p>Substitute $k=j-i$.</p>
-<p>$$\begin{aligned}
-E[X]&amp;=\sum_{i=1}^{n-1}\sum_{k=1}^{n-i}\frac{2}{k+1}\\
-&amp;&lt;\sum_{i=1}^{n-1}\sum_{k=1}^n\frac{2}{k}\\
-&amp;=O(n\lg n).
-\end{aligned}$$</p>
-<p>By Lemma 7.1 the expected time is $O(n\lg n)$.
-Together with the best-case bound, it is $\Theta(n\lg n)$.</p>
-</div>
-</div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=bfc9e080">
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=bfc9e080">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">comparison_count</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">randomized</span><span class="p">):</span>
@@ -12681,12 +12957,23 @@ Together with the best-case bound, it is $\Theta(n\lg n)$.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=06252925">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-078">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><code>comparison_count</code> returns the element comparisons of one run, $r-p$ per <span style="font-variant:small-caps">Partition</span> call plus those of the two recursive calls. The experiment sorts sorted input once with the fixed last pivot and 100 times with random pivots.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=06252925">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Deliberate bad pivot choice: sorted input, fixed last pivot.</span>
@@ -12722,12 +13009,23 @@ Together with the best-case bound, it is $\Theta(n\lg n)$.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7805b163">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-079">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The fixed pivot makes exactly $n(n-1)/2$ comparisons, 130816 for $n=512$, while random pivots average 4933.1, close to the exact expectation $2(n+1)H_n-4n\approx4946$ and below $2n\ln n=6388.0$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7805b163">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"quicksort.json"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
@@ -12972,9 +13270,9 @@ Together with the best-case bound, it is $\Theta(n\lg n)$.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="fa50edb8-0c1a-4e35-b70e-8aa3b75c5826" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="623e7c13-a86f-4f29-bfc6-df1592380300" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('fa50edb8-0c1a-4e35-b70e-8aa3b75c5826');
+var element = document.getElementById('623e7c13-a86f-4f29-bfc6-df1592380300');
 var questionshOOBmNsZuuVI=[{"question": "How do deterministic QUICKSORT (Lomuto, last-element pivot) and RANDOMIZED-QUICKSORT perform on an already sorted array of $n$ distinct elements?", "type": "multiple_choice", "answers": [{"answer": "Both run in $\\Theta(n)$ time because no swaps are needed.", "correct": false, "feedback": "Neither version detects sorted input; deterministic QUICKSORT actually hits its worst case on sorted input."}, {"answer": "Both run in $\\Theta(n^2)$ expected time because the input is not randomly ordered.", "correct": false, "feedback": "RANDOMIZED-QUICKSORT chooses pivots randomly itself, so its expected time does not depend on input order."}, {"answer": "RANDOMIZED-QUICKSORT guarantees $O(n \\lg n)$ worst-case time on sorted input.", "correct": false, "feedback": "Even on sorted input, RANDOMIZED-QUICKSORT still has a $\\Theta(n^2)$ worst case if random choices repeatedly pick extreme pivots."}, {"answer": "Deterministic QUICKSORT takes $\\Theta(n^2)$ time, while RANDOMIZED-QUICKSORT takes $O(n \\lg n)$ expected time (still $\\Theta(n^2)$ worst case).", "correct": true, "feedback": "Picking the last element on sorted input always yields $(n - 1, 0)$ splits, whereas random pivot selection achieves $O(n \\lg n)$ expected time on any distinct input."}]}];
 
 if (typeof Question === 'undefined') {
@@ -14061,62 +14359,83 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="8.1-Lower-Bounds-for-Sorting">8.1 Lower Bounds for Sorting<a class="anchor-link" href="#8.1-Lower-Bounds-for-Sorting">¶</a></h2><p>A comparison sort obtains order information by comparing two keys.
-For the lower-bound proof, assume all input keys are distinct.</p>
-<p>A decision tree represents the possible comparisons and outcomes
-for a fixed input size.</p>
+<h2 id="8.1-Lower-Bounds-for-Sorting">8.1 Lower Bounds for Sorting<a class="anchor-link" href="#8.1-Lower-Bounds-for-Sorting">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-083">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Merge sort and heapsort run in $O(n\lg n)$ time in the worst case. Can any sort do better? All our sorts are <u>comparison sorts</u>: they learn about the order only by comparing pairs of elements. For a lower bound we may assume that the elements are distinct and that every test has the form $a_i\le a_j$.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-084">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Fix $n$ and draw all possible runs as a <u>decision tree</u>: each internal node $i{:}j$ compares $a_i$ with $a_j$, going left if $a_i\le a_j$ and right otherwise, and each leaf names a sorted order. The worst-case number of comparisons is then the <strong>height</strong> of the tree.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=19da64a5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Insertion-sort-on-three-elements-(Figure-8.1)">Insertion sort on three elements (Figure 8.1)<a class="anchor-link" href="#Insertion-sort-on-three-elements-(Figure-8.1)">¶</a></h3><img alt="No description has been provided for this image" src="imgs/d03_decision.png" width="700"/>
-<p>Each leaf specifies an ordering of the original input indices.
-For input (6, 8, 5), follow the highlighted path to (3, 1, 2).</p>
+<img alt="No description has been provided for this image" src="imgs/d03_decision.png" width="700"/>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-086">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Figure 8.1 is the decision tree of insertion sort for $n=3$. On $\langle6,8,5\rangle$ it finds $6\le8$, $8&gt;5$ and $6&gt;5$, and the leaf $\langle3,1,2\rangle$ says that $a_3\le a_1\le a_2$.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bece57c0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Theorem-8.1">Theorem 8.1<a class="anchor-link" href="#Theorem-8.1">¶</a></h3><p>Every comparison sort requires $\Omega(n\lg n)$ comparisons in the
-worst case.</p>
-<p>There are $n!$ permutations, each requiring a reachable leaf.
-A binary tree of height $h$ has at most $2^h$ leaves.</p>
-<p>$$n!\le 2^h\implies h\ge\lg(n!)=\Omega(n\lg n).$$</p>
-<p>For example, at least $n/2$ factors in $n!$ are at least $n/2$.</p>
+<p><strong>Theorem 8.1.</strong> Every comparison sort makes $\Omega(n\lg n)$ comparisons in the worst case. A correct sort must reach a different leaf for each of the $n!$ input orders, and a binary tree of height $h$ has at most $2^h$ leaves, so</p>
+<p>$$n!\le 2^h\quad\Longrightarrow\quad h\ge\lg(n!)=\Omega(n\lg n).$$</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5211c75a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Corollary-8.2">Corollary 8.2<a class="anchor-link" href="#Corollary-8.2">¶</a></h3><p>Heapsort and merge sort are asymptotically optimal comparison sorts:
-their $O(n\lg n)$ worst-case bounds match the lower bound.</p>
-<p>Counting sort and radix sort use key values to address auxiliary
-storage, so the comparison-tree argument does not apply.</p>
+<p>Hence <strong>Corollary 8.2</strong>: among comparison sorts, heapsort and merge sort are optimal up to a constant factor, because their $O(n\lg n)$ upper bounds meet this lower bound. The quiz asks why the height must be at least $\lg(n!)$.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f31293cb">
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f31293cb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"heap_lower_bound.json"</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
@@ -14361,9 +14680,9 @@ storage, so the comparison-tree argument does not apply.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="4563508d-2e83-4c4c-8b03-8dcb5860483c" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="f1f7dbc6-b058-4ea5-93e9-4f272655a1e2" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('4563508d-2e83-4c4c-8b03-8dcb5860483c');
+var element = document.getElementById('f1f7dbc6-b058-4ea5-93e9-4f272655a1e2');
 var questionsmbbbCWoPkuNl=[{"question": "In the decision-tree lower bound proof for comparison sorts on $n$ elements, why must the tree have height $h \\ge \\lg(n!) = \\Omega(n \\lg n)$?", "type": "multiple_choice", "answers": [{"answer": "Each internal comparison eliminates only one permutation, so a root-to-leaf path has length $n!$.", "correct": false, "feedback": "A single comparison can eliminate up to half of the remaining permutations, so path length is logarithmic in $n!$, not $n!$."}, {"answer": "A binary tree of height $h$ has at most $h!$ leaves, forcing $h! \\ge n!$.", "correct": false, "feedback": "A binary tree of height $h$ has at most $2^h$ leaves, not $h!$ leaves."}, {"answer": "All $n!$ permutations need distinct leaves, and a height-$h$ binary tree has at most $2^h$ leaves, so $n! \\le 2^h$.", "correct": true, "feedback": "Taking base-2 logarithms of $n! \\le 2^h$ gives $h \\ge \\lg(n!) = \\Omega(n \\lg n)$, bounding worst-case comparisons."}, {"answer": "Every comparison sort must compare each pair of elements at least once.", "correct": false, "feedback": "Comparing every pair would require $\\binom{n}{2} = \\Theta(n^2)$ comparisons, which merge sort and heapsort avoid."}]}];
 
 if (typeof Question === 'undefined') {
@@ -15450,13 +15769,33 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="8.2-Counting-Sort">8.2 Counting Sort<a class="anchor-link" href="#8.2-Counting-Sort">¶</a></h2><p>Keys are integers from 0 to $k$. Count how many keys have each value,
-then compute cumulative counts to locate the last possible position
-for each key in the sorted output.</p>
+<h2 id="8.2-Counting-Sort">8.2 Counting Sort<a class="anchor-link" href="#8.2-Counting-Sort">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-089">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The lower bound covers only comparison sorts. <u>Counting sort</u> escapes it by using the values themselves as array indices; it assumes that the $n$ inputs are integers from 0 to $k$. For each value $v$ it counts the inputs that are at most $v$, and that count is the last position where $v$ can go: if 17 elements are at most $x$, then $x$ belongs in position 17.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-090">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Equal values cannot all go to the same position, so each placement lowers the count by one. The output goes into a new array $B[1:n]$, and $C[0:k]$ holds the counts.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=170dd8a3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -15467,14 +15806,25 @@ for each key in the sorted output.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-091">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Lines 2–5 count each value and lines 7–8 form running totals. Lines 11–13 place the elements from right to left. The loops over $C$ cost $\Theta(k)$ and those over $A$ cost $\Theta(n)$: $\Theta(n+k)$ in all.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9c9971ed">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Figure-8.2">Figure 8.2<a class="anchor-link" href="#Figure-8.2">¶</a></h3><table>
+<table>
 <thead>
 <tr>
 <th>Array</th>
@@ -15483,34 +15833,43 @@ for each key in the sorted output.</p>
 </thead>
 <tbody>
 <tr>
-<td>Input A</td>
+<td>Input $A$</td>
 <td>2, 5, 3, 0, 2, 3, 0, 3</td>
 </tr>
 <tr>
-<td>Counts C</td>
+<td>Counts $C$ (line 5)</td>
 <td>2, 0, 2, 3, 0, 1</td>
 </tr>
 <tr>
-<td>Cumulative C</td>
+<td>Running totals $C$ (line 8)</td>
 <td>2, 2, 4, 7, 7, 8</td>
 </tr>
 <tr>
-<td>Output B</td>
+<td>Output $B$</td>
 <td>0, 0, 2, 2, 3, 3, 3, 5</td>
 </tr>
 </tbody>
 </table>
-<p>The last 3 in A goes to position 7 in B (1-indexed);
-decrement its count before placing the preceding 3.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5cd0a8c6">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-093">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In Figure 8.2, seven elements are at most 3. Scanning from the end, $A[8]=3$ goes to $B[7]$ and $C[3]$ drops to 6; then $A[7]=0$ goes to $B[2]$, and $A[6]=3$ goes to $B[6]$, left of the 3 from $A[8]$. Counting sort is thus <u>stable</u>: equal keys leave in their input order, which radix sort will need. The animation, the code and a quiz on a forward loop in line 11 follow.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5cd0a8c6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">load_anim</span><span class="p">(</span><span class="s2">"d03-counting"</span><span class="p">,</span> <span class="mi">505</span><span class="p">)</span>
@@ -16403,7 +16762,7 @@ decrement its count before placing the preceding 3.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">counting_sort</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">):</span>
@@ -16439,63 +16798,12 @@ decrement its count before placing the preceding 3.</p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9d00a904">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Stability-and-cost">Stability and cost<a class="anchor-link" href="#Stability-and-cost">¶</a></h3><p>Python uses index <code>C[v]-1</code> because the output is zero-indexed.</p>
-<p>A stable sort preserves the relative order of records with equal keys.
-Scanning A backward places the later equal-key record farther right.</p>
-<p>Time: $\Theta(n+k)$. Extra storage: $\Theta(n+k)$.
-When $k=O(n)$ the time is linear.</p>
-</div>
-</div>
-</div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=118e0352">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">records</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">)]</span>
-<span class="n">by_key</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">counting_sort</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">by_key</span><span class="p">))</span>
-<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">214</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
-    <span class="n">records</span> <span class="o">=</span> <span class="p">[(</span><span class="n">random</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
-    <span class="k">assert</span> <span class="n">counting_sort</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="n">by_key</span><span class="p">)</span> <span class="o">==</span> <span class="nb">sorted</span><span class="p">(</span>
-        <span class="n">records</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">by_key</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"100 stable counting-sort tests passed"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[(1, 'b'), (1, 'd'), (2, 'a'), (2, 'c')]
-100 stable counting-sort tests passed
-</pre>
-</div>
-</div>
-</div>
-</div>
 </div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2841c5cd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"linear_sorts.json"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
@@ -16740,9 +17048,9 @@ When $k=O(n)$ the time is linear.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="1667fe25-3189-4387-bf1f-b2787998e988" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="2784e0b7-449b-4eea-8682-3fe33605ca7c" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('1667fe25-3189-4387-bf1f-b2787998e988');
+var element = document.getElementById('2784e0b7-449b-4eea-8682-3fe33605ca7c');
 var questionshvqFjRAFRxkY=[{"question": "In CLRS COUNTING-SORT(A, n, k), the final placement loop iterates for j = n downto 1. What happens if we change it to for j = 1 to n?", "type": "multiple_choice", "answers": [{"answer": "The output array $B$ is no longer sorted.", "correct": false, "feedback": "Each key still lands within its designated contiguous slot range in $B$, so the values in $B$ remain sorted."}, {"answer": "The running time worsens from $\\Theta(n + k)$ to $\\Theta(n^2)$.", "correct": false, "feedback": "Reversing the loop direction still visits each index once, keeping the running time $\\Theta(n + k)$."}, {"answer": "An out-of-bounds error occurs when decrementing $C[A[j]]$.", "correct": false, "feedback": "Each key value appears the exact number of times recorded in $C$, so every write $B[C[A[j]]]$ uses an index from $1$ to $n$, and $C[A[j]]$ never drops below $0$."}, {"answer": "The output array $B$ is still sorted, but the sort loses stability (equal keys appear in reversed order).", "correct": true, "feedback": "Because $C[A[j]]$ points to the rightmost remaining slot for $A[j]$, scanning left-to-right places earlier equal keys further right."}]}];
 
 if (typeof Question === 'undefined') {
@@ -17829,14 +18137,33 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="8.3-Radix-Sort">8.3 Radix Sort<a class="anchor-link" href="#8.3-Radix-Sort">¶</a></h2><p>Sort from the least significant digit toward the most significant digit,
-using a stable sort on each digit.</p>
-<p>After pass i, the array is sorted on its i lowest-order digits.
-Stability preserves their order within each equal new-digit group.</p>
+<h2 id="8.3-Radix-Sort">8.3 Radix Sort<a class="anchor-link" href="#8.3-Radix-Sort">¶</a></h2>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-096">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><u>Radix sort</u> sorts numbers digit by digit, the way old punched-card sorting machines did. Sorting on the most significant digit first and recursing into each bin leaves many piles to manage. Radix sort instead sorts on the <strong>least</strong> significant digit first, then on the next digit, and so on: $d$ passes for $d$-digit numbers.</p>
 </div>
 </div>
 </div>
 </div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-097">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>This works only if each pass uses a <strong>stable</strong> sort. After pass $i$ the numbers are sorted on their last $i$ digits, and stability keeps that order among the numbers that tie on digit $i+1$. Dates can be sorted the same way, by day, then by month, then by year.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ae472314">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -17847,6 +18174,17 @@ Stability preserves their order within each equal new-digit group.</p>
 </div>
 </div>
 </div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-098">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Digit 1 is the lowest-order digit. The pseudocode leaves the stable sort open; counting sort is the usual choice, with digits from 0 to $k-1$.</p>
+</div>
+</div>
+</div>
 </div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f43de72e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -17854,7 +18192,7 @@ Stability preserves their order within each equal new-digit group.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Figure-8.3:-three-decimal-digits">Figure 8.3: three decimal digits<a class="anchor-link" href="#Figure-8.3:-three-decimal-digits">¶</a></h3><table>
+<table>
 <thead>
 <tr>
 <th style="text-align:right">Input</th>
@@ -17911,12 +18249,23 @@ Stability preserves their order within each equal new-digit group.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=39c12468">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-100">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In Figure 8.3 the tens pass finds 720 and 329 tied on digit 2, and stability keeps 720 first, as the ones pass left them. The first cell reproduces the figure; the second breaks stability on purpose.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=39c12468">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">radix_sort</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
@@ -17961,7 +18310,7 @@ Stability preserves their order within each equal new-digit group.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [30]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Deliberate error: reverse equal-digit groups after each pass.</span>
@@ -17998,36 +18347,27 @@ correct: [12, 21, 23]
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Lemma-8.3">Lemma 8.3<a class="anchor-link" href="#Lemma-8.3">¶</a></h3><p>Given $n$ numbers with $d$ digits and up to $k$ possible values per
-digit, radix sort correctly sorts them in $\Theta(d(n+k))$ time if
-the stable digit sort takes $\Theta(n+k)$ time.</p>
-<p>For constant $d$ and $k=O(n)$, this is linear.</p>
+<p>The deliberate error reverses every group of equal digits. The ones pass gives $21,12,23$, but then 23 precedes 21, both with tens digit 2, and the output $12,23,21$ is unsorted; the quiz at the end of this section asks about exactly this failure. <strong>Lemma 8.3.</strong> If the stable sort takes $\Theta(n+k)$ time, radix sort sorts $n$ $d$-digit numbers with $k$ values per digit in $\Theta(d(n+k))$ time: $d$ passes, each a $\Theta(n+k)$ counting sort.</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9cbe680e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Lemma-8.4:-choosing-digit-width">Lemma 8.4: choosing digit width<a class="anchor-link" href="#Lemma-8.4:-choosing-digit-width">¶</a></h3><p>For $n$ numbers of $b$ bits each, use digits of $r$ bits,
-where $1\le r\le b$.</p>
-<p>There are $\lceil b/r\rceil$ digits, each with $2^r$ possible values.
-Counting sort per digit costs $\Theta(n+2^r)$.</p>
-<p>$$T(n)=\Theta((b/r)(n+2^r)).$$</p>
-<p>For $n\ge2$, choose $r=\min(b,\lfloor\lg n\rfloor)$.
-If $b=O(\lg n)$, the resulting time is $\Theta(n)$.</p>
+<p><strong>Lemma 8.4.</strong> For $n$ $b$-bit numbers we may use $r$-bit digits, $1\le r\le b$, in $\Theta((b/r)(n+2^r))$ time. Choosing $r=\min(b,\lfloor\lg n\rfloor)$ gives $\Theta(n)$ whenever $b=O(\lg n)$.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=35aa7b88">
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=35aa7b88">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"linear_sorts.json"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
@@ -18272,9 +18612,9 @@ If $b=O(\lg n)$, the resulting time is $\Theta(n)$.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="8ad98510-3bad-4e65-acad-300d20fc8249" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="004f88c0-1aa3-4034-81cd-093b37e35d0a" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('8ad98510-3bad-4e65-acad-300d20fc8249');
+var element = document.getElementById('004f88c0-1aa3-4034-81cd-093b37e35d0a');
 var questionsUtYaGkPCxyri=[{"question": "Suppose LSD RADIX-SORT sorts $[21, 12, 23]$ using an UNSTABLE inner sort. After pass 1 (ones digit), the array is $[21, 12, 23]$. What can go wrong on pass 2 (tens digit)?", "type": "multiple_choice", "answers": [{"answer": "The unstable sort may place 12 after 21 even though $1 < 2$.", "correct": false, "feedback": "Even an unstable sort must order distinct keys ($1 < 2$) correctly; instability only affects tied keys."}, {"answer": "Nothing can go wrong, because pass 2 sorts by the most significant digit.", "correct": false, "feedback": "Pass 2 only looks at the tens digit, so it treats 21 and 23 as equal and can destroy their ones-digit order."}, {"answer": "Because 21 and 23 tie on tens digit 2, an unstable sort may swap them, yielding the unsorted output $[12, 23, 21]$.", "correct": true, "feedback": "Stability is essential so ties on higher digits preserve the ordering already established by less significant digits."}, {"answer": "The running time increases from $\\Theta(d(n + k))$ to $\\Theta(n^2)$.", "correct": false, "feedback": "An unstable inner sort breaks correctness on tied digits, not necessarily the asymptotic running time."}]}];
 
 if (typeof Question === 'undefined') {
@@ -19361,26 +19701,51 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="8.4-Bucket-Sort">8.4 Bucket Sort<a class="anchor-link" href="#8.4-Bucket-Sort">¶</a></h2><p>For $n$ independent uniform real keys in $[0,1)$, distribute each key
-$x$ to bucket $\lfloor nx\rfloor$.</p>
-<p>Sort each bucket by insertion sort, then concatenate buckets in order.
-The average-case time is $\Theta(n)$ under this input distribution
-(bucket sort itself makes no random choices).
-Worst case is $\Theta(n^2)$ when all keys land in one bucket.</p>
+<h2 id="8.4-Bucket-Sort">8.4 Bucket Sort<a class="anchor-link" href="#8.4-Bucket-Sort">¶</a></h2>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-104">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><u>Bucket sort</u> also assumes something about its input: the $n$ keys are drawn independently and uniformly from $[0,1)$. It divides $[0,1)$ into $n$ equal buckets, puts $A[i]$ into bucket $\lfloor nA[i]\rfloor$, sorts each bucket with insertion sort and concatenates the buckets in order. In Figure 8.4, with $n=10$, bucket 2 receives $.26$, $.21$ and $.23$.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-105">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Insertion sort costs $O(n_i^2)$ on a bucket of $n_i$ keys, so the time is $\Theta(n)+\sum_iO(n_i^2)$. Since $E[n_i^2]=2-1/n$, the average-case time is $\Theta(n)$. The worst case is $\Theta(n^2)$, for example when all keys land in one bucket in decreasing order.</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=06eeb06f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="9.1-Minimum-and-Maximum">9.1 Minimum and Maximum<a class="anchor-link" href="#9.1-Minimum-and-Maximum">¶</a></h2><p>The $i$th order statistic is the $i$th smallest key.</p>
-<p>Finding the minimum alone or maximum alone takes $n-1$ comparisons.</p>
-<p>To find both, process pairs: compare the two keys, compare the smaller
-with the current minimum and the larger with the current maximum.</p>
+<h2 id="9.1-Minimum-and-Maximum">9.1 Minimum and Maximum<a class="anchor-link" href="#9.1-Minimum-and-Maximum">¶</a></h2>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-108">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The $i$th <u>order statistic</u> of $n$ elements is the $i$th smallest: the minimum is the first, the maximum the $n$th, and the (lower) <u>median</u> the $\lfloor(n+1)/2\rfloor$th. The minimum takes $n-1$ comparisons, and none can be saved: each element other than the minimum has to lose some comparison.</p>
 </div>
 </div>
 </div>
@@ -19391,13 +19756,7 @@ with the current minimum and the larger with the current maximum.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Simultaneous-minimum-and-maximum">Simultaneous minimum and maximum<a class="anchor-link" href="#Simultaneous-minimum-and-maximum">¶</a></h3><p>For odd $n$, initialize both extrema with the first key. For even $n$,
-compare the first pair to initialize them.</p>
-<ul>
-<li>Odd: $3\lfloor n/2\rfloor$ comparisons.</li>
-<li>Even: $1+3(n-2)/2=3n/2-2$ comparisons.</li>
-</ul>
-<p>Both are at most $3\lfloor n/2\rfloor$.</p>
+<p>For both minimum and maximum, $2n-2$ comparisons suffice, but we can do better. Take the elements in pairs: compare the two, then the smaller with the current minimum and the larger with the current maximum. That is 3 comparisons per 2 elements, at most $3\lfloor n/2\rfloor$ in all.</p>
 </div>
 </div>
 </div>
@@ -19408,14 +19767,33 @@ compare the first pair to initialize them.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="9.2-Selection-in-Expected-Linear-Time">9.2 Selection in Expected Linear Time<a class="anchor-link" href="#9.2-Selection-in-Expected-Linear-Time">¶</a></h2><p>Partition as in randomized quicksort. Let $k=q-p+1$ be the rank of
-the pivot in the current subarray.</p>
-<p>If $i=k$, return the pivot. If $i&lt;k$, search the low side; otherwise
-search the high side with rank $i-k$. Only one recursive side is needed.</p>
+<h2 id="9.2-Selection-in-Expected-Linear-Time">9.2 Selection in Expected Linear Time<a class="anchor-link" href="#9.2-Selection-in-Expected-Linear-Time">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-111">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The <u>selection problem</u> asks for the $i$th smallest of $n$ distinct elements. Sorting solves it in $O(n\lg n)$ time, but <span style="font-variant:small-caps">Randomized-Select</span> needs only expected $\Theta(n)$. It partitions like randomized quicksort, but it recurses into <strong>one</strong> side only, the side that contains the answer.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-112">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>After <span style="font-variant:small-caps">Randomized-Partition</span>, the pivot $A[q]$ has rank $k=q-p+1$ in $A[p:r]$. If $i=k$, the pivot is the answer; if $i&lt;k$, we look for the $i$th smallest on the low side; otherwise we look for the $(i-k)$th smallest on the high side, since $k$ smaller elements stay behind.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1e66c3df">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -19426,12 +19804,23 @@ search the high side with rank $i-k$. Only one recursive side is needed.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ce821a9f">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-113">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Lines 1–2 handle a one-element subarray, and lines 5–9 choose the side. The cell tests every rank of 50 random arrays of sizes 1 to 50, $1+2+\dots+50=1275$ tests.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ce821a9f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [34]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">randomized_select</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
@@ -19470,75 +19859,45 @@ search the high side with rank $i-k$. Only one recursive side is needed.</p>
 </div>
 </div>
 </div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6d98a054">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Index-and-rank">Index and rank<a class="anchor-link" href="#Index-and-rank">¶</a></h3><p>Python uses zero-based array indices, but the requested rank $i$
-remains one-based. For example, asking for rank 3 returns the third
-smallest key, corresponding to <code>sorted(A)[2]</code>.</p>
-<p>Worst-case time is $\Theta(n^2)$ if pivots repeatedly remove only
-one key. The expected analysis assumes distinct keys.</p>
-</div>
-</div>
-</div>
-</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1fc3cd3a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Lemma-9.1:-helpful-partitioning">Lemma 9.1: helpful partitioning<a class="anchor-link" href="#Lemma-9.1:-helpful-partitioning">¶</a></h3><p>A partitioning is helpful if at most $3/4$ of its keys remain in play.</p>
-<p>For $n$ distinct keys, exclude the smallest and largest
-$\lceil n/4\rceil-1$ keys. The remaining middle ranks have
-probability at least $1/2$ of containing the random pivot.</p>
-<p>Such a pivot removes at least $\lceil n/4\rceil$ keys
-regardless of which side is selected. Thus the probability of
-a helpful partitioning is at least $1/2$.</p>
+<p>The worst case is $\Theta(n^2)$, but a pivot from the middle half of the ranks keeps at most $3/4$ of the elements. <strong>Lemma 9.1.</strong> Such a <u>helpful</u> partitioning happens with probability at least $1/2$. <strong>Theorem 9.2</strong> groups the partitionings into generations of expected length at most 2, so the number $X$ of comparisons satisfies</p>
+<p>$$E[X]&lt;2n\sum_{k\ge0}(3/4)^k=8n.$$</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=107d1099">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Theorem-9.2:-generations">Theorem 9.2: generations<a class="anchor-link" href="#Theorem-9.2:-generations">¶</a></h3><p>Group partition calls into generations between helpful partitionings.
-After $k$ helpful partitionings, at most $(3/4)^kn$ keys remain.</p>
-<p>Let $X_k$ count the calls in generation $k$ (zero if it is never reached).
-Each trial has conditional success probability at least $1/2$.
-Hence $E[X_k]\le2$.</p>
-<p>Every call in generation $k$ costs at most a constant times
-$(3/4)^kn$.</p>
+<p>Partitioning $m$ elements takes $\Theta(m)$ time, so the expected time is $O(n)$, indeed $\Theta(n)$, as the first call examines all $n$.</p>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c44bd5bd">
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-114">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Expected-comparisons">Expected comparisons<a class="anchor-link" href="#Expected-comparisons">¶</a></h3><p>$$E[X]\le\sum_{k\ge0} (3/4)^kn E[X_k]
-\le2n\sum_{k\ge0}(3/4)^k=8n.$$</p>
-<p>Thus RANDOMIZED-SELECT takes $O(n)$ expected time.
-The first partition alone requires $n-1$ comparisons,
-giving $\Omega(n)$ and hence $\Theta(n)$ expected time.</p>
+<p>The quiz asks which recursive call <span style="font-variant:small-caps">Randomized-Select</span> makes next.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c5f868a8">
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c5f868a8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [35]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"selection.json"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
@@ -19783,9 +20142,9 @@ giving $\Omega(n)$ and hence $\Theta(n)$ expected time.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="6a7fce48-ce55-4b12-949f-2cbcde1a9984" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="10e8907b-2680-404b-8433-a7f81ec411b7" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('6a7fce48-ce55-4b12-949f-2cbcde1a9984');
+var element = document.getElementById('10e8907b-2680-404b-8433-a7f81ec411b7');
 var questionsRjWEkguViFrg=[{"question": "RANDOMIZED-SELECT(A, 1, 6, 4) calls RANDOMIZED-PARTITION(A, 1, 6) and gets pivot index $q = 2$ (so $k = q - p + 1 = 2$). Which recursive call runs next?", "type": "multiple_choice", "answers": [{"answer": "RANDOMIZED-SELECT(A, 3, 6, 2)", "correct": true, "feedback": "Since $i = 4 > k = 2$, the 2 smallest elements are in $A[1 : 2]$, so we search $A[3 : 6]$ for its $(4 - 2) = 2$nd smallest element."}, {"answer": "RANDOMIZED-SELECT(A, 3, 6, 4)", "correct": false, "feedback": "Forgetting to subtract $k = 2$ from $i = 4$ would look for the 6th smallest element overall instead of the 4th."}, {"answer": "RANDOMIZED-SELECT(A, 1, 2, 2)", "correct": false, "feedback": "Because $i = 4 > k = 2$, the target element is strictly larger than the pivot and lies in the right subarray $A[3 : 6]$."}, {"answer": "RANDOMIZED-SELECT(A, 2, 6, 2)", "correct": false, "feedback": "The pivot at index $q = 2$ is already ruled out because $k = 2 \\ne 4$, so the right subarray starts at $q + 1 = 3$."}]}];
 
 if (typeof Question === 'undefined') {
@@ -20872,53 +21231,61 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="9.3-Selection-in-Worst-Case-Linear-Time">9.3 Selection in Worst-Case Linear Time<a class="anchor-link" href="#9.3-Selection-in-Worst-Case-Linear-Time">¶</a></h2><p>SELECT uses a pivot whose rank is guaranteed to be reasonably central.</p>
-<ol>
-<li>Remove up to four minima so the size is divisible by 5.</li>
-<li>Form groups of five and sort each group.</li>
-<li>Recursively select the median of the group medians.</li>
-<li>Partition around that pivot and recurse on the required side.</li>
-</ol>
+<h2 id="9.3-Selection-in-Worst-Case-Linear-Time">9.3 Selection in Worst-Case Linear Time<a class="anchor-link" href="#9.3-Selection-in-Worst-Case-Linear-Time">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-119">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Can selection run in linear time even in the <strong>worst</strong> case? <span style="font-variant:small-caps">Select</span> guarantees a good split by choosing its pivot carefully, and it finds that pivot recursively. As in Section 9.2, the elements are distinct. First it removes the minimum up to four times, returning it if $i=1$, until the number of elements is divisible by 5. Then it divides the remaining $n'\le n$ elements into $g=n'/5$ groups of five and sorts each group.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-120">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Next it calls itself to find the median $x$ of the $g$ group medians, partitions around $x$ with <span style="font-variant:small-caps">Partition-Around</span>, and finishes like <span style="font-variant:small-caps">Randomized-Select</span>, recursing into one side.</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6a970d5e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="The-guaranteed-split">The guaranteed split<a class="anchor-link" href="#The-guaranteed-split">¶</a></h3><p>For distinct keys, with $g$ groups of five, at least $g/2$ group medians are at most
-the pivot and at least $g/2$ are at least the pivot.</p>
-<p>Each such group contributes three keys on the corresponding side
-(including its median). At least $3g/2$ keys can therefore be
-excluded from either recursive side.</p>
-<p>The larger side has size at most $7g/2\le7n/10$.</p>
+<p>At least $\lceil g/2\rceil$ group medians are at most $x$, and each has two more elements of its group below it, so at least $3g/2$ elements are at most $x$; likewise at least $3g/2$ are at least $x$. Each side of the partition thus has at most $5g-3g/2=7g/2\le7n/10$ elements, and</p>
+<p>$$T(n)\le T(n/5)+T(7n/10)+\Theta(n).\tag{9.1}$$</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d234d3a0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Recurrence-(9.1)">Recurrence (9.1)<a class="anchor-link" href="#Recurrence-(9.1)">¶</a></h3><p>$$T(n)\le T(n/5)+T(7n/10)+\Theta(n).$$</p>
-<p>The two recursive sizes sum to at most $(1/5+7/10)n=0.9n$.
-Each recursion-tree level costs at most $cn(0.9)^k$.</p>
-<p>$$\sum_{k\ge0}cn(0.9)^k=10cn=O(n).$$</p>
-<p>The root's linear partition cost gives $\Theta(n)$ in the worst case.</p>
+<p>As $1/5+7/10&lt;1$, substituting $T(n)\le cn$ works, so <strong>Theorem 9.3</strong>: <span style="font-variant:small-caps">Select</span> runs in $\Theta(n)$ time in the worst case. The quiz asks why.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9f6931d7">
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9f6931d7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [37]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">quiz</span><span class="p">(</span><span class="s2">"selection.json"</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
@@ -21163,9 +21530,9 @@ Each recursion-tree level costs at most $cn(0.9)^k$.</p>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="6c3aa9e3-ddbd-472d-a950-116ebeb0b3f0" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="75bbbe5d-6048-4765-b557-d6991b5d7a53" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('6c3aa9e3-ddbd-472d-a950-116ebeb0b3f0');
+var element = document.getElementById('75bbbe5d-6048-4765-b557-d6991b5d7a53');
 var questionspAmORyBkhfmn=[{"question": "In deterministic worst-case linear-time SELECT using groups of 5, why does $T(n) \\le T(n/5) + T(7n/10) + O(n)$ solve to $O(n)$?", "type": "multiple_choice", "answers": [{"answer": "Because $T(n/5)$ is $O(\\lg n)$ and $T(7n/10)$ is $O(n)$.", "correct": false, "feedback": "Both terms evaluate the same linear function $T$, so $T(n/5) = O(n/5)$, not $O(\\lg n)$."}, {"answer": "Because the recursive subproblem fractions sum to $1/5 + 7/10 = 9/10 < 1$, so total work decreases geometrically across levels.", "correct": true, "feedback": "Substituting $T(n) \\le c n$ gives $c(9n/10) + a n \\le c n$ for $c \\ge 10 a$, proving $T(n) = O(n)$."}, {"answer": "Because the master theorem Case 3 applies directly to $T(n/5) + T(7n/10) + O(n)$.", "correct": false, "feedback": "The master theorem requires all recursive subproblems to have the same size $n/b$, so we use substitution instead."}, {"answer": "Because partitioning around the median-of-medians always discards exactly half of the array.", "correct": false, "feedback": "The median-of-medians only guarantees discarding at least roughly $3n/10$ elements, leaving up to $7n/10$."}]}];
 
 if (typeof Question === 'undefined') {
@@ -22252,23 +22619,83 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><ul>
-<li>Heap construction is linear; heapsort is $O(n\lg n)$.</li>
-<li>Randomized quicksort: indicators give expected $\Theta(n\lg n)$.</li>
-<li>Comparison sorting requires $\Omega(n\lg n)$ in the worst case.</li>
-<li>Counting and radix sort exploit integer keys.</li>
-<li>Randomized selection takes expected $\Theta(n)$.</li>
-<li>Median of medians guarantees worst-case $\Theta(n)$.</li>
-</ul>
+<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6c0b8934">
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-125">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Worst case</th>
+<th>Average or expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heapsort</td>
+<td>$O(n\lg n)$</td>
+<td></td>
+</tr>
+<tr>
+<td>Randomized quicksort</td>
+<td>$\Theta(n^2)$</td>
+<td>$\Theta(n\lg n)$ expected</td>
+</tr>
+<tr>
+<td>Counting sort</td>
+<td>$\Theta(n+k)$</td>
+<td>$\Theta(n+k)$</td>
+</tr>
+<tr>
+<td>Radix sort</td>
+<td>$\Theta(d(n+k))$</td>
+<td>$\Theta(d(n+k))$</td>
+</tr>
+<tr>
+<td>Bucket sort</td>
+<td>$\Theta(n^2)$</td>
+<td>$\Theta(n)$ average</td>
+</tr>
+<tr>
+<td>Randomized-Select</td>
+<td>$\Theta(n^2)$</td>
+<td>$\Theta(n)$ expected</td>
+</tr>
+<tr>
+<td>Select</td>
+<td>$\Theta(n)$</td>
+<td>$\Theta(n)$</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d03r-126">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Indicator variables gave the expected times. Comparison sorts need $\Omega(n\lg n)$; counting, radix and bucket sort avoid the bound by exploiting their keys, and selection by not sorting. The flashcards review the terms.</p>
+</div>
+</div>
+</div>
+</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6c0b8934">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [38]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">jupytercards</span><span class="w"> </span><span class="kn">import</span> <span class="n">display_flashcards</span>
@@ -22650,9 +23077,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="91dd1cb5-005c-4866-99ac-b235dc323e8f" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="f854709e-9a4d-4d1e-a393-4cd2c8e4c3d0" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('91dd1cb5-005c-4866-99ac-b235dc323e8f');
+var element = document.getElementById('f854709e-9a4d-4d1e-a393-4cd2c8e4c3d0');
 /*!
  * swiped-events.js - v1.1.4
  * Pure JavaScript swipe events
